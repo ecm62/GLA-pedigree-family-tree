@@ -3,585 +3,491 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#f8fafc">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>GLA Field Operations Platform</title>
+    <title>GLA Field Hub</title>
     <link rel="manifest" href="manifest.json">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <style>
         :root {
-            --breed-y-bg: #fffbeb; --breed-y-border: #d97706;
-            --breed-l-bg: #f0f9ff; --breed-l-border: #0284c7;
-            --breed-d-bg: #fff1f2; --breed-d-border: #e11d48;
-            --breed-ly-bg: #f0fdf4; --breed-ly-border: #059669;
+            --breed-y-bg: #fffbeb; --breed-y-border: #f59e0b;
+            --breed-l-bg: #f0f9ff; --breed-l-border: #0ea5e9;
+            --breed-d-bg: #fff1f2; --breed-d-border: #f43f5e;
+            --breed-ly-bg: #f0fdf4; --breed-ly-border: #10b981;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
-            margin: 0; padding: 0 0 82px 0; background-color: #f1f5f9; color: #0f172a; line-height: 1.45;
+            margin: 0; padding: 0 0 68px 0; background-color: #f4f6f9; color: #1e293b; line-height: 1.38;
+            font-weight: 400;
         }
 
-        /* 頂部主標題與三語系切換橫幅 */
-        .app-header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0369a1 100%);
-            color: #ffffff; padding: 14px 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.18);
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-        }
-        .app-header h1 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.5px; }
-        .app-header p { margin: 2px 0 0 0; font-size: 11.5px; opacity: 0.9; font-weight: 600; }
-
-        .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .lang-switcher { display: flex; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.28); border-radius: 20px; padding: 3px; }
-        .lang-btn {
-            background: transparent; border: none; color: #cbd5e1; font-size: 12px; font-weight: 900;
-            padding: 5px 11px; border-radius: 16px; cursor: pointer; transition: all 0.15s;
-        }
-        .lang-btn.active { background: #38bdf8; color: #0f172a; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
-        .sound-toggle-btn {
-            background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
-            color: #fff; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 14px;
-            display: flex; align-items: center; justify-content: center;
-        }
-
-        .main-container { max-width: 1520px; margin: 0 auto; padding: 12px; }
-
-        /* 環境情報動態磚群 (時間 / 地點 / 降雨率 / 前6後6小時氣溫) */
-        .env-tiles-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 10px;
-        }
-        @media (max-width: 768px) { .env-tiles-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; } }
-        .env-tile {
-            border-radius: 10px; padding: 10px 12px; color: #ffffff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .env-time { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid #334155; }
-        .env-loc  { background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%); }
-        .env-rain { background: linear-gradient(135deg, #0d9488 0%, #059669 100%); }
-        .env-lbl  { font-size: 10.5px; opacity: 0.85; font-weight: 800; text-transform: uppercase; }
-        .env-main { font-size: 16px; font-weight: 900; margin: 2px 0; font-family: monospace, sans-serif; }
-        .env-sub  { font-size: 10.5px; opacity: 0.9; font-weight: 700; }
-
-        /* 前 6 小時 ~ 現在 (第7格) ~ 後 6 小時 溫度動態磚列 */
-        .hourly-tile-strip {
-            background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px;
-            padding: 9px 10px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.03);
-        }
-        .hourly-strip-head {
-            font-size: 11px; font-weight: 900; color: #334155; margin-bottom: 6px;
+        /* 頂部深色系統標題列 (對齊 GLA Field Hub 風格) */
+        .top-brand-bar {
+            background: #0f172a; color: #f8fafc; padding: 10px 14px;
             display: flex; justify-content: space-between; align-items: center;
         }
-        .hourly-cells-row {
-            display: grid; grid-template-columns: repeat(13, minmax(56px, 1fr)); gap: 5px; overflow-x: auto; padding-bottom: 2px;
-        }
-        .hour-cell {
-            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px;
-            padding: 5px 3px; text-align: center; transition: transform 0.15s;
-        }
-        .hour-cell.is-now {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            border: 2px solid #d97706; transform: scale(1.04); box-shadow: 0 2px 6px rgba(217,119,6,0.25);
-        }
-        .hc-time { font-size: 10px; font-weight: 800; color: #475569; }
-        .hour-cell.is-now .hc-time { color: #92400e; font-weight: 900; }
-        .hc-icon { font-size: 14px; margin: 1px 0; }
-        .hc-temp { font-size: 12px; font-weight: 900; color: #0f172a; }
-        .hc-pop  { font-size: 9.5px; font-weight: 800; color: #0284c7; }
+        .top-brand-bar .brand-name { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+        .top-brand-bar .sync-dot { font-size: 11px; color: #94a3b8; font-weight: 500; }
 
-        /* 搜尋輸入卡片 */
-        .search-card {
-            background: #ffffff; padding: 12px 14px; border-radius: 10px;
-            border: 1.5px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-            margin-bottom: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
-        }
-        .search-input-group { display: flex; flex: 1; min-width: 250px; gap: 8px; }
-        input[type="text"], input[type="password"] {
-            padding: 10px 13px; font-size: 14.5px; border: 1.5px solid #cbd5e1;
-            border-radius: 8px; outline: none; font-weight: 800; color: #0f172a; width: 100%;
-        }
-        input[type="text"]:focus, input[type="password"]:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.15); }
-        .btn {
-            padding: 10px 16px; font-size: 13.5px; background-color: #0284c7; color: white;
-            border: none; border-radius: 8px; cursor: pointer; font-weight: 800; white-space: nowrap;
-        }
-        .btn:active { transform: scale(0.96); }
-        .btn-export { background-color: #059669; }
-        .btn-home   { background-color: #334155; }
-        .btn-sub    { background-color: #334155; font-size: 12px; padding: 7px 12px; }
-        .btn-sub.active { background-color: #0284c7; }
+        .app-shell { max-width: 960px; margin: 0 auto; padding: 10px 12px; }
 
-        /* 功能動態磚網格 */
-        .group-label-bar {
-            font-size: 12.5px; font-weight: 900; color: #1e293b; margin: 10px 0 8px 2px;
-            display: flex; justify-content: space-between; align-items: center;
-            border-left: 4px solid #0284c7; padding-left: 8px;
+        /* 頂部膠囊控制列 (首頁 / BM EN 中 / 音效 / 重載 / 離開) */
+        .pill-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+        .pill-btn {
+            background: #ffffff; border: 1px solid #cbd5e1; color: #334155;
+            border-radius: 18px; padding: 5px 11px; font-size: 11.5px; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s;
         }
-        .live-tiles-grid { display: grid; gap: 10px; margin-bottom: 14px; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
-        @media (max-width: 640px) { .live-tiles-grid { grid-template-columns: repeat(2, 1fr); } }
+        .pill-btn:active { transform: scale(0.95); }
+        .pill-btn.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; font-weight: 700; }
+        .pill-btn.pill-warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
 
-        .live-tile {
-            border-radius: 10px; padding: 12px; cursor: pointer; min-height: 92px;
-            position: relative; overflow: hidden; border: 1.5px solid rgba(15,23,42,0.14);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: transform 0.15s ease;
+        /* 2x2 精緻環境動態磚 (時間 / 西連古晉 / 氣溫降雨率 / 前後6小時折線微圖) */
+        .env-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .env-card {
+            border-radius: 12px; padding: 10px 12px; border: 1px solid rgba(15,23,42,0.08);
+            display: flex; flex-direction: column; justify-content: space-between; min-height: 76px;
+        }
+        .ec-time { background: #e0f2fe; color: #0c4a6e; }
+        .ec-loc  { background: #f3e8ff; color: #4c1d95; }
+        .ec-temp { background: #fef9c3; color: #713f12; }
+        .ec-fore { background: #dcfce7; color: #064e3b; }
+
+        .ec-big { font-size: 18px; font-weight: 700; letter-spacing: 0.3px; font-variant-numeric: tabular-nums; }
+        .ec-mid { font-size: 13px; font-weight: 700; }
+        .ec-sub { font-size: 10.5px; opacity: 0.85; font-weight: 500; margin-top: 2px; }
+        .fore-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; }
+        .fore-toggle { background: rgba(255,255,255,0.75); border: 1px solid rgba(6,78,59,0.2); border-radius: 10px; padding: 1px 6px; font-size: 9.5px; cursor: pointer; font-weight: 700; }
+        .sparkline-box { width: 100%; height: 42px; margin-top: 2px; }
+
+        /* 搜尋輸入框 */
+        .search-bar-box {
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 8px 10px; margin-bottom: 10px; display: flex; gap: 8px; align-items: center;
+        }
+        .search-bar-box input {
+            flex: 1; border: none; outline: none; font-size: 13.5px; font-weight: 600; color: #0f172a; background: transparent;
+        }
+        .search-go-btn {
+            background: #0284c7; color: #fff; border: none; border-radius: 8px;
+            padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
+        }
+
+        /* 2欄式柔和馬卡龍功能方塊磚 (對齊 1000917402.jpg 比例) */
+        .sec-caption { font-size: 11.5px; font-weight: 700; color: #475569; margin: 8px 2px 6px 2px; display: flex; justify-content: space-between; align-items: center; }
+        .tiles-2col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+        @media (min-width: 720px) { .tiles-2col-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        .hub-tile {
+            border-radius: 12px; padding: 11px 12px; cursor: pointer; min-height: 82px;
+            border: 1px solid rgba(15,23,42,0.08); position: relative;
             display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        .live-tile:active { transform: scale(0.96); }
-        .live-tile.active-tile { border: 3px solid #0f172a; box-shadow: 0 0 0 3px rgba(15,23,42,0.18); }
+        .hub-tile:active { transform: scale(0.97); }
+        .hub-tile.active-tile { border: 2px solid #0284c7; box-shadow: 0 2px 8px rgba(2,132,199,0.2); }
 
-        .tc-1  { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; }
-        .tc-2  { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #064e3b; }
-        .tc-3  { background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); color: #4c1d95; }
-        .tc-4  { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #78350f; }
-        .tc-5  { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); color: #7c2d12; }
-        .tc-6  { background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); color: #134e4a; }
-        .tc-7  { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); color: #831843; }
-        .tc-8  { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #312e81; }
-        .tc-9  { background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%); color: #1e3a8a; }
-        .tc-10 { background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%); color: #064e3b; }
-        .tc-11 { background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%); color: #713f12; }
-        .tc-12 { background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%); color: #0f172a; }
+        .ht-gray   { background: #e2e8f0; color: #1e293b; }
+        .ht-purple { background: #ede9fe; color: #3b0764; }
+        .ht-pink   { background: #ffe4e6; color: #881337; }
+        .ht-green  { background: #dcfce7; color: #064e3b; }
+        .ht-yellow { background: #fef9c3; color: #713f12; }
+        .ht-blue   { background: #e0f2fe; color: #0c4a6e; }
+        .ht-orange { background: #ffedd5; color: #7c2d12; }
+        .ht-teal   { background: #ccfbf1; color: #134e4a; }
 
-        .tile-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-        .tile-icon { font-size: 20px; }
-        .tile-badge { font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,0.92); color: #0f172a; }
-        .tile-primary-title { font-size: 14px; font-weight: 900; line-height: 1.25; }
-        .tile-sub-langs { font-size: 10.5px; font-weight: 700; opacity: 0.85; line-height: 1.25; margin-top: 2px; }
-        .tile-live-ticker { font-size: 12px; font-weight: 900; background: rgba(255,255,255,0.75); padding: 6px 8px; border-radius: 6px; margin-top: 3px; display: none; }
-        .live-tile.flipped .tile-trilingual { display: none; }
-        .live-tile.flipped .tile-live-ticker { display: block; }
+        .ht-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+        .ht-sub   { font-size: 10.5px; font-weight: 500; opacity: 0.85; margin-top: 2px; line-height: 1.25; }
+        .ht-foot  { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+        .ht-ticker { font-size: 10px; font-weight: 600; opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 72%; }
+        .ht-tag { background: rgba(255,255,255,0.85); color: #334155; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
 
-        /* 展開內容卡片與子指標小方塊 */
-        .content-panel { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 15px; margin-bottom: 16px; display: none; }
-        .content-panel.visible { display: block; }
-        .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; }
-        .panel-title-box h3 { margin: 0; font-size: 16.5px; font-weight: 900; color: #0f172a; }
-        .panel-title-box p { margin: 2px 0 0 0; font-size: 11.5px; color: #475569; font-weight: 700; }
+        /* 展開內容面板：緊湊自適應手機寬度、絕不扁平、絕不橫向溢出 */
+        .detail-panel {
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 12px; margin-bottom: 14px; display: none;
+        }
+        .detail-panel.visible { display: block; }
+        .dp-header {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px;
+        }
+        .dp-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
+        .dp-sub   { font-size: 10.5px; color: #64748b; margin: 1px 0 0 0; }
+        .mini-export-btn {
+            background: #059669; color: #fff; border: none; border-radius: 14px;
+            padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        }
 
-        .mini-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 9px; margin-bottom: 14px; }
-        .mini-tile { border-radius: 8px; padding: 10px 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; text-align: center; }
-        .mini-tile.mt-ok     { background: #f0fdf4; border-color: #10b981; color: #065f46; }
-        .mini-tile.mt-warn   { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
-        .mini-tile.mt-danger { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
-        .mini-tile.mt-blue   { background: #f0f9ff; border-color: #0284c7; color: #075985; }
-        .mini-tile.mt-purple { background: #faf5ff; border-color: #9333ea; color: #581c87; }
-        .mini-lbl { font-size: 11px; font-weight: 800; opacity: 0.85; margin-bottom: 3px; }
-        .mini-val { font-size: 15.5px; font-weight: 900; line-height: 1.25; }
-        .mini-sub { font-size: 10.5px; font-weight: 700; margin-top: 2px; opacity: 0.85; }
+        /* 子指標微方塊 (2~3 欄緊湊排列) */
+        .kpi-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+        @media (min-width: 600px) { .kpi-mini-grid { grid-template-columns: repeat(3, 1fr); } }
+        .kpi-card { border-radius: 8px; padding: 7px 8px; border: 1px solid #e2e8f0; background: #f8fafc; text-align: center; }
+        .kpi-card.kc-ok     { background: #f0fdf4; border-color: #86efac; color: #065f46; }
+        .kpi-card.kc-warn   { background: #fffbeb; border-color: #fde047; color: #854d0e; }
+        .kpi-card.kc-danger { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+        .kpi-card.kc-blue   { background: #f0f9ff; border-color: #7dd3fc; color: #075985; }
+        .kpi-lbl { font-size: 10px; font-weight: 600; opacity: 0.85; }
+        .kpi-val { font-size: 13.5px; font-weight: 700; margin: 1px 0; }
+        .kpi-sub { font-size: 9.5px; opacity: 0.8; }
 
-        .breed-Y { background-color: var(--breed-y-bg) !important; border: 1.8px solid var(--breed-y-border) !important; }
-        .breed-L { background-color: var(--breed-l-bg) !important; border: 1.8px solid var(--breed-l-border) !important; }
-        .breed-D { background-color: var(--breed-d-bg) !important; border: 1.8px solid var(--breed-d-border) !important; }
-        .breed-LY { background-color: var(--breed-ly-bg) !important; border: 1.8px solid var(--breed-ly-border) !important; }
-        .breed-DEFAULT { background-color: #ffffff !important; border: 1.8px solid #94a3b8 !important; }
+        /* 核心修正：手機 100% 寬度自動換行緊湊表格（絕不左右滑動、不切斷欄位） */
+        .compact-table-box { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+        .compact-table {
+            width: 100%; table-layout: fixed; border-collapse: collapse;
+            font-size: 10.5px; color: #000000; text-align: center; background: #ffffff;
+        }
+        .compact-table th {
+            background: #1e293b; color: #ffffff; font-weight: 600;
+            padding: 5px 2px; border: 1px solid #334155; font-size: 10px;
+            word-break: break-word; line-height: 1.2; vertical-align: bottom;
+        }
+        .compact-table td {
+            padding: 5px 2px; border: 1px solid #e2e8f0; color: #000000; font-weight: 500;
+            word-break: break-word; line-height: 1.25; vertical-align: middle;
+        }
+        .compact-table tr:nth-child(even) { background-color: #f8fafc; }
 
-        .data-table-wrapper { width: 100%; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; }
-        .excel-data-table { width: 100%; border-collapse: collapse; font-size: 12px; background-color: #fff; white-space: nowrap; text-align: center; color: #000000; }
-        .excel-data-table th { background: #1e293b; color: #ffffff; font-weight: 800; padding: 7px 10px; border: 1px solid #334155; font-size: 11.5px; text-align: center; vertical-align: bottom; }
-        .excel-data-table td { padding: 6px 10px; border: 1px solid #e2e8f0; color: #000000; font-weight: 600; text-align: center; vertical-align: middle; }
-        .excel-data-table tr:nth-child(even) { background-color: #f8fafc; }
+        /* 精緻報表卡片（比例高挑清晰、絕不扁平） */
+        .chart-report-card {
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+            padding: 10px; margin-bottom: 12px;
+        }
+        .chart-report-title {
+            font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;
+            padding-left: 7px; border-left: 3.5px solid #0284c7;
+        }
+        .chart-fixed-wrap { width: 100%; height: 215px; position: relative; margin-bottom: 8px; }
 
-        .report-block-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
-        .report-block-title { font-size: 14.5px; font-weight: 900; color: #0f172a; margin-bottom: 10px; padding-left: 8px; border-left: 4px solid #0284c7; }
-        .chart-canvas-box { width: 100%; max-height: 270px; margin-bottom: 12px; position: relative; }
+        .breed-Y { background-color: var(--breed-y-bg) !important; border: 1.5px solid var(--breed-y-border) !important; }
+        .breed-L { background-color: var(--breed-l-bg) !important; border: 1.5px solid var(--breed-l-border) !important; }
+        .breed-D { background-color: var(--breed-d-bg) !important; border: 1.5px solid var(--breed-d-border) !important; }
+        .breed-LY { background-color: var(--breed-ly-bg) !important; border: 1.5px solid var(--breed-ly-border) !important; }
+        .breed-DEFAULT { background-color: #ffffff !important; border: 1.5px solid #94a3b8 !important; }
 
-        .dynamic-scroll-area { position: relative; width: 100%; overflow: auto; background: #ffffff; border-radius: 6px; border: 1px solid #cbd5e1; }
+        .tree-scroll-wrap { position: relative; width: 100%; overflow: auto; background: #fafbfc; border-radius: 8px; border: 1px solid #cbd5e1; }
         svg.orthogonal-svg { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
-        .tree-node-box { position: absolute; border-radius: 6px; padding: 5px 8px; display: flex; flex-direction: column; justify-content: center; text-align: center; z-index: 2; }
-        .guard-banner { padding: 12px 15px; border-radius: 8px; margin-bottom: 12px; font-weight: 800; font-size: 13.5px; border-left: 6px solid; }
-        .guard-ok { background: #f0fdf4; border-color: #059669; color: #065f46; }
-        .guard-warn { background: #fffbeb; border-color: #d97706; color: #92400e; }
-        .guard-danger { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+        .tree-node-box { position: absolute; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; justify-content: center; text-align: center; z-index: 2; }
 
-        .cross-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        @media (max-width: 820px) { .cross-grid { grid-template-columns: 1fr; } }
-        .family-row-card { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; }
-        .family-tag-pill { min-width: 145px; padding: 6px 10px; border-radius: 5px; font-weight: 900; font-size: 12px; text-align: center; border: 1.5px solid #0284c7; background: #e0f2fe; color: #0c4a6e; }
-        .family-ears-box { font-size: 12px; font-weight: 700; color: #000000; word-break: break-word; }
+        .guard-msg { padding: 9px 11px; border-radius: 8px; margin-bottom: 8px; font-weight: 600; font-size: 12px; border-left: 4px solid; }
+        .gm-ok { background: #f0fdf4; border-color: #10b981; color: #065f46; }
+        .gm-warn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+        .gm-danger { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
 
-        /* 底部原生導覽列（首頁 / 搜耳號 / 匯出 / 退出） */
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 0; width: 100%; height: 66px;
-            background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(8px);
-            display: flex; justify-content: space-around; align-items: center;
-            z-index: 9990; border-top: 1px solid #334155;
+        .family-item-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; background: #f8fafc; padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; }
+        .family-pill { min-width: 110px; padding: 4px 7px; border-radius: 5px; font-weight: 700; font-size: 11px; text-align: center; border: 1px solid #0284c7; background: #e0f2fe; color: #0c4a6e; }
+        .family-ears { font-size: 11px; color: #0f172a; word-break: break-word; }
+
+        /* 底部極簡導覽列 */
+        .bottom-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 56px;
+            background: #ffffff; border-top: 1px solid #cbd5e1;
+            display: flex; justify-content: space-around; align-items: center; z-index: 9990;
         }
-        .nav-item { color: #cbd5e1; text-align: center; font-size: 11px; font-weight: 800; cursor: pointer; padding: 5px 12px; border-radius: 8px; }
-        .nav-item:hover, .nav-item:active { color: #38bdf8; background: rgba(56,189,248,0.14); }
-        .nav-item.nav-exit { color: #fca5a5; }
-        .nav-item span { display: block; font-size: 19px; margin-bottom: 2px; }
+        .bb-item { color: #475569; text-align: center; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 12px; }
+        .bb-item span { display: block; font-size: 16px; }
 
+        /* 門禁視窗 */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(9, 13, 22, 0.94); backdrop-filter: blur(6px);
+            background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(5px);
             display: flex; justify-content: center; align-items: center; z-index: 999999;
         }
-        .modal-box { background: #ffffff; border-radius: 14px; width: 92%; max-width: 420px; padding: 26px 22px; text-align: center; }
-        #toastNotify { position: fixed; top: 58px; right: 14px; background: rgba(15, 23, 42, 0.92); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12.5px; font-weight: 700; display: none; z-index: 99999; }
+        .modal-box { background: #ffffff; border-radius: 14px; width: 90%; max-width: 390px; padding: 22px 20px; text-align: center; }
+        #toastNotify { position: fixed; top: 52px; right: 12px; background: rgba(15, 23, 42, 0.9); color: #fff; padding: 6px 14px; border-radius: 16px; font-size: 11.5px; display: none; z-index: 99999; }
     </style>
 </head>
 <body>
     <div id="toastNotify">🐖 ...</div>
 
-    <!-- 強制單一密碼門禁 -->
+    <!-- 密碼門禁 -->
     <div id="authGateModal" class="modal-overlay">
         <div class="modal-box">
-            <div style="font-size:44px; margin-bottom:6px;">🐖</div>
-            <div style="font-size:20px; font-weight:900; color:#0f172a; margin-bottom:4px;">Platform Operasi Ladang GLA</div>
-            <div style="font-size:12px; color:#475569; font-weight:700; margin-bottom:14px;">
-                GLA Farm Field Operations Platform ｜ GLA現場作業平臺<br>
+            <div style="font-size:38px; margin-bottom:4px;">🐖</div>
+            <div style="font-size:18px; font-weight:700; color:#0f172a; margin-bottom:4px;">GLA Field Hub</div>
+            <div style="font-size:11.5px; color:#64748b; margin-bottom:14px;">
                 Sila Masukkan Kata Laluan / Enter Password / 請輸入密碼
             </div>
-            <div style="display:flex; justify-content:center; gap:6px; margin-bottom:14px;">
-                <button class="btn btn-sub active" id="gateLang_ms" onclick="setLanguage('ms')">Bahasa Melayu</button>
-                <button class="btn btn-sub" id="gateLang_en" onclick="setLanguage('en')">English</button>
-                <button class="btn btn-sub" id="gateLang_zh" onclick="setLanguage('zh')">繁體中文</button>
-            </div>
-            <input type="password" id="gatePasswordInput" placeholder="Kata laluan / Password / 密碼..." style="text-align:center; font-size:17px; letter-spacing:2px; margin-bottom:14px;" onkeydown="if(event.key==='Enter') handleGateLogin()">
-            <button class="btn" onclick="handleGateLogin()" id="gateSubmitBtn" style="width:100%; padding:12px 0; font-size:15px;">Log Masuk / Login / 確認登入</button>
+            <input type="password" id="gatePasswordInput" placeholder="Kata laluan / Password / 密碼..." style="width:100%; padding:10px; font-size:16px; text-align:center; border:1.5px solid #cbd5e1; border-radius:8px; margin-bottom:12px;" onkeydown="if(event.key==='Enter') handleGateLogin()">
+            <button onclick="handleGateLogin()" style="width:100%; padding:11px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer;">Log Masuk / Login / 確認登入</button>
         </div>
     </div>
 
-    <!-- 頂部標題與三語系切換 -->
-    <div class="app-header">
-        <div>
-            <h1 id="uiAppTitle">Platform Operasi Ladang GLA</h1>
-            <p id="uiAppSub">GLA Farm Field Operations Platform • GLA現場作業平臺</p>
-        </div>
-        <div class="header-controls">
-            <div class="lang-switcher">
-                <button class="lang-btn active" id="btnLang_ms" onclick="setLanguage('ms')">BM</button>
-                <button class="lang-btn" id="btnLang_en" onclick="setLanguage('en')">EN</button>
-                <button class="lang-btn" id="btnLang_zh" onclick="setLanguage('zh')">中文</button>
-            </div>
-            <button class="sound-toggle-btn" id="soundToggleBtn" onclick="toggleSound()" title="Bunyi / Sound / 音效">🔔</button>
-        </div>
+    <!-- 頂部深色條 -->
+    <div class="top-brand-bar">
+        <span class="brand-name">GLA Field Hub</span>
+        <span class="sync-dot" id="syncDotText">🔒 Locked</span>
     </div>
 
-    <div class="main-container">
-        <!-- 環境動態磚群：時間磚 / 地點磚 / 降雨率與氣溫磚 -->
-        <div class="env-tiles-grid">
-            <div class="env-tile env-time">
-                <div class="env-lbl" id="lblEnvTime">MASA & MINGGU / TIME</div>
-                <div class="env-main" id="liveClock">00:00:00</div>
-                <div class="env-sub" id="liveDate">2026/12/01</div>
+    <div class="app-shell">
+        <!-- 膠囊工具列 (對齊參考圖 1000917402.jpg) -->
+        <div class="pill-toolbar">
+            <button class="pill-btn" onclick="goHomeView()" id="btnTopHome">🏠 Utama</button>
+            <button class="pill-btn active" id="btnLang_ms" onclick="setLanguage('ms')">BM</button>
+            <button class="pill-btn" id="btnLang_en" onclick="setLanguage('en')">EN</button>
+            <button class="pill-btn" id="btnLang_zh" onclick="setLanguage('zh')">中</button>
+            <button class="pill-btn" id="soundToggleBtn" onclick="toggleSound()">🔔 音效：開</button>
+            <button class="pill-btn" onclick="refreshDataOnly()" id="btnTopReload">🔄 重新載入</button>
+            <button class="pill-btn pill-warn" onclick="exitAndLockSystem()" id="btnTopExit">🚪 離開</button>
+        </div>
+
+        <!-- 2x2 精緻環境動態磚 -->
+        <div class="env-grid-2x2">
+            <div class="env-card ec-time">
+                <div class="ec-big" id="liveClock">00:00:00</div>
+                <div class="ec-sub" id="liveDate">2026-12-01</div>
             </div>
-            <div class="env-tile env-loc">
-                <div class="env-lbl" id="lblEnvLoc">LOKASI LADANG / LOCATION</div>
-                <div class="env-main" id="liveLocName">Serian, Sarawak</div>
-                <div class="env-sub" id="liveLocCoord">1.17°N, 110.57°E</div>
+            <div class="env-card ec-loc">
+                <div class="ec-mid" id="liveLocName">西連・古晉 (GP)</div>
+                <div class="ec-sub" id="liveLocCoord">Serian, Sarawak</div>
             </div>
-            <div class="env-tile env-rain">
-                <div class="env-lbl" id="lblEnvRain">SUHU & HUJAN / RAIN %</div>
-                <div class="env-main" id="liveNowWeather">28°C | 💧 20%</div>
-                <div class="env-sub" id="syncStatusSub">Menunggu Log Masuk...</div>
+            <div class="env-card ec-temp">
+                <div class="ec-big" id="liveNowTemp">28°C</div>
+                <div class="ec-sub" id="liveRainProb">今日有降雨機率 (20%)</div>
+            </div>
+            <div class="env-card ec-fore">
+                <div class="fore-head">
+                    <span id="lblForeTitle">現在前後 6 小時預報</span>
+                    <button class="fore-toggle" onclick="toggleForeSpan()" id="btnForeSpan">±3H/±6H</button>
+                </div>
+                <div class="sparkline-box"><canvas id="weatherSparkline"></canvas></div>
             </div>
         </div>
 
-        <!-- 前 6 小時 ~ 現在 (正中央) ~ 後 6 小時 溫度動態磚列 -->
-        <div class="hourly-tile-strip">
-            <div class="hourly-strip-head">
-                <span id="lblHourlyTitle">🌡️ Ramalan Suhu & Hujan (-6 Jam ◀ SEKARANG ▶ +6 Jam)</span>
-                <span id="lblHourlyHint" style="color:#d97706;">★ Tengah = Masa Kini</span>
-            </div>
-            <div class="hourly-cells-row" id="hourlyCellsRow"></div>
+        <!-- 耳號查詢列 -->
+        <div class="search-bar-box">
+            <input type="text" id="earInput" placeholder="Masukkan No. Telinga (cth: DD26081, D1400)" onkeydown="if(event.key==='Enter') executeSearch()">
+            <button class="search-go-btn" onclick="executeSearch()" id="btnSearchExec">🔍 Cari</button>
         </div>
 
-        <!-- 耳號搜尋列 -->
-        <div class="search-card">
-            <div class="search-input-group">
-                <input type="text" id="earInput" placeholder="Masukkan No. Telinga (cth: DD26081, D1400)" onkeydown="if(event.key==='Enter') executeSearch()">
-                <button class="btn" id="btnSearchExec" onclick="executeSearch()">🔍 Cari / Search</button>
-            </div>
-            <div style="font-size:12px; color:#475569; font-weight:700;" id="dbMetaInfo">Sila log masuk dahulu...</div>
-        </div>
-
-        <!-- 功能動態磚網格 -->
+        <!-- 動態方塊磚牆 -->
         <div id="tilesMountSection" style="display:none;">
-            <div class="group-label-bar">
-                <span id="lblGroupA">🐖 Modul Carian Individu / Individual Lookup</span>
-                <span id="activeAnimalBadge" style="color:#0284c7; font-size:13px;"></span>
+            <div class="sec-caption">
+                <span id="lblGroupA">🐖 Modul Carian Individu</span>
+                <span id="activeAnimalBadge" style="color:#0284c7;"></span>
             </div>
-            <div class="live-tiles-grid" id="indivTilesContainer"></div>
+            <div class="tiles-2col-grid" id="indivTilesContainer"></div>
 
             <div id="herdGroupWrapper" style="display:none;">
-                <div class="group-label-bar" style="border-color:#059669;">
-                    <span id="lblGroupB">📊 Laporan Analisis Ladang / Herd Analytics</span>
+                <div class="sec-caption">
+                    <span id="lblGroupB">📊 Laporan Analisis Ladang</span>
                 </div>
-                <div class="live-tiles-grid" id="herdTilesContainer"></div>
+                <div class="tiles-2col-grid" id="herdTilesContainer"></div>
             </div>
         </div>
 
-        <!-- 展開內容面板 -->
+        <!-- 展開明細面板 -->
         <div id="panelsMountPoint"></div>
     </div>
 
-    <!-- 底部導覽列（首頁 / 搜耳號 / 匯出 / 退出） -->
-    <div class="bottom-nav">
-        <div class="nav-item" onclick="goHomeView()"><span id="navIconHome">🏠</span><div id="navTxtHome">Utama<br>Home</div></div>
-        <div class="nav-item" onclick="focusSearch()"><span id="navIconSearch">🔍</span><div id="navTxtSearch">Cari<br>Search</div></div>
-        <div class="nav-item" onclick="exportCurrentVisiblePanel()"><span id="navIconExport">📸</span><div id="navTxtExport">Eksport<br>Export</div></div>
-        <div class="nav-item nav-exit" onclick="exitAndLockSystem()"><span id="navIconExit">🚪</span><div id="navTxtExit">Keluar<br>Exit</div></div>
+    <!-- 底部極簡導覽 -->
+    <div class="bottom-bar">
+        <div class="bb-item" onclick="goHomeView()"><span>🏠</span><div id="navHome">Utama</div></div>
+        <div class="bb-item" onclick="focusSearch()"><span>🔍</span><div id="navSearch">Cari</div></div>
+        <div class="bb-item" onclick="exportCurrentVisiblePanel()"><span>📸</span><div id="navExport">Eksport</div></div>
+        <div class="bb-item" onclick="exitAndLockSystem()" style="color:#dc2626;"><span>🚪</span><div id="navExit">Keluar</div></div>
     </div>
 
     <script>
         const GAS_AUDIT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-NlTsbMAOvDmWWx334q9Mi_qiw3LV6OpqWqnVumJcNgxQTYIYJ-Pzbys6W69cVT6r7A/exec";
         const SITE_NAME = "GLA_Pedigree_Tree";
 
-        let curLang = "ms"; // 預設馬來語 (ms -> en -> zh)
+        let curLang = "ms";
         let soundEnabled = true;
         let audioCtx = null;
+        let foreSpanHours = 6; // 6 or 3
+        let sparkChart = null;
 
-        let currentTier = 0, tierLogCode = "", dbPayload = null;
+        let currentTier = 0, tierLogCode = "", currentJsonFile = "", dbPayload = null;
         let queryEarsList = [], currentRecord = null, currentMatchedList = [], activeModId = null;
         let clientIP = "Unknown", deviceId = "", deviceModel = "", lastQueryTime = Date.now(), lastQueryEar = "-", queryCountInSession = 0;
         let activeChartInstances = [];
 
-        // =========================================================================
-        // 1. 物理合成「輕脆彈玻璃珠音效」(Web Audio API Glass Chime)
-        // =========================================================================
-        function playGlassTap(pitchType) {
+        // 輕脆彈玻璃珠點擊音效
+        function playGlassTap(type) {
             if (!soundEnabled) return;
             try {
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
-
                 const now = audioCtx.currentTime;
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-
-                // 清脆玻璃高頻泛音 (1320Hz ~ 1760Hz)
-                const baseFreq = pitchType === 'home' ? 1567.98 : (pitchType === 'exit' ? 987.77 : 1396.91);
+                const freq = type === 'home' ? 1567.98 : (type === 'exit' ? 987.77 : 1396.91);
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(baseFreq, now);
-                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.18, now + 0.045);
-
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.15, now + 0.04);
                 gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.09, now + 0.008); // 輕柔不刺耳
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + 0.12);
+                gain.gain.linearRampToValueAtTime(0.08, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.11);
             } catch (e) {}
-            if (navigator.vibrate) navigator.vibrate(18);
+            if (navigator.vibrate) navigator.vibrate(15);
         }
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
-            document.getElementById('soundToggleBtn').innerText = soundEnabled ? '🔔' : '🔇';
+            updateLangTexts();
             if (soundEnabled) playGlassTap('tap');
         }
 
-        // =========================================================================
-        // 2. 三語系字典 (Bahasa Melayu -> English -> 繁體中文)
-        // =========================================================================
         const I18N = {
             ms: {
-                title: "Platform Operasi Ladang GLA",
-                sub: "GLA Farm Field Operations • GLA現場作業平臺",
-                envTime: "MASA & TARIKH",
-                envLoc: "LOKASI LADANG",
-                envRain: "SUHU & KADAR HUJAN",
-                hourlyTitle: "🌡️ Ramalan Suhu & Hujan (-6 Jam ◀ SEKARANG ▶ +6 Jam)",
-                hourlyHint: "★ Tengah = Masa Kini",
-                nowLabel: "KINI",
-                searchPh: "Masukkan No. Telinga (cth: DD26081, D1400, Y1266)",
-                searchBtn: "🔍 Cari",
-                groupA: "🐖 Modul Carian Individu (Ketik Jubin)",
-                groupB: "📊 Laporan Analisis & Prestasi Ladang",
-                navHome: "Utama",
-                navSearch: "Cari",
-                navExport: "Eksport",
-                navExit: "Keluar",
-                btnHomePanel: "🏠 Utama",
-                btnExportPanel: "📸 Eksport PNG",
-                pendingBadge: "Sedia",
-                reportBadge: "Laporan",
-                exitConfirm: "Adakah anda pasti mahu keluar dan mengunci sistem? / Confirm Exit?",
-                waitLogin: "Menunggu log masuk..."
+                home: "🏠 Utama", soundOn: "🔔 Bunyi: On", soundOff: "🔇 Bunyi: Off", reload: "🔄 Muat Semula", exit: "🚪 Keluar",
+                locName: "Serian • Kuching (GP)", foreTitle: "Ramalan ±6 Jam",
+                searchPh: "No. Telinga (cth: DD26081, D1400)", searchBtn: "🔍 Cari",
+                groupA: "🐖 Carian Individu", groupB: "📊 Laporan Ladang",
+                navHome: "Utama", navSearch: "Cari", navExport: "Eksport", navExit: "Keluar",
+                btnExport: "📸 Eksport", exitConfirm: "Keluar dan kunci sistem? / Confirm Exit?"
             },
             en: {
-                title: "GLA Farm Field Operations Platform",
-                sub: "Platform Operasi Ladang GLA • GLA現場作業平臺",
-                envTime: "TIME & DATE",
-                envLoc: "FARM LOCATION",
-                envRain: "TEMP & RAIN PROB.",
-                hourlyTitle: "🌡️ Temp & Rain Trend (-6 Hrs ◀ NOW ▶ +6 Hrs)",
-                hourlyHint: "★ Center = Current Hour",
-                nowLabel: "NOW",
-                searchPh: "Enter Ear Tag(s) (e.g. DD26081, D1400, Y1266)",
-                searchBtn: "🔍 Search",
-                groupA: "🐖 Individual Lookup Tiles (Tap to Open)",
-                groupB: "📊 Herd Analytics & Production Reports",
-                navHome: "Home",
-                navSearch: "Search",
-                navExport: "Export",
-                navExit: "Exit",
-                btnHomePanel: "🏠 Home",
-                btnExportPanel: "📸 Export PNG",
-                pendingBadge: "Ready",
-                reportBadge: "Report",
-                exitConfirm: "Exit and lock current session?",
-                waitLogin: "Waiting for login..."
+                home: "🏠 Home", soundOn: "🔔 Sound: On", soundOff: "🔇 Sound: Off", reload: "🔄 Reload", exit: "🚪 Exit",
+                locName: "Serian • Kuching (GP)", foreTitle: "±6 Hr Forecast",
+                searchPh: "Ear Tag(s) (e.g. DD26081, D1400)", searchBtn: "🔍 Search",
+                groupA: "🐖 Individual Lookup", groupB: "📊 Herd Analytics",
+                navHome: "Home", navSearch: "Search", navExport: "Export", navExit: "Exit",
+                btnExport: "📸 Export", exitConfirm: "Exit and lock current session?"
             },
             zh: {
-                title: "GLA現場作業平臺",
-                sub: "Platform Operasi Ladang GLA • GLA Farm Operations",
-                envTime: "現在時間與日期",
-                envLoc: "牧場定位地點",
-                envRain: "現在氣溫與降雨率",
-                hourlyTitle: "🌡️ 氣溫與降雨率動態磚（前 6 小時 ◀ 現在 ▶ 後 6 小時）",
-                hourlyHint: "★ 正中央高亮 = 現在時刻",
-                nowLabel: "現在",
-                searchPh: "輸入單頭或多頭耳號（逗號隔開，如: DD26081, D1400）",
-                searchBtn: "🔍 查詢",
-                groupA: "🐖 個體耳號動態追蹤磚（點擊開啟）",
-                groupB: "📊 全場戰情與群體分析報表磚",
-                navHome: "首頁",
-                navSearch: "搜耳號",
-                navExport: "證書匯出",
-                navExit: "退出",
-                btnHomePanel: "🏠 回首頁",
-                btnExportPanel: "📸 證書級匯出",
-                pendingBadge: "待查詢",
-                reportBadge: "全場報表",
-                exitConfirm: "確定要退出並鎖定目前登入狀態嗎？",
-                waitLogin: "等待密碼登入..."
+                home: "🏠 首頁", soundOn: "🔔 音效：開", soundOff: "🔇 音效：關", reload: "🔄 重新載入", exit: "🚪 離開",
+                locName: "西連・古晉 (GP)", foreTitle: "現在前後 6 小時預報",
+                searchPh: "輸入單頭或多頭耳號（如: DD26081, D1400）", searchBtn: "🔍 查詢",
+                groupA: "🐖 個體動態查詢", groupB: "📊 全場戰情分析報表",
+                navHome: "首頁", navSearch: "搜耳號", navExport: "匯出", navExit: "離開",
+                btnExport: "📸 匯出", exitConfirm: "確定要離開並鎖定系統嗎？"
             }
         };
+
+        function updateLangTexts() {
+            const t = I18N[curLang];
+            document.getElementById('btnTopHome').innerText = t.home;
+            document.getElementById('soundToggleBtn').innerText = soundEnabled ? t.soundOn : t.soundOff;
+            document.getElementById('btnTopReload').innerText = t.reload;
+            document.getElementById('btnTopExit').innerText = t.exit;
+            document.getElementById('liveLocName').innerText = t.locName;
+            document.getElementById('lblForeTitle').innerText = t.foreTitle;
+            document.getElementById('earInput').placeholder = t.searchPh;
+            document.getElementById('btnSearchExec').innerText = t.searchBtn;
+            document.getElementById('lblGroupA').innerText = t.groupA;
+            document.getElementById('lblGroupB').innerText = t.groupB;
+            document.getElementById('navHome').innerText = t.navHome;
+            document.getElementById('navSearch').innerText = t.navSearch;
+            document.getElementById('navExport').innerText = t.navExport;
+            document.getElementById('navExit').innerText = t.navExit;
+        }
 
         function setLanguage(lang) {
             curLang = lang;
             playGlassTap('tap');
             ['ms', 'en', 'zh'].forEach(l => {
-                const b1 = document.getElementById('btnLang_' + l);
-                const b2 = document.getElementById('gateLang_' + l);
-                if (b1) b1.classList.toggle('active', l === lang);
-                if (b2) b2.classList.toggle('active', l === lang);
+                const b = document.getElementById('btnLang_' + l);
+                if (b) b.classList.toggle('active', l === lang);
             });
-            const t = I18N[lang];
-            document.getElementById('uiAppTitle').innerText = t.title;
-            document.getElementById('uiAppSub').innerText = t.sub;
-            document.getElementById('lblEnvTime').innerText = t.envTime;
-            document.getElementById('lblEnvLoc').innerText = t.envLoc;
-            document.getElementById('lblEnvRain').innerText = t.envRain;
-            document.getElementById('lblHourlyTitle').innerText = t.hourlyTitle;
-            document.getElementById('lblHourlyHint').innerText = t.hourlyHint;
-            document.getElementById('earInput').placeholder = t.searchPh;
-            document.getElementById('btnSearchExec').innerText = t.searchBtn;
-            document.getElementById('lblGroupA').innerText = t.groupA;
-            document.getElementById('lblGroupB').innerText = t.groupB;
-            document.getElementById('navTxtHome').innerText = t.navHome;
-            document.getElementById('navTxtSearch').innerText = t.navSearch;
-            document.getElementById('navTxtExport').innerText = t.navExport;
-            document.getElementById('navTxtExit').innerText = t.navExit;
-
+            updateLangTexts();
+            if (window._cachedWeather) applyWeatherData(window._cachedWeather);
             if (dbPayload) renderAllTilesWall();
             if (activeModId) renderModuleContent(activeModId);
-            renderHourlyWeatherTiles(window._cachedHourlyData);
         }
 
-        // =========================================================================
-        // 3. 環境動態磚：即時時鐘 + GPS 牧場地點 + 前6後6小時氣溫與降雨率
-        // =========================================================================
-        function initEnvironmentTiles() {
+        // 環境動態磚與前後 6 小時折線微圖（對齊參考圖 1000917402.jpg）
+        function initEnvironment() {
             function tick() {
                 const now = new Date();
                 document.getElementById('liveClock').innerText = now.toTimeString().slice(0, 8);
-                document.getElementById('liveDate').innerText = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+                document.getElementById('liveDate').innerText = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
             }
-            tick();
-            setInterval(tick, 1000);
+            tick(); setInterval(tick, 1000);
 
-            // 預設牧場座標：Serian, Sarawak (1.1667, 110.5667)，若有授權 GPS 自動更新精確位置
-            let lat = 1.1667, lon = 110.5667;
+            const fetchW = (lat, lon) => {
+                fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=temperature_2m,precipitation_probability&timezone=auto&past_days=1&forecast_days=2`)
+                    .then(r => r.json()).then(d => {
+                        window._cachedWeather = d;
+                        applyWeatherData(d);
+                    }).catch(() => applyWeatherData(null));
+            };
             if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(pos => {
-                    lat = pos.coords.latitude;
-                    lon = pos.coords.longitude;
-                    document.getElementById('liveLocCoord').innerText = `${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E (GPS)`;
-                    fetchWeatherForecast(lat, lon);
-                }, () => {
-                    fetchWeatherForecast(lat, lon);
-                }, { timeout: 4000 });
+                navigator.geolocation.getCurrentPosition(p => {
+                    document.getElementById('liveLocCoord').innerText = `${p.coords.latitude.toFixed(2)}°N, ${p.coords.longitude.toFixed(2)}°E`;
+                    fetchW(p.coords.latitude, p.coords.longitude);
+                }, () => fetchW(1.1667, 110.5667), { timeout: 3500 });
             } else {
-                fetchWeatherForecast(lat, lon);
+                fetchW(1.1667, 110.5667);
             }
         }
 
-        function fetchWeatherForecast(lat, lon) {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=temperature_2m,precipitation_probability,weathercode&timezone=auto&past_days=1&forecast_days=2`;
-            fetch(url).then(r => r.json()).then(data => {
-                window._cachedHourlyData = data;
-                if (data && data.current_weather) {
-                    const curTemp = Math.round(data.current_weather.temperature);
-                    let curPop = 20;
-                    if (data.hourly && data.hourly.time) {
-                        const nowIsoPrefix = new Date().toISOString().slice(0, 13);
-                        const idx = data.hourly.time.findIndex(t => t.startsWith(nowIsoPrefix));
-                        if (idx >= 0 && data.hourly.precipitation_probability) {
-                            curPop = data.hourly.precipitation_probability[idx] ?? 20;
-                        }
-                    }
-                    document.getElementById('liveNowWeather').innerText = `${curTemp}°C | 💧 ${curPop}%`;
+        function toggleForeSpan() {
+            playGlassTap('tap');
+            foreSpanHours = foreSpanHours === 6 ? 3 : 6;
+            applyWeatherData(window._cachedWeather || null);
+        }
+
+        function applyWeatherData(data) {
+            const now = new Date();
+            const curHour = now.getHours();
+            let curTemp = 27, curPop = 25, centerIdx = -1;
+
+            if (data && data.current_weather) curTemp = Math.round(data.current_weather.temperature);
+            if (data && data.hourly && data.hourly.time) {
+                const pad = n => String(n).padStart(2, '0');
+                const key = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(curHour)}:00`;
+                centerIdx = data.hourly.time.indexOf(key);
+                if (centerIdx >= 0 && data.hourly.precipitation_probability) {
+                    curPop = data.hourly.precipitation_probability[centerIdx] ?? 25;
                 }
-                renderHourlyWeatherTiles(data);
-            }).catch(() => {
-                renderHourlyWeatherTiles(null);
+            }
+
+            document.getElementById('liveNowTemp').innerText = `${curTemp}°C`;
+            const rainText = curLang === 'ms' ? `Kebarangkalian Hujan (${curPop}%)`
+                : (curLang === 'en' ? `Rain Probability (${curPop}%)` : `今日有降雨機率 (${curPop}%)`);
+            document.getElementById('liveRainProb').innerText = rainText;
+
+            const labels = [], temps = [], pointColors = [], pointRadii = [];
+            for (let off = -foreSpanHours; off <= foreSpanHours; off++) {
+                const hObj = new Date(now.getTime() + off * 3600000);
+                labels.push(off === 0 ? (curLang==='zh'?'現在':'NOW') : `${String(hObj.getHours()).padStart(2,'0')}:00`);
+                let tv = curTemp;
+                if (centerIdx >= 0 && data.hourly.temperature_2m[centerIdx + off] !== undefined) {
+                    tv = Math.round(data.hourly.temperature_2m[centerIdx + off]);
+                } else {
+                    tv = Math.round(27 + 3 * Math.sin((hObj.getHours() - 9) * Math.PI / 12));
+                }
+                temps.push(tv);
+                pointColors.push(off === 0 ? '#dc2626' : '#059669');
+                pointRadii.push(off === 0 ? 4 : 2);
+            }
+
+            const canvas = document.getElementById('weatherSparkline');
+            if (!canvas || typeof Chart === 'undefined') return;
+            if (sparkChart) sparkChart.destroy();
+            sparkChart = new Chart(canvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: temps,
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(16, 185, 129, 0.18)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.35,
+                        pointBackgroundColor: pointColors,
+                        pointRadius: pointRadii
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: true } },
+                    scales: {
+                        x: { display: true, grid: { display: false }, ticks: { font: { size: 8 }, maxTicksLimit: 3, color: '#064e3b' } },
+                        y: { display: false, min: Math.min(...temps) - 2, max: Math.max(...temps) + 2 }
+                    }
+                }
             });
         }
 
-        function renderHourlyWeatherTiles(data) {
-            const row = document.getElementById('hourlyCellsRow');
-            if (!row) return;
-            const now = new Date();
-            const curHour = now.getHours();
-            const t = I18N[curLang];
-
-            // 找出當前整點在 hourly.time 中的索引，往前取 6 小時、往後取 6 小時（共 13 格，第 7 格為現在）
-            let centerIdx = -1;
-            if (data && data.hourly && data.hourly.time) {
-                const pad = n => String(n).padStart(2, '0');
-                const localKey = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(curHour)}:00`;
-                centerIdx = data.hourly.time.indexOf(localKey);
-            }
-
-            let html = "";
-            for (let offset = -6; offset <= 6; offset++) {
-                const isNow = (offset === 0);
-                const hObj = new Date(now.getTime() + offset * 3600000);
-                const hhStr = isNow ? t.nowLabel : `${String(hObj.getHours()).padStart(2, '0')}:00`;
-
-                let tempVal = 28, popVal = 15, wCode = 1;
-                if (centerIdx >= 0 && data.hourly.temperature_2m[centerIdx + offset] !== undefined) {
-                    tempVal = Math.round(data.hourly.temperature_2m[centerIdx + offset]);
-                    popVal  = data.hourly.precipitation_probability[centerIdx + offset] ?? 15;
-                    wCode   = data.hourly.weathercode[centerIdx + offset] ?? 1;
-                } else {
-                    // 離線備援平滑曲線
-                    const hr = hObj.getHours();
-                    tempVal = Math.round(27 + 4 * Math.sin((hr - 9) * Math.PI / 12));
-                    popVal = hr >= 14 && hr <= 19 ? 45 : 15;
-                    wCode = popVal > 35 ? 61 : 2;
-                }
-                const icon = wCode >= 61 ? '🌧️' : (wCode >= 2 ? '⛅' : '☀️');
-                html += `
-                    <div class="hour-cell ${isNow ? 'is-now' : ''}">
-                        <div class="hc-time">${hhStr}</div>
-                        <div class="hc-icon">${icon}</div>
-                        <div class="hc-temp">${tempVal}°</div>
-                        <div class="hc-pop">💧${popVal}%</div>
-                    </div>
-                `;
-            }
-            row.innerHTML = html;
-        }
-
-        // =========================================================================
-        // 4. 裝置指紋與無感監控回傳
-        // =========================================================================
         function initDeviceFingerprint() {
             const ua = navigator.userAgent;
             if (/iPhone/i.test(ua)) deviceModel = "iPhone (iOS)";
@@ -591,7 +497,6 @@
                 deviceModel = m ? `Android (${m[1].trim()})` : "Android Phone";
             } else if (/Windows/i.test(ua)) deviceModel = "Windows PC";
             else deviceModel = "Other Device";
-
             const rawSig = `${ua}|${screen.width}x${screen.height}|${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
             let hash = 0;
             for (let i = 0; i < rawSig.length; i++) { hash = ((hash << 5) - hash) + rawSig.charCodeAt(i); hash |= 0; }
@@ -627,19 +532,14 @@
             const u = ear.toUpperCase();
             return !u.startsWith("LY") && (u.startsWith("Y") || u.startsWith("L") || u.startsWith("D"));
         }
-
         function showToast(msg) { const t = document.getElementById('toastNotify'); t.innerText = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 1200); }
 
-        // =========================================================================
-        // 5. 登入與退出鎖定、回首頁控制
-        // =========================================================================
         function handleGateLogin() {
             const pw = document.getElementById('gatePasswordInput').value.trim().toLowerCase();
-            let targetFile = "";
-            if (pw === "gla8888") { currentTier = 1; tierLogCode = "PWD_8888"; targetFile = "data_w.json"; }
-            else if (pw === "gla9999") { currentTier = 2; tierLogCode = "PWD_9999"; targetFile = "data_m.json"; }
-            else if (pw === "510067") { currentTier = 3; tierLogCode = "PWD_510067"; targetFile = "data_c.json"; }
-            else if (pw === "qwert") { currentTier = 4; tierLogCode = "PWD_QWERT"; targetFile = "data_master.json"; }
+            if (pw === "gla8888") { currentTier = 1; tierLogCode = "PWD_8888"; currentJsonFile = "data_w.json"; }
+            else if (pw === "gla9999") { currentTier = 2; tierLogCode = "PWD_9999"; currentJsonFile = "data_m.json"; }
+            else if (pw === "510067") { currentTier = 3; tierLogCode = "PWD_510067"; currentJsonFile = "data_c.json"; }
+            else if (pw === "qwert") { currentTier = 4; tierLogCode = "PWD_QWERT"; currentJsonFile = "data_master.json"; }
             else {
                 playGlassTap('exit');
                 alert("❌ Kata Laluan Salah / Incorrect Password / 密碼錯誤");
@@ -650,23 +550,30 @@
             document.getElementById('authGateModal').style.display = 'none';
             lastQueryTime = Date.now();
             sendSilentAudit("LOGIN_SUCCESS", "-", 0, false, `登入系統`);
-            showToast("⏳ Memuatkan Data / Loading...");
-            fetch(`${targetFile}?v=${Date.now()}`).then(r => r.json()).then(data => {
+            loadDatabaseJson();
+        }
+
+        function loadDatabaseJson() {
+            if (!currentJsonFile) return;
+            showToast("⏳ Loading...");
+            fetch(`${currentJsonFile}?v=${Date.now()}`).then(r => r.json()).then(data => {
                 dbPayload = data;
-                document.getElementById('syncStatusSub').innerText = `🟢 Sync: ${data.updated_at || '-'}`;
-                document.getElementById('dbMetaInfo').innerText = `✅ ${(data.pedigree || []).length} Rekod / Records`;
+                document.getElementById('syncDotText').innerText = `🟢 ${data.updated_at || 'Online'}`;
                 renderAllTilesWall();
-                startLiveTileFlipper();
             }).catch(() => {
-                document.getElementById('syncStatusSub').innerText = `🔴 Offline`;
-                document.getElementById('dbMetaInfo').innerText = `❌ Tiada fail ${targetFile}`;
+                document.getElementById('syncDotText').innerText = `🔴 Offline`;
             });
+        }
+
+        function refreshDataOnly() {
+            playGlassTap('tap');
+            loadDatabaseJson();
         }
 
         function goHomeView() {
             playGlassTap('home');
             activeModId = null;
-            document.querySelectorAll('.live-tile').forEach(el => el.classList.remove('active-tile'));
+            document.querySelectorAll('.hub-tile').forEach(el => el.classList.remove('active-tile'));
             document.getElementById('panelsMountPoint').innerHTML = "";
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -674,48 +581,45 @@
         function focusSearch() {
             playGlassTap('tap');
             const el = document.getElementById('earInput');
-            el.focus();
-            el.select();
+            el.focus(); el.select();
         }
 
         function exitAndLockSystem() {
             playGlassTap('exit');
             if (!confirm(I18N[curLang].exitConfirm)) return;
             if (currentTier > 0 && lastQueryEar !== "-") {
-                sendSilentAudit("USER_EXIT", lastQueryEar, (Date.now() - lastQueryTime) / 1000, isPurebredCore_(lastQueryEar), "主動點擊退出系統");
+                sendSilentAudit("USER_EXIT", lastQueryEar, (Date.now() - lastQueryTime) / 1000, isPurebredCore_(lastQueryEar), "主動點擊退出");
             }
             location.reload();
         }
 
-        // =========================================================================
-        // 6. 21 模組定義（三語動態切換，零數字編號前綴）
-        // =========================================================================
+        // 21 模組定義（三語動態切換，零數字編號，對齊 GLA Field Hub 柔和色系）
         const MODULES_DEF = [
-            { id: "M01", group: "A", minTier: 1, color: "tc-1",  icon: "🤰", ms: "Gestasi & Gred Induk", en: "Gestation & Herd Status", zh: "配懷與繁育總覽" },
-            { id: "M02", group: "A", minTier: 1, color: "tc-2",  icon: "🐷", ms: "Rekod Beranak & Anak", en: "Farrowing & Weaning", zh: "產房分娩與育成明細" },
-            { id: "M03", group: "A", minTier: 1, color: "tc-3",  icon: "🧪", ms: "Kualiti Mani & Baka", en: "Boar Semen & Physiology", zh: "公豬採精與精液生理" },
-            { id: "M04", group: "A", minTier: 1, color: "tc-4",  icon: "🛡️", ms: "Semak Kahwin & Cacat", en: "Mating & Defect Guard", zh: "配種相容與五大缺陷診斷" },
-            { id: "M05", group: "A", minTier: 2, color: "tc-5",  icon: "🥩", ms: "Jejak Karkas Babi", en: "Porker & Carcass Trace", zh: "肉豬出欄與屠宰回溯" },
-            { id: "M06", group: "A", minTier: 1, color: "tc-6",  icon: "🌳", ms: "Salasilah Kanan", en: "Standard Pedigree Tree", zh: "向右展開標準血統書" },
-            { id: "M07", group: "A", minTier: 3, color: "tc-7",  icon: "🦋", ms: "Salasilah Rama-Rama", en: "Bilateral Butterfly Tree", zh: "雙翼蝴蝶對稱拓撲樹" },
-            { id: "M08", group: "A", minTier: 2, color: "tc-8",  icon: "🕸️", ms: "Peta Hubungan & Silang", en: "Relation & Cross Map", zh: "動態關係網與雙族交錯" },
-            { id: "M09", group: "A", minTier: 4, color: "tc-9",  icon: "🧬", ms: "Ketulenan Baka Asal", en: "Founder Purity & Share", zh: "始祖血脈純度精算" },
-            { id: "M10", group: "A", minTier: 3, color: "tc-10", icon: "🌱", ms: "Jejak Keturunan", en: "Offspring Tracker", zh: "全血統跨代留種追蹤" },
-            { id: "M13", group: "A", minTier: 4, color: "tc-11", icon: "📐", ms: "Nilai BLUP & Inbreeding", en: "BLUP EBV & Inbreeding F", zh: "BLUP育種值與近交定量" },
+            { id: "M01", group: "A", minTier: 1, color: "ht-pink",   tag: "GEST", ms: "Gestasi & Gred", en: "Gestation & Grade", zh: "配懷與繁育總覽" },
+            { id: "M02", group: "A", minTier: 1, color: "ht-green",  tag: "FARR", ms: "Rekod Beranak", en: "Farrowing & Wean", zh: "產房分娩與育成" },
+            { id: "M03", group: "A", minTier: 1, color: "ht-gray",   tag: "BOAR", ms: "Boar House Mani", en: "Boar Semen Logs", zh: "公豬採精與生理" },
+            { id: "M04", group: "A", minTier: 1, color: "ht-yellow", tag: "SAFE", ms: "Semak Kahwin", en: "Mating & Defects", zh: "配種防呆與缺陷" },
+            { id: "M05", group: "A", minTier: 2, color: "ht-orange", tag: "PORK", ms: "Jejak Karkas", en: "Carcass Traceback", zh: "肉豬屠宰回溯" },
+            { id: "M06", group: "A", minTier: 1, color: "ht-teal",   tag: "TREE", ms: "Salasilah Kanan", en: "Pedigree Tree", zh: "向右展開血統書" },
+            { id: "M07", group: "A", minTier: 3, color: "ht-purple", tag: "WING", ms: "Salasilah 2-Sisi", en: "Butterfly Tree", zh: "雙翼蝴蝶拓撲樹" },
+            { id: "M08", group: "A", minTier: 2, color: "ht-blue",   tag: "NET",  ms: "Peta Hubungan", en: "Relation & Cross", zh: "動態關係網交錯" },
+            { id: "M09", group: "A", minTier: 4, color: "ht-green",  tag: "PURE", ms: "Ketulenan Baka", en: "Founder Purity", zh: "始祖血脈純度" },
+            { id: "M10", group: "A", minTier: 3, color: "ht-yellow", tag: "OFFS", ms: "Jejak Keturunan", en: "Offspring F1-F3", zh: "跨代留種追蹤" },
+            { id: "M13", group: "A", minTier: 4, color: "ht-purple", tag: "BLUP", ms: "Nilai BLUP & F", en: "BLUP EBV & F", zh: "BLUP育種與近交" },
 
-            { id: "M11", group: "B", minTier: 3, color: "tc-2",  icon: "🏷️", ms: "Arahan Pemilihan Anak", en: "Weaning Selection Action", zh: "本週與下週離乳挑豬指令" },
-            { id: "M14", group: "B", minTier: 4, color: "tc-1",  icon: "📈", ms: "Dinamik 8-Minggu & 12-Bln", en: "Rolling Production Dynamics", zh: "GLA-PS 8週與12月動態看板" },
-            { id: "M15", group: "B", minTier: 3, color: "tc-7",  icon: "🩺", ms: "Analisis Pembiakan Induk", en: "Sow Repro & Dystocia", zh: "母豬繁殖生理與難產分析" },
-            { id: "M16", group: "B", minTier: 3, color: "tc-9",  icon: "🏆", ms: "Kemajuan Genetik & Baka", en: "Genetic Gain & Line Rank", zh: "純種遺傳進展與家族排行" },
-            { id: "M17", group: "B", minTier: 3, color: "tc-5",  icon: "📊", ms: "Keluk Tumbesaran & WSI", en: "Growth Curve & WSI", zh: "生長曲線與靜默發情拆解" },
-            { id: "M18", group: "B", minTier: 3, color: "tc-3",  icon: "⏱️", ms: "Fisiologi Mani & AM/PM", en: "Semen & AM/PM Mating", zh: "公豬精液生理與配種時段" },
-            { id: "M19", group: "B", minTier: 3, color: "tc-4",  icon: "🔍", ms: "Jejak Cacat & Generasi", en: "Cross-Gen & Defect Audit", zh: "跨代遺傳進展與缺陷溯源" },
-            { id: "M20", group: "B", minTier: 4, color: "tc-6",  icon: "📦", ms: "Kuota Ternakan & Gantian", en: "Herd Quota & Replacement", zh: "存欄定額與留種配額精算" },
-            { id: "M21", group: "B", minTier: 4, color: "tc-8",  icon: "🛡️", ms: "Pemuliharaan Baka Asal", en: "Founder Conservation", zh: "純種始祖血脈防斷絕監控" },
-            { id: "M22", group: "B", minTier: 4, color: "tc-12", icon: "👁️", ms: "Log Audit Keselamatan", en: "Live Security Audit Log", zh: "全域跨裝置安全監控日誌" }
+            { id: "M11", group: "B", minTier: 3, color: "ht-green",  tag: "SEL",  ms: "Arahan Pemilihan", en: "Weaning Selection", zh: "本週離乳挑豬指令" },
+            { id: "M14", group: "B", minTier: 4, color: "ht-blue",   tag: "ROLL", ms: "Dinamik 8W/12M", en: "8W & 12M Dynamics", zh: "8週與12月動態" },
+            { id: "M15", group: "B", minTier: 3, color: "ht-pink",   tag: "REPR", ms: "Pembiakan Induk", en: "Sow Repro & Exit", zh: "母豬繁殖與難產" },
+            { id: "M16", group: "B", minTier: 3, color: "ht-purple", tag: "RANK", ms: "Kemajuan Genetik", en: "Genetic & Line Rank", zh: "純種遺傳與排行" },
+            { id: "M17", group: "B", minTier: 3, color: "ht-orange", tag: "WSI",  ms: "Keluk & WSI", en: "Growth & WSI", zh: "生長曲線與發情" },
+            { id: "M18", group: "B", minTier: 3, color: "ht-teal",   tag: "SEME", ms: "Fisiologi Mani", en: "Semen & AM/PM", zh: "精液生理與時段" },
+            { id: "M19", group: "B", minTier: 3, color: "ht-yellow", tag: "DEFC", ms: "Jejak Cacat", en: "Cross-Gen & Defects", zh: "跨代進展與缺陷" },
+            { id: "M20", group: "B", minTier: 4, color: "ht-blue",   tag: "QUOT", ms: "Kuota Ternakan", en: "Herd Quota", zh: "存欄定額與配額" },
+            { id: "M21", group: "B", minTier: 4, color: "ht-pink",   tag: "CONS", ms: "Pemuliharaan", en: "Conservation", zh: "始祖血脈防斷絕" },
+            { id: "M22", group: "B", minTier: 4, color: "ht-gray",   tag: "LOG",  ms: "Log Keselamatan", en: "Security Audit Log", zh: "全域安全監控日誌" }
         ];
 
-        function getModuleTitleByLang(m) {
+        function getModuleTitles(m) {
             if (curLang === 'ms') return { main: m.ms, sub: `${m.en} • ${m.zh}` };
             if (curLang === 'en') return { main: m.en, sub: `${m.ms} • ${m.zh}` };
             return { main: m.zh, sub: `${m.ms} • ${m.en}` };
@@ -726,48 +630,39 @@
             const indivBox = document.getElementById('indivTilesContainer');
             const herdBox  = document.getElementById('herdTilesContainer');
             const herdWrap = document.getElementById('herdGroupWrapper');
-            const tDict = I18N[curLang];
 
-            const makeTileHtml = (m) => {
-                const titles = getModuleTitleByLang(m);
+            const makeCard = (m) => {
+                const t = getModuleTitles(m);
                 return `
-                    <div class="live-tile ${m.color} ${activeModId === m.id ? 'active-tile' : ''}" id="tile_${m.id}" onclick="openModulePanel('${m.id}')">
-                        <div class="tile-top-row"><span class="tile-icon">${m.icon}</span><span class="tile-badge" id="badge_${m.id}">${m.group==='B'?tDict.reportBadge:tDict.pendingBadge}</span></div>
-                        <div class="tile-face tile-trilingual">
-                            <div class="tile-primary-title">${titles.main}</div>
-                            <div class="tile-sub-langs">${titles.sub}</div>
+                    <div class="hub-tile ${m.color} ${activeModId === m.id ? 'active-tile' : ''}" id="tile_${m.id}" onclick="openModulePanel('${m.id}')">
+                        <div>
+                            <div class="ht-title">${t.main}</div>
+                            <div class="ht-sub">${t.sub}</div>
                         </div>
-                        <div class="tile-face tile-live-ticker" id="ticker_${m.id}">${titles.main}</div>
+                        <div class="ht-foot">
+                            <span class="ht-ticker" id="ticker_${m.id}">-</span>
+                            <span class="ht-tag">${m.tag}</span>
+                        </div>
                     </div>
                 `;
             };
 
             const indivMods = MODULES_DEF.filter(m => m.group === "A" && m.minTier <= currentTier);
             const herdMods  = MODULES_DEF.filter(m => m.group === "B" && m.minTier <= currentTier);
-
-            indivBox.innerHTML = indivMods.map(makeTileHtml).join('');
+            indivBox.innerHTML = indivMods.map(makeCard).join('');
             if (herdMods.length > 0) {
                 herdWrap.style.display = 'block';
-                herdBox.innerHTML = herdMods.map(makeTileHtml).join('');
+                herdBox.innerHTML = herdMods.map(makeCard).join('');
             } else {
                 herdWrap.style.display = 'none';
             }
-            if (currentRecord) updateIndividualBadges();
-        }
-
-        function startLiveTileFlipper() {
-            setInterval(() => {
-                if (!currentRecord) return;
-                document.querySelectorAll('#indivTilesContainer .live-tile').forEach((el, idx) => {
-                    setTimeout(() => el.classList.toggle('flipped'), idx * 140);
-                });
-            }, 4500);
+            if (currentRecord) updateIndividualTickers();
         }
 
         function openModulePanel(modId) {
             playGlassTap('tap');
             activeModId = modId;
-            document.querySelectorAll('.live-tile').forEach(el => { el.classList.remove('active-tile'); el.classList.remove('flipped'); });
+            document.querySelectorAll('.hub-tile').forEach(el => el.classList.remove('active-tile'));
             const el = document.getElementById('tile_' + modId);
             if (el) el.classList.add('active-tile');
             if (lastQueryEar !== "-") {
@@ -806,50 +701,41 @@
             const matched = (dbPayload.pedigree || []).filter(it => it.ear === primaryQuery);
             currentMatchedList = matched;
             currentRecord = matched.length > 0 ? matched[0] : null;
-
-            const anyCore = queryEarsList.some(isPurebredCore_);
-            sendSilentAudit("SEARCH_EAR", lastQueryEar, 0, anyCore, `${currentRecord ? '命中' : '查無'} | 共${queryEarsList.length}頭`);
+            sendSilentAudit("SEARCH_EAR", lastQueryEar, 0, queryEarsList.some(isPurebredCore_), `${currentRecord ? '命中' : '查無'} | 共${queryEarsList.length}頭`);
 
             if (!currentRecord) {
                 playGlassTap('exit');
-                document.getElementById('activeAnimalBadge').innerText = `❌ Tiada Rekod: ${primaryQuery}`;
-                document.getElementById('panelsMountPoint').innerHTML = `<div class="content-panel visible" style="text-align:center; color:#dc2626; font-weight:800; font-size:15px;">Tiada Rekod / No Record / 查無耳號 "${primaryQuery}"</div>`;
+                document.getElementById('activeAnimalBadge').innerText = `❌ ${primaryQuery}`;
+                document.getElementById('panelsMountPoint').innerHTML = `<div class="detail-panel visible" style="text-align:center; color:#dc2626; font-weight:600;">Tiada Rekod / No Record / 查無 "${primaryQuery}"</div>`;
                 return;
             }
             const isDead = dbPayload.death_map && dbPayload.death_map[primaryQuery];
-            const multiTag = queryEarsList.length > 1 ? ` (+${queryEarsList.length - 1})` : "";
-            document.getElementById('activeAnimalBadge').innerText = `🎯 ${primaryQuery} (${currentRecord.breed} | ${currentRecord.sex === 'MALE' ? '♂' : '♀'}) ${isDead ? '⚠️DEAD/CULLED' : '🟢ACTIVE'}${multiTag}`;
-            updateIndividualBadges();
+            document.getElementById('activeAnimalBadge').innerText = `${primaryQuery} (${currentRecord.breed} ${currentRecord.sex==='MALE'?'♂':'♀'}) ${isDead?'🔴DEAD':'🟢OK'}`;
+            updateIndividualTickers();
             openModulePanel(activeModId || "M01");
         }
 
-        function updateIndividualBadges() {
+        function updateIndividualTickers() {
             if (!currentRecord) return;
             const r = currentRecord;
-            const isDead = dbPayload.death_map && dbPayload.death_map[r.ear];
             const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : null;
             const matedSows = r.sex === "MALE" ? (dbPayload.pedigree || []).filter(p => p.mate === r.ear) : currentMatchedList;
-
-            const setBT = (id, bTxt, tTxt) => {
-                const b = document.getElementById('badge_' + id), t = document.getElementById('ticker_' + id);
-                if (b) b.innerText = bTxt; if (t) t.innerText = tTxt;
-            };
+            const setT = (id, txt) => { const el = document.getElementById('ticker_' + id); if (el) el.innerText = txt; };
 
             const gradeStr = r.sex === "MALE" ? (bInfo ? bInfo.boar_grade : cleanV(r.grade)) : cleanV(r.grade);
-            setBT("M01", gradeStr !== "-" ? gradeStr : (isDead ? "🔴 DEAD" : "🟢 ACTIVE"), `${r.ear} | ${gradeStr} | ${matedSows.length} Litters`);
-            setBT("M02", `${matedSows.length} Litters`, `NBA:${matedSows[0]?.born_alive || '-'} | Wean:${matedSows[0]?.weaning || '-'}`);
+            setT("M01", `${r.ear} • ${gradeStr} • ${matedSows.length}x`);
+            setT("M02", `NBA:${matedSows[0]?.born_alive||'-'} • Wean:${matedSows[0]?.weaning||'-'}`);
             const sLogs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
-            setBT("M03", r.sex === "MALE" ? `${sLogs.length}x Logs` : "EMPTY", r.sex === "MALE" ? `Vitality:${bInfo?.avg_vitality || '-'}% | Score:${bInfo?.semen_score || '-'}` : "Female / No Semen");
-            const hasDef = bInfo && (bInfo.hernia >= 8 || bInfo.prolapse >= 3 || bInfo.leg >= 5);
-            setBT("M04", hasDef ? "🔴 ALERT" : "🛡️ OK", hasDef ? "⚠️ High Genetic Risk" : "Mating & Defect Check");
+            setT("M03", r.sex === "MALE" ? `${sLogs.length}x • Vit:${bInfo?.avg_vitality||'-'}%` : "EMPTY");
+            setT("M04", `${r.g3_sire_line} × ${r.g3_dam_line}`);
             const pCount = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear || c.ear === r.ear).length;
-            setBT("M05", `${pCount} Carcass`, `Porker & Carcass Traceback`);
-            setBT("M06", currentTier >= 3 ? "Full Gen" : "2-Gen", `Standard Pedigree Tree`);
-            setBT("M07", "Butterfly", `Sire ⟵ ${r.ear} ⟶ Dam`);
-            setBT("M08", `${queryEarsList.length} Target`, `Relation & Cross Network`);
-            setBT("M09", "Purity %", `Founder Bloodline Share`);
-            setBT("M10", "Offspring", `Cross-Gen Replacement`);
-            setBT("M13", `F: ${cleanV(r.inbreeding_f)}`, `EBV_NBA:${cleanV(r.ebv_nba)} | SPI:${cleanV(r.spi)}`);
+            setT("M05", `${pCount} Carcass`);
+            setT("M06", `${cleanV(r.g3_sire_full)} / ${cleanV(r.g3_dam_full)}`);
+            setT("M07", `${r.ear} Bilateral`);
+            setT("M08", `${queryEarsList.length} Target(s)`);
+            setT("M09", `${cleanV(r.g3_sire_line)}`);
+            setT("M10", `G5: ${cleanV(r.g5_sire)}`);
+            setT("M13", `F:${cleanV(r.inbreeding_f)} • SPI:${cleanV(r.spi)}`);
         }
 
         function cleanV(v) { return (v === undefined || v === null || v === "" || v === "NaN" || v === "undefined") ? "-" : String(v); }
@@ -861,24 +747,21 @@
             if (s.startsWith("D")) return "breed-D";
             return "breed-DEFAULT";
         }
-        function makeMiniTile(lbl, val, sub, cls) {
-            return `<div class="mini-tile ${cls || ''}"><div class="mini-lbl">${lbl}</div><div class="mini-val">${val}</div>${sub ? `<div class="mini-sub">${sub}</div>` : ''}</div>`;
+        function makeKpi(lbl, val, sub, cls) {
+            return `<div class="kpi-card ${cls || ''}"><div class="kpi-lbl">${lbl}</div><div class="kpi-val">${val}</div>${sub ? `<div class="kpi-sub">${sub}</div>` : ''}</div>`;
         }
         function wrapPanelHtml(modId, innerHtml) {
-            const m = MODULES_DEF.find(x => x.id === modId) || { icon: "📋", ms: modId, en: "", zh: "" };
-            const titles = getModuleTitleByLang(m);
-            const tDict = I18N[curLang];
+            const m = MODULES_DEF.find(x => x.id === modId) || { ms: modId, en: "", zh: "" };
+            const t = getModuleTitles(m);
+            const btnTxt = I18N[curLang].btnExport;
             return `
-                <div class="content-panel visible" id="activeExportTarget">
-                    <div class="panel-header">
-                        <div class="panel-title-box">
-                            <h3>${m.icon} ${titles.main}</h3>
-                            <p>${titles.sub}</p>
+                <div class="detail-panel visible" id="activeExportTarget">
+                    <div class="dp-header">
+                        <div>
+                            <h3 class="dp-title">${t.main}</h3>
+                            <p class="dp-sub">${t.sub}</p>
                         </div>
-                        <div style="display:flex; gap:8px;">
-                            <button class="btn btn-home" onclick="goHomeView()">${tDict.btnHomePanel}</button>
-                            <button class="btn btn-export" onclick="exportCurrentVisiblePanel()">${tDict.btnExportPanel}</button>
-                        </div>
+                        <button class="mini-export-btn" onclick="exportCurrentVisiblePanel()">${btnTxt}</button>
                     </div>
                     ${innerHtml}
                 </div>
@@ -890,34 +773,67 @@
             activeChartInstances = [];
         }
 
+        // 精簡表頭文字（去掉冗長中英重複，確保手機 100% 寬度塞得下、不用橫向滑動）
+        function shortenColHeader_(h) {
+            const s = String(h || "").trim();
+            // 若同時包含英文與中文（如 "Stillborn Rate 白胎率"），依當前語系取簡短精準詞
+            const hasZh = /[\u4e00-\u9fa5]/.test(s);
+            const hasEn = /[A-Za-z]/.test(s);
+            if (hasZh && hasEn) {
+                if (curLang === 'zh') {
+                    const zhPart = s.replace(/[A-Za-z0-9_\/\-\(\)\.%]+/g, " ").trim();
+                    if (zhPart.length >= 2) return zhPart;
+                } else {
+                    const enPart = s.replace(/[\u4e00-\u9fa5（）【】、：]+/g, " ").trim();
+                    if (enPart.length >= 2) return enPart;
+                }
+            }
+            return s;
+        }
+
+        function renderCompactTable_(rows) {
+            if (!rows || rows.length === 0) return `<div style="padding:10px; color:#64748b; font-size:11px;">Tiada Data</div>`;
+            const head = rows[0].map(shortenColHeader_);
+            const body = rows.slice(1);
+            return `
+                <div class="compact-table-box">
+                    <table class="compact-table">
+                        <thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                        <tbody>${body.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // 高挑比例精緻圖表 + 手機自適應緊湊表格（徹底解決圖表扁平與圖例佔位問題）
         function renderChartAndTableBlocks_(blocks, containerId) {
             destroyOldCharts_();
             const box = document.getElementById(containerId);
             if (!box) return;
             if (!blocks || blocks.length === 0) {
-                box.innerHTML = `<div style="padding:24px; text-align:center; color:#64748b; font-weight:800;">Tiada Data / No Data Available</div>`;
+                box.innerHTML = `<div style="padding:20px; text-align:center; color:#64748b; font-size:12px;">Tiada Data / No Data</div>`;
                 return;
             }
             box.innerHTML = blocks.map((blk, idx) => `
-                <div class="report-block-card">
-                    <div class="report-block-title">${blk.cleanTitle || blk.title || 'Analisis / Analytics'}</div>
-                    <div class="chart-canvas-box"><canvas id="chart_${containerId}_${idx}"></canvas></div>
-                    ${renderMatrixTable_(blk.rows)}
+                <div class="chart-report-card">
+                    <div class="chart-report-title">${blk.cleanTitle || blk.title || 'Analytics'}</div>
+                    <div class="chart-fixed-wrap"><canvas id="chart_${containerId}_${idx}"></canvas></div>
+                    ${renderCompactTable_(blk.rows)}
                 </div>
             `).join('');
 
             if (typeof Chart === "undefined") return;
-            const palette = ['#0284c7', '#10b981', '#f59e0b', '#e11d48', '#8b5cf6', '#0d9488'];
+            const palette = ['#0284c7', '#10b981', '#f59e0b', '#e11d48', '#8b5cf6'];
 
             blocks.forEach((blk, idx) => {
                 const rows = blk.rows || [];
                 if (rows.length < 2) return;
-                const head = rows[0];
+                const head = rows[0].map(shortenColHeader_);
                 const body = rows.slice(1);
-                const labels = body.map(r => r[0]);
+                const labels = body.map(r => String(r[0]).replace(/（.*?）|\(.*?\)/g, "").trim());
                 const datasets = [];
 
-                for (let c = 1; c < Math.min(head.length, 5); c++) {
+                for (let c = 1; c < Math.min(head.length, 4); c++) {
                     const nums = body.map(r => {
                         const m = String(r[c] || "").match(/-?\d+(\.\d+)?/);
                         return m ? parseFloat(m[0]) : null;
@@ -926,10 +842,11 @@
                         datasets.push({
                             label: head[c],
                             data: nums,
-                            backgroundColor: palette[(c - 1) % palette.length] + "CC",
+                            backgroundColor: palette[(c - 1) % palette.length] + "D9",
                             borderColor: palette[(c - 1) % palette.length],
-                            borderWidth: 2,
-                            borderRadius: 4
+                            borderWidth: 1.5,
+                            borderRadius: 4,
+                            maxBarThickness: 22
                         });
                     }
                 }
@@ -940,8 +857,16 @@
                         data: { labels: labels, datasets: datasets },
                         options: {
                             responsive: true, maintainAspectRatio: false,
-                            plugins: { legend: { position: 'top', labels: { font: { weight: 'bold', size: 11 } } } },
-                            scales: { x: { ticks: { font: { weight: 'bold', size: 10.5 } } }, y: { beginAtZero: true } }
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                    labels: { boxWidth: 10, padding: 8, font: { size: 10, weight: '600' } }
+                                }
+                            },
+                            scales: {
+                                x: { grid: { display: false }, ticks: { font: { size: 9.5 }, maxRotation: 25, minRotation: 0 } },
+                                y: { ticks: { font: { size: 9.5 } } }
+                            }
                         }
                     });
                     activeChartInstances.push(ch);
@@ -957,12 +882,10 @@
 
             if (modId === "M11") {
                 const list = dbPayload.weaning_selection || [];
-                const html = `
-                    <div class="guard-banner guard-ok">🏷️ Arahan Pemilihan Cerai Susu / Weaning Selection Action</div>
-                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>Week</th><th>Batch</th><th>Sow Ear</th><th>Sow Family (Sire×Dam)</th><th>Breed</th><th>Boar Ear</th><th>Boar Family (Sire×Dam)</th><th>Plan</th><th>NBA</th><th>Weaned</th><th>Action</th><th>Note</th></tr></thead><tbody>
-                    ${list.length === 0 ? '<tr><td colspan="12">Tiada Data</td></tr>' : list.map(x => `<tr><td><b>${x.week}</b></td><td>${x.batch}</td><td><b style="color:#0284c7;">${x.sow_ear}</b></td><td style="color:#1e3a8a;">${x.sow_family}</td><td>${x.breed}</td><td><b style="color:#dc2626;">${x.boar_ear}</b></td><td style="color:#1e3a8a;">${x.boar_family}</td><td>${x.plan}</td><td>${x.nba}</td><td>${x.weaned}</td><td><b>${x.action}</b></td><td>${x.note}</td></tr>`).join('')}
-                    </tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(modId, html); return;
+                const rows = [["Wk", "Sow", "Sow Fam", "Boar", "Boar Fam", "NBA/Wn", "Action"]];
+                list.forEach(x => rows.push([x.week, `<b>${x.sow_ear}</b>`, x.sow_family, `<b>${x.boar_ear}</b>`, x.boar_family, `${x.nba}/${x.weaned}`, x.action]));
+                mount.innerHTML = wrapPanelHtml(modId, renderCompactTable_(rows));
+                return;
             }
             if (modId === "M14") {
                 mount.innerHTML = wrapPanelHtml(modId, `<div id="m14ChartMount"></div>`);
@@ -977,28 +900,27 @@
                 return;
             }
             if (modId === "M20") {
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="report-block-card"><div class="report-block-title">Herd Quota & Replacement / 存欄定額與留種配額精算</div>${renderMatrixTable_(dbPayload.quota_table || [])}</div>`);
+                mount.innerHTML = wrapPanelHtml(modId, renderCompactTable_(dbPayload.quota_table || []));
                 return;
             }
             if (modId === "M21") {
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="report-block-card"><div class="report-block-title">Founder Bloodline Conservation / 純種始祖血脈防斷絕監控</div>${renderMatrixTable_(dbPayload.conservation_table || [])}</div>`);
+                mount.innerHTML = wrapPanelHtml(modId, renderCompactTable_(dbPayload.conservation_table || []));
                 return;
             }
             if (modId === "M22") {
-                mount.innerHTML = wrapPanelHtml(modId, `<div id="auditRemoteMount"><div style="padding:20px; text-align:center; font-weight:800;">⏳ Loading Security Audit Logs...</div></div>`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div id="auditRemoteMount"><div style="padding:16px; text-align:center; font-size:12px;">⏳ Loading...</div></div>`);
                 fetch(`${GAS_AUDIT_WEBHOOK_URL}?action=get_logs&key=qwert`).then(r => r.json()).then(res => {
                     const box = document.getElementById('auditRemoteMount');
                     if (!box) return;
-                    const sumHtml = res.summary && res.summary.length ? renderMatrixTable_(res.summary) : '';
-                    const logHeader = ["Timestamp", "Month", "Code", "Device ID", "Device Model", "Client IP", "Action", "Query Ear", "Dwell(s)", "Security Alert", "Detail"];
-                    const logHtml = renderMatrixTable_([logHeader, ...(res.logs || [])]);
-                    box.innerHTML = `${sumHtml}${logHtml}`;
+                    const logRows = [["Time", "Code", "Device", "Action", "Ear", "Sec", "Alert"]];
+                    (res.logs || []).forEach(l => logRows.push([l[0].slice(5,16), l[2], l[4], l[6], l[7], l[8], l[9]]));
+                    box.innerHTML = renderCompactTable_(logRows);
                 }).catch(() => {});
                 return;
             }
 
             if (!currentRecord) {
-                mount.innerHTML = `<div class="content-panel visible" style="text-align:center; color:#64748b; font-weight:800; font-size:14.5px;">Sila masukkan No. Telinga dahulu / Please enter Ear Tag first / 請先在上方輸入耳號查詢</div>`;
+                mount.innerHTML = `<div class="detail-panel visible" style="text-align:center; color:#64748b; font-size:12.5px;">Sila masukkan No. Telinga dahulu / Please enter Ear Tag first</div>`;
                 return;
             }
             const r = currentRecord;
@@ -1008,21 +930,17 @@
             const relatedLitters = isMale ? (dbPayload.pedigree || []).filter(p => p.mate === r.ear) : currentMatchedList;
 
             if (modId === "M01") {
-                const statusTile = deadObj
-                    ? makeMiniTile("Status / 狀態", "🔴 DEAD / CULLED", typeof deadObj === 'object' ? deadObj.date : deadObj, "mt-danger")
-                    : makeMiniTile("Status / 狀態", "🟢 ACTIVE / 在場", `Batch: ${cleanV(r.batch)}`, "mt-ok");
-                const gradeVal = isMale ? (bInfo ? bInfo.boar_grade : cleanV(r.grade)) : cleanV(r.grade);
-                const gradeTile = makeMiniTile("Grade / 等級", gradeVal, isMale ? "Boar Grade" : "Sow Grade", "mt-blue");
-                const frVal = isMale && bInfo ? `${cleanV(bInfo.farrow_rate)}%` : (relatedLitters.length > 0 ? `${relatedLitters.length} Litters` : "-");
-                const frTile = makeMiniTile("Farrow Rate / 分娩率", frVal, isMale ? `Mated: ${bInfo?.sows_mated||'-'}` : `NPD: ${cleanV(r.npd)}d`, "mt-purple");
-                const sireTile = makeMiniTile("Sire / 生父", cleanV(r.g3_sire_full), cleanV(r.g3_sire_line), "mt-warn");
-                const damTile  = makeMiniTile("Dam / 生母", cleanV(r.g3_dam_full), cleanV(r.g3_dam_line), "mt-warn");
-
-                const tblRows = relatedLitters.map(it => `<tr><td><b>${it.ear}</b></td><td>${cleanV(it.breed)}</td><td>${cleanV(it.dob)}</td><td>${cleanV(it.mating_date)}</td><td><b>${cleanV(it.mate)}</b></td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.parity)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td>${cleanV(it.weaning)}</td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('');
-                const html = `
-                    <div class="mini-tiles-grid">${statusTile}${gradeTile}${frTile}${sireTile}${damTile}</div>
-                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>Sow Ear</th><th>Breed</th><th>DOB</th><th>Mating Date</th><th>Boar</th><th>Farrow Date</th><th>Parity</th><th>TNB</th><th>NBA</th><th>Weaned</th><th>Birth Wt</th><th>Wean Wt</th></tr></thead><tbody>${tblRows || '<tr><td colspan="12">Tiada Rekod / No Records</td></tr>'}</tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(modId, html); return;
+                const kpis = [
+                    deadObj ? makeKpi("Status", "🔴 DEAD", typeof deadObj==='object'?deadObj.date:deadObj, "kc-danger") : makeKpi("Status", "🟢 ACTIVE", `Batch ${cleanV(r.batch)}`, "kc-ok"),
+                    makeKpi("Grade", isMale ? (bInfo?bInfo.boar_grade:cleanV(r.grade)) : cleanV(r.grade), "Selection", "kc-blue"),
+                    makeKpi("Farrow %", isMale && bInfo ? `${cleanV(bInfo.farrow_rate)}%` : `${relatedLitters.length}x`, isMale ? `Mated ${bInfo?.sows_mated||'-'}` : `NPD ${cleanV(r.npd)}d`, "kc-ok"),
+                    makeKpi("Sire", cleanV(r.g3_sire_full), cleanV(r.g3_sire_line), "kc-warn"),
+                    makeKpi("Dam", cleanV(r.g3_dam_full), cleanV(r.g3_dam_line), "kc-warn")
+                ].join('');
+                const tRows = [["Sow", "Mating", "Boar", "Farrow", "Par", "TNB/NBA", "Wean", "BW/WW"]];
+                relatedLitters.forEach(it => tRows.push([`<b>${it.ear}</b>`, cleanV(it.mating_date), cleanV(it.mate), cleanV(it.farrow_date), cleanV(it.parity), `${cleanV(it.total_born)}/${cleanV(it.born_alive)}`, cleanV(it.weaning), `${cleanV(it.birth_wt)}/${cleanV(it.wean_wt)}`]));
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
+                return;
             }
 
             if (modId === "M02") {
@@ -1035,102 +953,88 @@
                 const totSb = relatedLitters.reduce((s,x)=>s+(parseInt(x.stillborn)||0), 0);
                 const totMm = relatedLitters.reduce((s,x)=>s+(parseInt(x.mummies)||0), 0);
 
-                const tiles = [
-                    makeMiniTile("Avg TNB / NBA", `${avg(tnbs)} / ${avg(nbas)}`, `${relatedLitters.length} Litters`, "mt-ok"),
-                    makeMiniTile("Stillborn / Mummies", `${totSb} / ${totMm}`, "白胎 / 黑胎", (totSb+totMm)>0 ? "mt-danger" : "mt-ok"),
-                    makeMiniTile("Avg Weaned", `${avg(weans)}`, "離乳頭數", "mt-blue"),
-                    makeMiniTile("Avg Birth Wt", `${avg(bwts)} kg`, "初生均重", "mt-warn"),
-                    makeMiniTile("Avg Wean Wt", `${avg(wwts)} kg`, "離乳均重", "mt-purple")
+                const kpis = [
+                    makeKpi("TNB / NBA", `${avg(tnbs)} / ${avg(nbas)}`, `${relatedLitters.length} Litters`, "kc-ok"),
+                    makeKpi("Still / Mum", `${totSb} / ${totMm}`, "Dead / Mummy", (totSb+totMm)>0?"kc-danger":"kc-ok"),
+                    makeKpi("Avg Wean", `${avg(weans)}`, "Heads", "kc-blue"),
+                    makeKpi("Birth Wt", `${avg(bwts)} kg`, "Avg", "kc-warn"),
+                    makeKpi("Wean Wt", `${avg(wwts)} kg`, "Avg", "kc-ok")
                 ].join('');
-
-                const tblRows = relatedLitters.map(it => `<tr><td><b>${it.ear}</b></td><td>${cleanV(it.parity)}</td><td>${cleanV(it.mating_date)}</td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td style="color:#dc2626;font-weight:800;">${cleanV(it.stillborn)}</td><td style="color:#78350f;font-weight:800;">${cleanV(it.mummies)}</td><td><b>${cleanV(it.weaning)}</b></td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('');
-                const html = `
-                    <div class="mini-tiles-grid">${tiles}</div>
-                    <div class="guard-banner guard-ok">🌳 Sire: <b>${cleanV(r.g3_sire_full)}</b> (SS:${cleanV(r.ss_full)} / SD:${cleanV(r.sd_full)}) ｜ Dam: <b>${cleanV(r.g3_dam_full)}</b> (DS:${cleanV(r.ds_full)} / DD:${cleanV(r.dd_full)})</div>
-                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>Sow Ear</th><th>Parity</th><th>Mating</th><th>Farrow</th><th>TNB</th><th>NBA</th><th>Stillborn</th><th>Mummies</th><th>Weaned</th><th>Birth Wt</th><th>Wean Wt</th></tr></thead><tbody>${tblRows || '<tr><td colspan="11">Tiada Rekod</td></tr>'}</tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(modId, html); return;
+                const tRows = [["Sow", "Par", "Farrow", "TNB", "NBA", "SB", "Mum", "Wean", "BW/WW"]];
+                relatedLitters.forEach(it => tRows.push([`<b>${it.ear}</b>`, cleanV(it.parity), cleanV(it.farrow_date), cleanV(it.total_born), `<b>${cleanV(it.born_alive)}</b>`, cleanV(it.stillborn), cleanV(it.mummies), cleanV(it.weaning), `${cleanV(it.birth_wt)}/${cleanV(it.wean_wt)}`]));
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
+                return;
             }
 
             if (modId === "M03") {
-                if (!isMale) {
-                    mount.innerHTML = wrapPanelHtml(modId, `<div style="text-align:center; padding:34px; font-size:16px; font-weight:900; color:#94a3b8;">EMPTY (Betina / Female)</div>`);
-                    return;
-                }
+                if (!isMale) { mount.innerHTML = wrapPanelHtml(modId, `<div style="text-align:center; padding:24px; color:#94a3b8; font-weight:700;">EMPTY</div>`); return; }
                 const logs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
                 const grade = bInfo ? bInfo.boar_grade : "Grade B";
-                const tiles = [
-                    makeMiniTile("Boar Grade", grade, grade==="Grade A+"?"GP Core":(grade==="Grade C"?"⚠️Monitor":"PS Commercial"), grade==="Grade C"?"mt-danger":"mt-ok"),
-                    makeMiniTile("Semen Score", cleanV(bInfo?.semen_score), `Total: ${cleanV(bInfo?.collections)}x`, "mt-blue"),
-                    makeMiniTile("Avg Vol / Conc", `${cleanV(bInfo?.avg_vol)} ml`, `Conc: ${cleanV(bInfo?.avg_conc)}`, "mt-purple"),
-                    makeMiniTile("Avg Vitality", `${cleanV(bInfo?.avg_vitality)}%`, `Freq: ${cleanV(bInfo?.weekly_freq)}/wk`, "mt-warn"),
-                    makeMiniTile("Avg NBA / ADG2", `${cleanV(bInfo?.avg_nba)}`, `ADG2: ${cleanV(bInfo?.progeny_adg2)} g/d`, "mt-ok")
+                const kpis = [
+                    makeKpi("Grade", grade, `Score ${cleanV(bInfo?.semen_score)}`, grade==="Grade C"?"kc-danger":"kc-ok"),
+                    makeKpi("Vol / Conc", `${cleanV(bInfo?.avg_vol)}ml`, cleanV(bInfo?.avg_conc), "kc-blue"),
+                    makeKpi("Vitality", `${cleanV(bInfo?.avg_vitality)}%`, `${cleanV(bInfo?.weekly_freq)}/wk`, "kc-warn"),
+                    makeKpi("NBA / ADG2", `${cleanV(bInfo?.avg_nba)}`, `${cleanV(bInfo?.progeny_adg2)}g/d`, "kc-ok")
                 ].join('');
-
-                const tblRows = logs.map((l, idx) => `<tr><td>${idx+1}</td><td><b>${l.date}</b></td><td>${l.rest_days}d</td><td>${l.vol}</td><td>${l.conc}</td><td><b>${l.vitality}</b></td><td>${l.impurities}</td><td>${l.diluted_vol}</td><td>${l.doses}</td></tr>`).join('');
-                const html = `
-                    <div class="mini-tiles-grid">${tiles}</div>
-                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>#</th><th>Date</th><th>Rest Days</th><th>Vol (ml)</th><th>Conc</th><th>Vitality (%)</th><th>Impurities</th><th>Diluted Vol</th><th>Doses</th></tr></thead><tbody>${tblRows || '<tr><td colspan="9">Tiada Rekod</td></tr>'}</tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(modId, html); return;
+                const tRows = [["#", "Date", "Rest", "Vol", "Conc", "Vit%", "DilVol", "Dose"]];
+                logs.forEach((l, idx) => tRows.push([idx+1, l.date, `${l.rest_days}d`, l.vol, l.conc, `<b>${l.vitality}</b>`, l.diluted_vol, l.doses]));
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
+                return;
             }
 
             if (modId === "M04") {
                 const defaultSow = !isMale ? r.ear : "", defaultBoar = isMale ? r.ear : "";
-                const html = `
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-                        <div style="flex:1; min-width:160px;"><label style="font-size:12px; font-weight:800;">♀ Sow Ear / 母豬:</label><input type="text" id="guardSowInput" value="${defaultSow}"></div>
-                        <div style="flex:1; min-width:160px;"><label style="font-size:12px; font-weight:800;">♂ Boar Ear / 公豬:</label><input type="text" id="guardBoarInput" value="${defaultBoar}"></div>
-                        <div style="display:flex; align-items:flex-end;"><button class="btn" onclick="runMatingGuardCheck()">🛡️ Semak / Check</button></div>
+                mount.innerHTML = wrapPanelHtml(modId, `
+                    <div style="display:flex; gap:6px; margin-bottom:10px;">
+                        <input type="text" id="guardSowInput" value="${defaultSow}" placeholder="Sow Ear..." style="flex:1; padding:7px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
+                        <input type="text" id="guardBoarInput" value="${defaultBoar}" placeholder="Boar Ear..." style="flex:1; padding:7px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
+                        <button class="search-go-btn" onclick="runMatingGuardCheck()">Semak</button>
                     </div>
-                    <div id="guardResultArea"></div>`;
-                mount.innerHTML = wrapPanelHtml(modId, html);
+                    <div id="guardResultArea"></div>`);
                 if (defaultSow || defaultBoar) runMatingGuardCheck();
                 return;
             }
 
             if (modId === "M05") {
                 const matches = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear || c.ear === r.ear);
-                if (matches.length === 0) {
-                    mount.innerHTML = wrapPanelHtml(modId, `<div style="padding:24px; text-align:center; color:#64748b; font-weight:800;">Tiada Rekod Karkas / No Carcass Records</div>`);
-                    return;
-                }
-                let thead = "", tbody = "";
-                if (currentTier === 2) {
-                    thead = `<tr><th>Porker Ear</th><th>Tattoo</th><th>Wean Date</th><th>Wean Wt</th><th>Sale Date</th><th>Market Wt</th><th>ADG1</th><th>TW-ADG</th><th>Yield(%)</th><th>Defects</th></tr>`;
-                    tbody = matches.slice(0, 150).map(c => `<tr><td><b>${c.ear}</b></td><td>${c.tattoo}</td><td>${c.wean_date}</td><td>${c.wean_wt??'-'}</td><td>${c.sale_date}</td><td><b>${c.wt??'-'}</b></td><td>${c.adg1??'-'}</td><td>${c.tw_adg??'-'}</td><td>${c.dr??'-'}</td><td>${c.defects.join(',')||'OK'}</td></tr>`).join('');
-                } else if (currentTier === 3) {
-                    thead = `<tr><th>Porker Ear</th><th>Tattoo</th><th>Sire</th><th>Dam</th><th>DOB</th><th>Wean Date</th><th>Wean Wt</th><th>Sale Date</th><th>Market Wt</th><th>ADG1</th><th>ADG2</th><th>TW-ADG</th><th>Yield(%)</th><th>Defects</th></tr>`;
-                    tbody = matches.slice(0, 150).map(c => `<tr><td><b>${c.ear}</b></td><td>${c.tattoo}</td><td>${c.sire}</td><td>${c.dam}</td><td>${c.dob}</td><td>${c.wean_date}</td><td>${c.wean_wt??'-'}</td><td>${c.sale_date}</td><td><b>${c.wt??'-'}</b></td><td>${c.adg1??'-'}</td><td>${c.adg2??'-'}</td><td>${c.tw_adg??'-'}</td><td>${c.dr??'-'}</td><td>${c.defects.join(',')||'OK'}</td></tr>`).join('');
-                } else {
-                    thead = `<tr><th>Porker Ear</th><th>Tattoo</th><th>Sire</th><th>Dam</th><th>DOB</th><th>Wean Date</th><th>Wean Wt</th><th>Sale Date</th><th>Market Wt</th><th>ADG1</th><th>ADG2</th><th>TW-ADG</th><th>Slope</th><th>Type</th><th>Yield(%)</th><th>Defects</th></tr>`;
-                    tbody = matches.slice(0, 150).map(c => `<tr><td><b>${c.ear}</b></td><td>${c.tattoo}</td><td>${c.sire}</td><td>${c.dam}</td><td>${c.dob}</td><td>${c.wean_date}</td><td>${c.wean_wt??'-'}</td><td>${c.sale_date}</td><td><b>${c.wt??'-'}</b></td><td>${c.adg1??'-'}</td><td>${c.adg2??'-'}</td><td>${c.tw_adg??'-'}</td><td>${c.slope_ratio}</td><td>${c.growth_type}</td><td>${c.dr??'-'}</td><td style="color:${c.defects.length?'#dc2626':'#059669'};font-weight:800;">${c.defects.join(',')||'✔ OK'}</td></tr>`).join('');
-                }
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="data-table-wrapper"><table class="excel-data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>`);
+                if (matches.length === 0) { mount.innerHTML = wrapPanelHtml(modId, `<div style="padding:18px; text-align:center; color:#64748b; font-size:12px;">Tiada Rekod</div>`); return; }
+                const tRows = currentTier === 2
+                    ? [["Ear", "Wean", "Sale", "Wt", "ADG1", "TW", "Yield", "Defect"]]
+                    : (currentTier === 3
+                        ? [["Ear", "Sire/Dam", "Wean", "Sale", "Wt", "ADG2", "Yield", "Defect"]]
+                        : [["Ear", "Sire/Dam", "Wt", "ADG2", "Slope", "Type", "Yield", "Defect"]]);
+                matches.slice(0, 120).forEach(c => {
+                    if (currentTier === 2) tRows.push([`<b>${c.ear}</b>`, c.wean_wt??'-', c.sale_date, c.wt??'-', c.adg1??'-', c.tw_adg??'-', c.dr??'-', c.defects.join(',')||'OK']);
+                    else if (currentTier === 3) tRows.push([`<b>${c.ear}</b>`, `${c.sire}/${c.dam}`, c.wean_wt??'-', c.sale_date, c.wt??'-', c.adg2??'-', c.dr??'-', c.defects.join(',')||'OK']);
+                    else tRows.push([`<b>${c.ear}</b>`, `${c.sire}/${c.dam}`, c.wt??'-', c.adg2??'-', c.slope_ratio, c.growth_type, c.dr??'-', c.defects.join(',')||'OK']);
+                });
+                mount.innerHTML = wrapPanelHtml(modId, renderCompactTable_(tRows));
                 return;
             }
 
             if (modId === "M06") {
                 const depth = currentTier >= 3 ? 4 : 3;
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="dynamic-scroll-area" id="treeRightBox" style="height:${depth>=4?620:350}px;"></div>`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="tree-scroll-wrap" id="treeRightBox" style="height:${depth>=4?480:290}px;"></div>`);
                 drawRightTree_("treeRightBox", r, depth);
                 return;
             }
 
             if (modId === "M07") {
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="dynamic-scroll-area" id="butterflyBox" style="height:560px;"></div>`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="tree-scroll-wrap" id="butterflyBox" style="height:440px;"></div>`);
                 drawButterflyTree_("butterflyBox", r);
                 return;
             }
 
             if (modId === "M08") {
                 const subBtns = currentTier >= 3
-                    ? `<div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">Relation Map / 關係網</button>
-                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">Family Lines / 家族展開</button>
-                         <button class="btn btn-sub" id="btnM08_3" onclick="switchM08View(3)">Cross-Line / 雙族交錯</button>
+                    ? `<div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+                         <button class="pill-btn active" id="btnM08_1" onclick="switchM08View(1)">Relation Map</button>
+                         <button class="pill-btn" id="btnM08_2" onclick="switchM08View(2)">Family List</button>
+                         <button class="pill-btn" id="btnM08_3" onclick="switchM08View(3)">Cross-Line</button>
                        </div>`
-                    : `<div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">Relation Map / 關係網</button>
-                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">Family Lines / 家族展開</button>
+                    : `<div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+                         <button class="pill-btn active" id="btnM08_1" onclick="switchM08View(1)">Relation Map</button>
+                         <button class="pill-btn" id="btnM08_2" onclick="switchM08View(2)">Family List</button>
                        </div>`;
                 mount.innerHTML = wrapPanelHtml(modId, `${subBtns}<div id="m08DynamicCanvas"></div>`);
                 switchM08View(1);
@@ -1138,41 +1042,39 @@
             }
 
             if (modId === "M09") {
-                const tiles = [
-                    makeMiniTile("Sire (50%)", cleanV(r.g3_sire_line), cleanV(r.g3_sire_full), "mt-blue"),
-                    makeMiniTile("Dam (50%)", cleanV(r.g3_dam_line), cleanV(r.g3_dam_full), "mt-danger"),
-                    makeMiniTile("SS (25%)", cleanV(r.ss_line), cleanV(r.ss_full), "mt-blue"),
-                    makeMiniTile("SD (25%)", cleanV(r.sd_line), cleanV(r.sd_full), "mt-blue"),
-                    makeMiniTile("DS (25%)", cleanV(r.ds_line), cleanV(r.ds_full), "mt-danger"),
-                    makeMiniTile("DD (25%)", cleanV(r.dd_line), cleanV(r.dd_full), "mt-danger")
+                const kpis = [
+                    makeKpi("Sire (50%)", cleanV(r.g3_sire_line), cleanV(r.g3_sire_full), "kc-blue"),
+                    makeKpi("Dam (50%)", cleanV(r.g3_dam_line), cleanV(r.g3_dam_full), "kc-danger"),
+                    makeKpi("SS (25%)", cleanV(r.ss_line), cleanV(r.ss_full), "kc-blue"),
+                    makeKpi("SD (25%)", cleanV(r.sd_line), cleanV(r.sd_full), "kc-blue"),
+                    makeKpi("DS (25%)", cleanV(r.ds_line), cleanV(r.ds_full), "kc-danger"),
+                    makeKpi("DD (25%)", cleanV(r.dd_line), cleanV(r.dd_full), "kc-danger")
                 ].join('');
                 const ratios = (dbPayload.bloodline_map && dbPayload.bloodline_map[r.ear]) ? dbPayload.bloodline_map[r.ear] : {};
                 const sorted = Object.entries(ratios).sort((a,b) => b[1] - a[1]);
-                const barsHtml = sorted.length === 0 ? '' : `<div class="mini-tiles-grid">${sorted.map(([k, v]) => makeMiniTile(k, `${(v<=1?v*100:v).toFixed(1)}%`, "Founder Share", "mt-ok")).join('')}</div>`;
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${tiles}</div>${barsHtml}`);
+                const barsHtml = sorted.length === 0 ? '' : `<div class="kpi-mini-grid">${sorted.map(([k, v]) => makeKpi(k, `${(v<=1?v*100:v).toFixed(1)}%`, "Founder", "kc-ok")).join('')}</div>`;
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${barsHtml}`);
                 return;
             }
 
             if (modId === "M10") {
                 const f1 = (dbPayload.pedigree || []).filter(p => p.g5_sire === r.ear || p.g5_dam === r.ear);
                 const f1Unique = [...new Map(f1.map(item => [item.ear, item])).values()];
-                const tbl = f1Unique.map(d => {
-                    const isD = dbPayload.death_map && dbPayload.death_map[d.ear];
-                    return `<tr><td><b>${d.ear}</b></td><td>${d.breed}</td><td>${d.sex==='MALE'?'♂':'♀'}</td><td>${cleanV(d.g5_sire)}</td><td>${cleanV(d.g5_dam)}</td><td>${cleanV(d.parity)}</td><td>${cleanV(d.born_alive)}</td><td>${cleanV(d.grade)}</td><td>${isD?'🔴 DEAD':'🟢 ACTIVE'}</td></tr>`;
-                }).join('');
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>Offspring Ear</th><th>Breed</th><th>Sex</th><th>Sire</th><th>Dam</th><th>Parity</th><th>NBA</th><th>Grade</th><th>Status</th></tr></thead><tbody>${tbl || '<tr><td colspan="9">Tiada Rekod</td></tr>'}</tbody></table></div>`);
+                const tRows = [["Ear", "Breed", "Sex", "Sire", "Dam", "Par", "NBA", "Grade"]];
+                f1Unique.forEach(d => tRows.push([`<b>${d.ear}</b>`, d.breed, d.sex==='MALE'?'♂':'♀', cleanV(d.g5_sire), cleanV(d.g5_dam), cleanV(d.parity), cleanV(d.born_alive), cleanV(d.grade)]));
+                mount.innerHTML = wrapPanelHtml(modId, renderCompactTable_(tRows));
                 return;
             }
 
             if (modId === "M13") {
-                const tiles = [
-                    makeMiniTile("Inbreeding F", cleanV(r.inbreeding_f), parseFloat(r.inbreeding_f)>6.25?"⛔ High Alert":"Control", parseFloat(r.inbreeding_f)>6.25?"mt-danger":"mt-ok"),
-                    makeMiniTile("BLUP EBV_NBA", cleanV(r.ebv_nba), "NBA EBV", "mt-blue"),
-                    makeMiniTile("BLUP EBV_ADG2", cleanV(r.ebv_adg2), "ADG2 EBV", "mt-purple"),
-                    makeMiniTile("SPI / MLI", `${cleanV(r.spi)} / ${cleanV(r.mli)}`, "Maternal Index", "mt-warn"),
-                    makeMiniTile("TSI", cleanV(r.tsi), "Terminal Index", "mt-ok")
+                const kpis = [
+                    makeKpi("Inbreeding F", cleanV(r.inbreeding_f), "", parseFloat(r.inbreeding_f)>6.25?"kc-danger":"kc-ok"),
+                    makeKpi("EBV_NBA", cleanV(r.ebv_nba), "BLUP", "kc-blue"),
+                    makeKpi("EBV_ADG2", cleanV(r.ebv_adg2), "BLUP", "kc-blue"),
+                    makeKpi("SPI / MLI", `${cleanV(r.spi)} / ${cleanV(r.mli)}`, "NSIF", "kc-warn"),
+                    makeKpi("TSI", cleanV(r.tsi), "NSIF", "kc-ok")
                 ].join('');
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${tiles}</div>`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>`);
                 return;
             }
         }
@@ -1181,7 +1083,6 @@
             const allP = dbPayload.pedigree || [];
             const uniquePigMap = new Map();
             allP.forEach(p => { if (!uniquePigMap.has(p.ear)) uniquePigMap.set(p.ear, p); });
-
             const targetSet = new Set(queryEarsList);
             if (queryEarsList.length === 1 && currentRecord) {
                 const r = currentRecord;
@@ -1192,7 +1093,6 @@
                     if (sameParent && targetSet.size < 25) targetSet.add(ear);
                 });
             }
-
             const recs = [];
             targetSet.forEach(ear => {
                 const p = uniquePigMap.get(ear);
@@ -1218,15 +1118,15 @@
             const box = document.getElementById('m08DynamicCanvas');
             if (!box) return;
             const recs = getDynamicRelationRecords_();
-            if (recs.length === 0) { box.innerHTML = `<div style="padding:24px; text-align:center; color:#64748b;">Tiada Rekod</div>`; return; }
+            if (recs.length === 0) { box.innerHTML = `<div style="padding:16px; text-align:center; color:#64748b; font-size:12px;">Tiada Rekod</div>`; return; }
 
             if (viewNum === 1) {
-                const rowH = 52, topPad = 44, W = 1320, H = topPad + recs.length * rowH + 30;
-                box.innerHTML = `<div class="dynamic-scroll-area" style="height:${Math.min(H, 700)}px;"><svg class="orthogonal-svg" width="${W}" height="${H}" id="relSvg"></svg><div id="relNodes" style="position:relative; width:${W}px; height:${H}px;"></div></div>`;
+                const rowH = 42, topPad = 32, W = 980, H = topPad + recs.length * rowH + 20;
+                box.innerHTML = `<div class="tree-scroll-wrap" style="height:${Math.min(H, 520)}px;"><svg class="orthogonal-svg" width="${W}" height="${H}" id="relSvg"></svg><div id="relNodes" style="position:relative; width:${W}px; height:${H}px;"></div></div>`;
                 const svg = document.getElementById("relSvg"), nodesDiv = document.getElementById("relNodes");
-                [{ x: 20, txt: "Dam Line (母系家族)" }, { x: 255, txt: "Dam (生母)" }, { x: 575, txt: "🎯 Target (查詢個體)" }, { x: 895, txt: "Sire (生父)" }, { x: 1130, txt: "Sire Line (父系家族)" }].forEach(c => {
+                [{ x: 10, txt: "Dam Line" }, { x: 195, txt: "Dam" }, { x: 420, txt: "🎯 Target" }, { x: 645, txt: "Sire" }, { x: 830, txt: "Sire Line" }].forEach(c => {
                     const lbl = document.createElement("div");
-                    lbl.style.cssText = `position:absolute; left:${c.x}px; top:10px; width:170px; text-align:center; font-size:12px; font-weight:900; color:#1e293b;`;
+                    lbl.style.cssText = `position:absolute; left:${c.x}px; top:8px; width:135px; text-align:center; font-size:10.5px; font-weight:700; color:#334155;`;
                     lbl.innerText = c.txt; nodesDiv.appendChild(lbl);
                 });
                 const damY = {}, sireY = {}, g3dY = {}, g3sY = {};
@@ -1237,37 +1137,37 @@
                     if (r.g3d && !g3dY[r.g3d]) g3dY[r.g3d] = y;
                     if (r.g3s && !g3sY[r.g3s]) g3sY[r.g3s] = y;
                 });
-                const palette = ["#e11d48", "#0284c7", "#059669", "#d97706", "#7c3aed", "#db2777", "#0d9488"];
+                const palette = ["#e11d48", "#0284c7", "#059669", "#d97706", "#7c3aed"];
                 const drawOrtho = (x1, y1, x2, y2, color) => {
                     const mid = (x1 + x2) / 2, p = document.createElementNS("http://www.w3.org/2000/svg", "path");
                     p.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);
-                    p.setAttribute("fill", "none"); p.setAttribute("stroke", color); p.setAttribute("stroke-width", "1.6");
+                    p.setAttribute("fill", "none"); p.setAttribute("stroke", color); p.setAttribute("stroke-width", "1.4");
                     svg.appendChild(p);
                 };
                 const drawBox = (x, y, txt, bg, border, color) => {
                     const d = document.createElement("div");
-                    d.style.cssText = `position:absolute; left:${x}px; top:${y}px; width:170px; height:34px; line-height:32px; text-align:center; border-radius:5px; font-size:12px; font-weight:900; background:${bg}; border:1.6px solid ${border}; color:${color}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px; z-index:2;`;
+                    d.style.cssText = `position:absolute; left:${x}px; top:${y}px; width:135px; height:28px; line-height:26px; text-align:center; border-radius:5px; font-size:10.5px; font-weight:700; background:${bg}; border:1.2px solid ${border}; color:${color}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 4px; z-index:2;`;
                     d.innerText = txt; nodesDiv.appendChild(d);
                 };
                 const drawnDam = new Set(), drawnSire = new Set(), drawnG3D = new Set(), drawnG3S = new Set();
                 recs.forEach((r, idx) => {
                     const yQ = topPad + idx * rowH, c = palette[idx % palette.length];
                     const isPrimary = queryEarsList.includes(r.query);
-                    drawBox(575, yQ, r.query, isPrimary ? "#fef3c7" : "#ffffff", isPrimary ? "#d97706" : "#0f172a", "#0f172a");
+                    drawBox(420, yQ, r.query, isPrimary ? "#fef3c7" : "#ffffff", isPrimary ? "#d97706" : "#0f172a", "#0f172a");
                     if (r.dam) {
-                        const yD = damY[r.dam]; drawOrtho(425, yD + 17, 575, yQ + 17, c);
-                        if (!drawnDam.has(r.dam)) { drawnDam.add(r.dam); drawBox(255, yD, r.dam, "#fff1f2", "#e11d48", "#9f1239"); }
+                        const yD = damY[r.dam]; drawOrtho(330, yD + 14, 420, yQ + 14, c);
+                        if (!drawnDam.has(r.dam)) { drawnDam.add(r.dam); drawBox(195, yD, r.dam, "#fff1f2", "#e11d48", "#9f1239"); }
                         if (r.g3d) {
-                            const yGD = g3dY[r.g3d]; drawOrtho(190, yGD + 17, 255, yD + 17, "#e11d48");
-                            if (!drawnG3D.has(r.g3d)) { drawnG3D.add(r.g3d); drawBox(20, yGD, r.g3d, "#fce7f3", "#db2777", "#831843"); }
+                            const yGD = g3dY[r.g3d]; drawOrtho(145, yGD + 14, 195, yD + 14, "#e11d48");
+                            if (!drawnG3D.has(r.g3d)) { drawnG3D.add(r.g3d); drawBox(10, yGD, r.g3d, "#fce7f3", "#db2777", "#831843"); }
                         }
                     }
                     if (r.sire) {
-                        const yS = sireY[r.sire]; drawOrtho(745, yQ + 17, 895, yS + 17, c);
-                        if (!drawnSire.has(r.sire)) { drawnSire.add(r.sire); drawBox(895, yS, r.sire, "#f0f9ff", "#0284c7", "#075985"); }
+                        const yS = sireY[r.sire]; drawOrtho(555, yQ + 14, 645, yS + 14, c);
+                        if (!drawnSire.has(r.sire)) { drawnSire.add(r.sire); drawBox(645, yS, r.sire, "#f0f9ff", "#0284c7", "#075985"); }
                         if (r.g3s) {
-                            const yGS = g3sY[r.g3s]; drawOrtho(1065, yS + 17, 1130, yGS + 17, "#0284c7");
-                            if (!drawnG3S.has(r.g3s)) { drawnG3S.add(r.g3s); drawBox(1130, yGS, r.g3s, "#e0f2fe", "#0369a1", "#0c4a6e"); }
+                            const yGS = g3sY[r.g3s]; drawOrtho(780, yS + 14, 830, yGS + 14, "#0284c7");
+                            if (!drawnG3S.has(r.g3s)) { drawnG3S.add(r.g3s); drawBox(830, yGS, r.g3s, "#e0f2fe", "#0369a1", "#0c4a6e"); }
                         }
                     }
                 });
@@ -1290,23 +1190,11 @@
             const sortedCross = Object.entries(crossPairs).sort((a, b) => b[1].size - a[1].size);
 
             if (viewNum === 2) {
-                box.innerHTML = sortedFams.map(([fam, earSet]) => `
-                    <div class="family-row-card">
-                        <div class="family-tag-pill">${fam}<br><small>${earSet.size} Heads</small></div>
-                        <div class="family-ears-box">${Array.from(earSet).join(", ")}</div>
-                    </div>`).join('');
+                box.innerHTML = sortedFams.map(([fam, earSet]) => `<div class="family-item-row"><div class="family-pill">${fam} (${earSet.size})</div><div class="family-ears">${Array.from(earSet).join(", ")}</div></div>`).join('');
             } else {
-                box.innerHTML = `
-                    <div class="cross-grid">
-                        <div>
-                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">Family List / 家族清單</div>
-                            ${sortedFams.map(([fam, earSet]) => `<div class="family-row-card"><div class="family-tag-pill">${fam} (${earSet.size})</div><div class="family-ears-box">${Array.from(earSet).join(", ")}</div></div>`).join('')}
-                        </div>
-                        <div>
-                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">Cross-Line / 雙族交錯分佈</div>
-                            ${sortedCross.length === 0 ? '<div style="color:#64748b; padding:12px;">Tiada / None</div>' : sortedCross.map(([pair, earSet]) => `<div class="family-row-card" style="background:#fffbeb; border-color:#f59e0b;"><div class="family-tag-pill" style="background:#fef3c7; border-color:#d97706; color:#92400e;">${pair}</div><div class="family-ears-box"><b>(${earSet.size})：</b>${Array.from(earSet).join(", ")}</div></div>`).join('')}
-                        </div>
-                    </div>`;
+                box.innerHTML = sortedCross.length === 0
+                    ? `<div style="color:#64748b; padding:10px; font-size:12px;">Tiada / None</div>`
+                    : sortedCross.map(([pair, earSet]) => `<div class="family-item-row" style="background:#fffbeb;"><div class="family-pill" style="background:#fef3c7; border-color:#d97706; color:#92400e;">${pair}</div><div class="family-ears">(${earSet.size}) ${Array.from(earSet).join(", ")}</div></div>`).join('');
             }
         }
 
@@ -1315,62 +1203,44 @@
             const sowEar = normalizeSingleEar(document.getElementById('guardSowInput').value);
             const boarEar = normalizeSingleEar(document.getElementById('guardBoarInput').value);
             const out = document.getElementById('guardResultArea');
-            if (!sowEar && !boarEar) { out.innerHTML = `<div class="guard-banner guard-warn">Sila masukkan No. Telinga / Please enter Ear Tag</div>`; return; }
+            if (!sowEar && !boarEar) return;
 
             const sow = sowEar ? (dbPayload.pedigree || []).find(p => p.ear === sowEar) : null;
             const boar = boarEar ? (dbPayload.pedigree || []).find(p => p.ear === boarEar) : null;
             const bInfo = boarEar && dbPayload.boar_info ? dbPayload.boar_info[boarEar] : null;
 
-            let inbreedStatus = "🟢 OK (Selamat / Safe)", inbreedCls = "mt-ok";
+            let inbreedStatus = "🟢 SAFE", inbreedCls = "kc-ok";
             if (sow && boar) {
                 const sAnc = [sow.ear, sow.g3_sire_full, sow.g3_dam_full, sow.ss_full, sow.sd_full, sow.ds_full, sow.dd_full].filter(x => x && x !== "-");
                 const bAnc = [boar.ear, boar.g3_sire_full, boar.g3_dam_full, boar.ss_full, boar.sd_full, boar.ds_full, boar.dd_full].filter(x => x && x !== "-");
                 const overlap = sAnc.filter(x => bAnc.includes(x));
-                if (overlap.length > 0) {
-                    playGlassTap('exit');
-                    inbreedStatus = `⛔ DILARANG / BAN (${overlap.join(',')})`;
-                    inbreedCls = "mt-danger";
-                } else if (sow.breed === "LY" && !boar.breed.startsWith("D")) {
-                    inbreedStatus = `⛔ SALAH BAKA (LY × D)`;
-                    inbreedCls = "mt-danger";
-                }
+                if (overlap.length > 0) { playGlassTap('exit'); inbreedStatus = `⛔ BAN (${overlap.join(',')})`; inbreedCls = "kc-danger"; }
+                else if (sow.breed === "LY" && !boar.breed.startsWith("D")) { inbreedStatus = `⛔ LY×D ONLY`; inbreedCls = "kc-danger"; }
             }
 
-            const makeDefectTile = (name, count, highTh, warnTh) => {
+            const makeDef = (name, count, highTh, warnTh) => {
                 const c = count || 0;
-                const cls = c >= highTh ? "mt-danger" : (c >= warnTh ? "mt-warn" : "mt-ok");
-                const light = c >= highTh ? "🔴 HIGH RISK" : (c >= warnTh ? "🟡 CAUTION" : "🟢 SAFE");
-                if (currentTier === 1) return makeMiniTile(name, light, "Status", cls);
-                if (currentTier === 2) return makeMiniTile(name, `${light} (${c})`, "Count", cls);
+                const cls = c >= highTh ? "kc-danger" : (c >= warnTh ? "kc-warn" : "kc-ok");
+                const light = c >= highTh ? "🔴 HIGH" : (c >= warnTh ? "🟡 WARN" : "🟢 OK");
+                if (currentTier === 1) return makeKpi(name, light, "", cls);
+                if (currentTier === 2) return makeKpi(name, `${light} (${c})`, "", cls);
                 const lit = parseInt(bInfo?.litters, 10) || 0;
                 const rate = lit > 0 ? ((c / (lit * 10)) * 100).toFixed(1) + "%" : "0.0%";
-                return makeMiniTile(name, `${light} (${c})`, `Rate: ${rate}`, cls);
+                return makeKpi(name, `${light} (${c})`, rate, cls);
             };
 
-            const tiles = [
-                makeMiniTile("Inbreeding / 近親檢查", inbreedStatus, `${sowEar || '-'} × ${boarEar || '-'}`, inbreedCls),
-                makeDefectTile("Hernia / 疝氣", bInfo?.hernia, 8, 3),
-                makeDefectTile("Prolapse / 脫肛", bInfo?.prolapse, 3, 1),
-                makeDefectTile("Leg Defect / 腳蹄", bInfo?.leg, 5, 2)
+            const kpis = [
+                makeKpi("Inbreeding", inbreedStatus, `${sowEar||'-'}×${boarEar||'-'}`, inbreedCls),
+                makeDef("Hernia", bInfo?.hernia, 8, 3),
+                makeDef("Prolapse", bInfo?.prolapse, 3, 1),
+                makeDef("Leg Defect", bInfo?.leg, 5, 2)
             ];
             if (currentTier >= 3) {
-                tiles.push(makeDefectTile("Cryptorchid / 隱睪", bInfo?.crypt, 2, 1));
-                tiles.push(makeDefectTile("Red Spot / 肌肉紅點", bInfo?.red_spot, 3, 1));
+                kpis.push(makeDef("Cryptorchid", bInfo?.crypt, 2, 1));
+                kpis.push(makeDef("Red Spot", bInfo?.red_spot, 3, 1));
             }
-
-            let famSplitHtml = "";
-            if (currentTier >= 3 && bInfo && bInfo.family_defects && bInfo.family_defects !== "-") {
-                famSplitHtml = `<div class="guard-banner guard-warn">🧬 Founder Family Defects:<br><pre style="margin:4px 0 0 0; font-family:inherit; white-space:pre-wrap;">${bInfo.family_defects}</pre></div>`;
-            }
-
-            out.innerHTML = `<div class="mini-tiles-grid">${tiles.join('')}</div>${famSplitHtml}`;
+            out.innerHTML = `<div class="kpi-mini-grid">${kpis.join('')}</div>`;
             sendSilentAudit("MATING_GUARD", `${sowEar}x${boarEar}`, 0, isPurebredCore_(sowEar) || isPurebredCore_(boarEar), `執行五大缺陷診斷`);
-        }
-
-        function renderMatrixTable_(rows) {
-            if (!rows || rows.length === 0) return `<div style="padding:14px; color:#64748b;">Tiada Data</div>`;
-            const head = rows[0], body = rows.slice(1);
-            return `<div class="data-table-wrapper"><table class="excel-data-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
         }
 
         function drawRightTree_(boxId, target, maxGen) {
@@ -1378,18 +1248,18 @@
             if (!box) return;
             const g1 = target.g1_nodes || {};
             const cols = maxGen >= 4 ? 4 : 3;
-            const cardW = 195, cardH = 54, gapX = 50, W = cols * cardW + (cols - 1) * gapX + 40;
-            const H = maxGen >= 4 ? 620 : 340;
+            const cardW = 155, cardH = 44, gapX = 36, W = cols * cardW + (cols - 1) * gapX + 24;
+            const H = maxGen >= 4 ? 460 : 270;
             box.innerHTML = `<svg class="orthogonal-svg" width="${W}" height="${H}" id="svg_${boxId}"></svg><div id="nodes_${boxId}" style="position:relative; width:${W}px; height:${H}px;"></div>`;
             const svg = document.getElementById(`svg_${boxId}`), nodesDiv = document.getElementById(`nodes_${boxId}`);
             const pts = {
-                T:  { x: 15, y: H/2 - cardH/2, role: "TARGET", ear: target.ear, b: target.breed },
-                S:  { x: 15 + (cardW+gapX), y: H*0.24 - cardH/2, role: "Sire (生父)", ear: target.g3_sire_full, b: target.breed },
-                D:  { x: 15 + (cardW+gapX), y: H*0.76 - cardH/2, role: "Dam (生母)", ear: target.g3_dam_full, b: target.breed },
-                SS: { x: 15 + (cardW+gapX)*2, y: H*0.12 - cardH/2, role: "SS (祖父)", ear: target.ss_full, b: target.breed },
-                SD: { x: 15 + (cardW+gapX)*2, y: H*0.36 - cardH/2, role: "SD (祖母)", ear: target.sd_full, b: target.breed },
-                DS: { x: 15 + (cardW+gapX)*2, y: H*0.64 - cardH/2, role: "DS (外祖父)", ear: target.ds_full, b: target.breed },
-                DD: { x: 15 + (cardW+gapX)*2, y: H*0.88 - cardH/2, role: "DD (外祖母)", ear: target.dd_full, b: target.breed }
+                T:  { x: 10, y: H/2 - cardH/2, role: "TARGET", ear: target.ear, b: target.breed },
+                S:  { x: 10 + (cardW+gapX), y: H*0.24 - cardH/2, role: "Sire", ear: target.g3_sire_full, b: target.breed },
+                D:  { x: 10 + (cardW+gapX), y: H*0.76 - cardH/2, role: "Dam", ear: target.g3_dam_full, b: target.breed },
+                SS: { x: 10 + (cardW+gapX)*2, y: H*0.12 - cardH/2, role: "SS", ear: target.ss_full, b: target.breed },
+                SD: { x: 10 + (cardW+gapX)*2, y: H*0.36 - cardH/2, role: "SD", ear: target.sd_full, b: target.breed },
+                DS: { x: 10 + (cardW+gapX)*2, y: H*0.64 - cardH/2, role: "DS", ear: target.ds_full, b: target.breed },
+                DD: { x: 10 + (cardW+gapX)*2, y: H*0.88 - cardH/2, role: "DD", ear: target.dd_full, b: target.breed }
             };
             const links = [['T','S'],['T','D'],['S','SS'],['S','SD'],['D','DS'],['D','DD']];
             if (maxGen >= 4) {
@@ -1400,20 +1270,20 @@
                     { k: 'DDS', p: 'DD', role: 'DDS', ear: g1.dds }, { k: 'DDD', p: 'DD', role: 'DDD', ear: g1.ddd }
                 ];
                 const step = H / 8;
-                g3Items.forEach((g, idx) => { pts[g.k] = { x: 15 + (cardW+gapX)*3, y: idx * step + (step - cardH)/2, role: g.role, ear: g.ear, b: target.breed }; links.push([g.p, g.k]); });
+                g3Items.forEach((g, idx) => { pts[g.k] = { x: 10 + (cardW+gapX)*3, y: idx * step + (step - cardH)/2, role: g.role, ear: g.ear, b: target.breed }; links.push([g.p, g.k]); });
             }
             links.forEach(([a, b]) => {
                 const p1 = pts[a], p2 = pts[b], x1 = p1.x + cardW, y1 = p1.y + cardH/2, x2 = p2.x, y2 = p2.y + cardH/2, mid = (x1 + x2) / 2;
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                 path.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);
-                path.setAttribute("fill", "none"); path.setAttribute("stroke", "#64748b"); path.setAttribute("stroke-width", "1.6");
+                path.setAttribute("fill", "none"); path.setAttribute("stroke", "#94a3b8"); path.setAttribute("stroke-width", "1.3");
                 svg.appendChild(path);
             });
             Object.values(pts).forEach(n => {
                 const el = document.createElement("div");
                 el.className = `tree-node-box ${getBreedCss(n.b)}`;
                 el.style.left = n.x + "px"; el.style.top = n.y + "px"; el.style.width = cardW + "px"; el.style.height = cardH + "px";
-                el.innerHTML = `<div style="font-size:10px; color:#475569; font-weight:800;">${n.role}</div><div style="font-size:12.5px; color:#dc2626; font-weight:900;">${cleanV(n.ear)}</div>`;
+                el.innerHTML = `<div style="font-size:9px; color:#475569;">${n.role}</div><div style="font-size:11px; color:#dc2626; font-weight:700;">${cleanV(n.ear)}</div>`;
                 nodesDiv.appendChild(el);
             });
         }
@@ -1422,92 +1292,107 @@
             const box = document.getElementById(boxId);
             if (!box) return;
             const g1 = target.g1_nodes || {};
-            const W = 1380, H = 540, cardW = 152, cardH = 52;
+            const W = 1060, H = 420, cardW = 118, cardH = 42;
             box.innerHTML = `<svg class="orthogonal-svg" width="${W}" height="${H}" id="svg_${boxId}"></svg><div id="nodes_${boxId}" style="position:relative; width:${W}px; height:${H}px;"></div>`;
             const svg = document.getElementById(`svg_${boxId}`), nodesDiv = document.getElementById(`nodes_${boxId}`);
             const pts = {
-                T: { x: 614, y: 244, role: "🎯 TARGET", ear: target.ear, b: target.breed },
-                S: { x: 420, y: 244, role: "♂ Sire", ear: target.g3_sire_full, b: target.breed },
-                SS: { x: 215, y: 110, role: "SS", ear: target.ss_full, b: target.breed },
-                SD: { x: 215, y: 378, role: "SD", ear: target.sd_full, b: target.breed },
-                SSS: { x: 15, y: 35, role: "SSS", ear: g1.sss, b: target.breed },
-                SSD: { x: 15, y: 185, role: "SSD", ear: g1.ssd, b: target.breed },
-                SDS: { x: 15, y: 305, role: "SDS", ear: g1.sds, b: target.breed },
-                SDD: { x: 15, y: 455, role: "SDD", ear: g1.sdd, b: target.breed },
-                D: { x: 808, y: 244, role: "♀ Dam", ear: target.g3_dam_full, b: target.breed },
-                DS: { x: 1013, y: 110, role: "DS", ear: target.ds_full, b: target.breed },
-                DD: { x: 1013, y: 378, role: "DD", ear: target.dd_full, b: target.breed },
-                DSS: { x: 1213, y: 35, role: "DSS", ear: g1.dss, b: target.breed },
-                DSD: { x: 1213, y: 185, role: "DSD", ear: g1.dsd, b: target.breed },
-                DDS: { x: 1213, y: 305, role: "DDS", ear: g1.dds, b: target.breed },
-                DDD: { x: 1213, y: 455, role: "DDD", ear: g1.ddd, b: target.breed }
+                T: { x: 471, y: 189, role: "TARGET", ear: target.ear, b: target.breed },
+                S: { x: 320, y: 189, role: "Sire", ear: target.g3_sire_full, b: target.breed },
+                SS: { x: 165, y: 85, role: "SS", ear: target.ss_full, b: target.breed },
+                SD: { x: 165, y: 293, role: "SD", ear: target.sd_full, b: target.breed },
+                SSS: { x: 10, y: 25, role: "SSS", ear: g1.sss, b: target.breed },
+                SSD: { x: 10, y: 145, role: "SSD", ear: g1.ssd, b: target.breed },
+                SDS: { x: 10, y: 235, role: "SDS", ear: g1.sds, b: target.breed },
+                SDD: { x: 10, y: 355, role: "SDD", ear: g1.sdd, b: target.breed },
+                D: { x: 622, y: 189, role: "Dam", ear: target.g3_dam_full, b: target.breed },
+                DS: { x: 777, y: 85, role: "DS", ear: target.ds_full, b: target.breed },
+                DD: { x: 777, y: 293, role: "DD", ear: target.dd_full, b: target.breed },
+                DSS: { x: 932, y: 25, role: "DSS", ear: g1.dss, b: target.breed },
+                DSD: { x: 932, y: 145, role: "DSD", ear: g1.dsd, b: target.breed },
+                DDS: { x: 932, y: 235, role: "DDS", ear: g1.dds, b: target.breed },
+                DDD: { x: 932, y: 355, role: "DDD", ear: g1.ddd, b: target.breed }
             };
             [['T','S','L'],['S','SS','L'],['S','SD','L'],['SS','SSS','L'],['SS','SSD','L'],['SD','SDS','L'],['SD','SDD','L'],['T','D','R'],['D','DS','R'],['D','DD','R'],['DS','DSS','R'],['DS','DSD','R'],['DD','DDS','R'],['DD','DDD','R']].forEach(([a, b, dir]) => {
                 const p1 = pts[a], p2 = pts[b], x1 = dir === 'L' ? p1.x : p1.x + cardW, x2 = dir === 'L' ? p2.x + cardW : p2.x, y1 = p1.y + cardH/2, y2 = p2.y + cardH/2, mid = (x1 + x2) / 2;
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                 path.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);
-                path.setAttribute("fill", "none"); path.setAttribute("stroke", dir === 'L' ? "#0284c7" : "#e11d48"); path.setAttribute("stroke-width", "1.6");
+                path.setAttribute("fill", "none"); path.setAttribute("stroke", dir === 'L' ? "#0284c7" : "#e11d48"); path.setAttribute("stroke-width", "1.3");
                 svg.appendChild(path);
             });
             Object.values(pts).forEach(n => {
                 const el = document.createElement("div");
                 el.className = `tree-node-box ${getBreedCss(n.b)}`;
                 el.style.left = n.x + "px"; el.style.top = n.y + "px"; el.style.width = cardW + "px"; el.style.height = cardH + "px";
-                el.innerHTML = `<div style="font-size:9.5px; color:#475569; font-weight:800;">${n.role}</div><div style="font-size:11.5px; color:#dc2626; font-weight:900;">${cleanV(n.ear)}</div>`;
+                el.innerHTML = `<div style="font-size:8.5px; color:#475569;">${n.role}</div><div style="font-size:10.5px; color:#dc2626; font-weight:700;">${cleanV(n.ear)}</div>`;
                 nodesDiv.appendChild(el);
             });
         }
 
+        // 緊湊精緻版證書匯出（不拉寬壓扁、適合手機閱讀的比例）
         function exportCurrentVisiblePanel() {
             playGlassTap('tap');
             const target = document.getElementById('activeExportTarget');
-            if (!target) { showToast("⚠️ Sila buka modul dahulu / Open a tile first"); return; }
-            showToast("📸 Generating Official Certificate...");
+            if (!target) { showToast("⚠️ Open a tile first"); return; }
+            showToast("📸 Generating PNG...");
             const todayStr = new Date().toISOString().slice(0, 10);
-            const earTitle = queryEarsList.length > 0 ? queryEarsList.join(", ") : "HERD ANALYTICS";
+            const earTitle = queryEarsList.length > 0 ? queryEarsList.join(", ") : "HERD REPORT";
             const mMeta = MODULES_DEF.find(t => t.id === activeModId) || { ms: "Laporan", en: "Report", zh: "報告" };
-            const titles = getModuleTitleByLang(mMeta);
+            const t = getModuleTitles(mMeta);
 
             const wrapper = document.createElement('div');
             wrapper.style.position = 'absolute'; wrapper.style.left = '-99999px'; wrapper.style.top = '0px';
-            wrapper.style.background = '#ffffff'; wrapper.style.padding = '28px'; wrapper.style.minWidth = '1060px'; wrapper.style.width = 'max-content';
+            wrapper.style.background = '#ffffff'; wrapper.style.padding = '16px';
+            // 若內部有寬樹狀圖則自動撐開，否則保持 620px 緊湊黃金比例，絕不拉成扁平一條
+            const hasWideTree = target.querySelector('.tree-scroll-wrap');
+            wrapper.style.width = hasWideTree ? 'max-content' : '620px';
 
             const frame = document.createElement('div');
-            frame.style.border = '3px double #1e3a8a'; frame.style.borderRadius = '10px'; frame.style.overflow = 'hidden';
+            frame.style.border = '2px solid #1e3a8a'; frame.style.borderRadius = '10px'; frame.style.overflow = 'hidden';
 
             const headerBanner = document.createElement('div');
-            headerBanner.style.background = 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%)';
-            headerBanner.style.color = '#ffffff'; headerBanner.style.padding = '22px 28px';
+            headerBanner.style.background = 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0284c7 100%)';
+            headerBanner.style.color = '#ffffff'; headerBanner.style.padding = '14px 18px';
             headerBanner.style.display = 'flex'; headerBanner.style.justifyContent = 'space-between'; headerBanner.style.alignItems = 'center';
-            headerBanner.style.borderBottom = '4px solid #f59e0b';
+            headerBanner.style.borderBottom = '3px solid #f59e0b';
             headerBanner.innerHTML = `
                 <div>
-                    <div style="font-size:24px; font-weight:900; letter-spacing:1px;">🐖 Platform Operasi Ladang GLA — Official Pedigree & Record</div>
-                    <div style="font-size:14px; opacity:0.92; margin-top:5px; font-weight:700;">${titles.main} ｜ ${titles.sub}</div>
+                    <div style="font-size:17px; font-weight:700;">🐖 GLA Field Hub — Official Record</div>
+                    <div style="font-size:11.5px; opacity:0.9; margin-top:2px;">${t.main} ｜ ${t.sub}</div>
                 </div>
-                <div style="text-align:right; background:rgba(255,255,255,0.14); border:1.5px solid rgba(253,224,71,0.5); padding:10px 18px; border-radius:8px;">
-                    <div style="font-size:11.5px; color:#fde047; font-weight:800;">TARGET</div>
-                    <div style="font-size:20px; font-weight:900; color:#ffffff;">${earTitle}</div>
+                <div style="text-align:right; background:rgba(255,255,255,0.14); padding:5px 10px; border-radius:6px;">
+                    <div style="font-size:9.5px; color:#fde047;">TARGET</div>
+                    <div style="font-size:14px; font-weight:700;">${earTitle}</div>
                 </div>
             `;
             frame.appendChild(headerBanner);
 
             const bodyBox = document.createElement('div');
-            bodyBox.style.position = 'relative'; bodyBox.style.padding = '24px'; bodyBox.style.background = '#ffffff'; bodyBox.style.overflow = 'visible';
+            bodyBox.style.position = 'relative'; bodyBox.style.padding = '14px'; bodyBox.style.background = '#ffffff';
 
             const clone = target.cloneNode(true);
-            clone.style.border = 'none'; clone.style.boxShadow = 'none'; clone.style.margin = '0'; clone.style.padding = '0';
-            clone.style.width = 'max-content'; clone.style.minWidth = '1000px';
-            clone.querySelectorAll('.btn-export, .btn-home').forEach(b => b.remove());
-            clone.querySelectorAll('.data-table-wrapper, .dynamic-scroll-area, table').forEach(el => {
-                el.style.maxHeight = 'none'; el.style.height = 'auto'; el.style.overflow = 'visible'; el.style.width = 'max-content'; el.style.minWidth = '100%';
+            clone.style.border = 'none'; clone.style.margin = '0'; clone.style.padding = '0';
+            clone.querySelectorAll('.mini-export-btn').forEach(b => b.remove());
+            clone.querySelectorAll('.tree-scroll-wrap').forEach(el => {
+                el.style.maxHeight = 'none'; el.style.height = 'auto'; el.style.overflow = 'visible'; el.style.width = 'max-content';
+            });
+            // 複製 Chart.js 畫布影像至離屏節點
+            const origCanvases = target.querySelectorAll('canvas');
+            const cloneCanvases = clone.querySelectorAll('canvas');
+            origCanvases.forEach((oc, i) => {
+                if (cloneCanvases[i]) {
+                    const img = document.createElement('img');
+                    img.src = oc.toDataURL('image/png');
+                    img.style.width = '100%';
+                    img.style.height = 'auto';
+                    cloneCanvases[i].parentNode.replaceChild(img, cloneCanvases[i]);
+                }
             });
             bodyBox.appendChild(clone);
 
             const watermark = document.createElement('div');
             watermark.style.position = 'absolute'; watermark.style.top = '50%'; watermark.style.left = '50%';
-            watermark.style.transform = 'translate(-50%, -50%) rotate(-20deg)'; watermark.style.fontSize = '62px';
-            watermark.style.fontWeight = '900'; watermark.style.color = 'rgba(100, 116, 139, 0.07)';
+            watermark.style.transform = 'translate(-50%, -50%) rotate(-20deg)'; watermark.style.fontSize = '38px';
+            watermark.style.fontWeight = '700'; watermark.style.color = 'rgba(100, 116, 139, 0.07)';
             watermark.style.whiteSpace = 'nowrap'; watermark.style.pointerEvents = 'none'; watermark.style.zIndex = '999';
             watermark.innerText = 'GLA PEDIGREE • GLA 家族樹';
             bodyBox.appendChild(watermark);
@@ -1515,27 +1400,27 @@
 
             const footer = document.createElement('div');
             footer.style.background = '#f8fafc'; footer.style.borderTop = '1px solid #e2e8f0';
-            footer.style.padding = '8px 20px'; footer.style.display = 'flex';
-            footer.style.justifyContent = 'space-between'; footer.style.fontSize = '11px'; footer.style.color = '#cbd5e1'; footer.style.fontWeight = '700';
-            footer.innerHTML = `<span>GLA Official Pedigree & Operations System</span><span>Record Date: ${todayStr}</span>`;
+            footer.style.padding = '5px 14px'; footer.style.display = 'flex';
+            footer.style.justifyContent = 'space-between'; footer.style.fontSize = '10px'; footer.style.color = '#cbd5e1';
+            footer.innerHTML = `<span>GLA Official Pedigree System</span><span>${todayStr}</span>`;
             frame.appendChild(footer);
 
             wrapper.appendChild(frame);
             document.body.appendChild(wrapper);
-            html2canvas(wrapper, { scale: 2.0, backgroundColor: '#ffffff', useCORS: true, width: wrapper.scrollWidth, height: wrapper.scrollHeight }).then(canvas => {
+            html2canvas(wrapper, { scale: 2.0, backgroundColor: '#ffffff', useCORS: true }).then(canvas => {
                 document.body.removeChild(wrapper);
                 const a = document.createElement('a');
                 a.download = `GLA_${mMeta.en.replace(/\s+/g,'_')}_${todayStr.replace(/-/g, '')}.png`;
                 a.href = canvas.toDataURL('image/png'); a.click();
-                showToast("✅ Downloaded!");
+                showToast("✅ Saved!");
                 sendSilentAudit("EXPORT_PNG", lastQueryEar, 0, isPurebredCore_(lastQueryEar), `匯出證書 (${mMeta.zh})`);
-            }).catch(() => { if (document.body.contains(wrapper)) document.body.removeChild(wrapper); showToast("❌ Error"); });
+            }).catch(() => { if (document.body.contains(wrapper)) document.body.removeChild(wrapper); });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            initEnvironmentTiles();
+            initEnvironment();
             initDeviceFingerprint();
-            setLanguage('ms'); // 預設馬來語啟動
+            setLanguage('ms');
             if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
             document.getElementById('gatePasswordInput').focus();
         });
