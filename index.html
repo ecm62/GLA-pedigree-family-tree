@@ -37,7 +37,7 @@
         .app-header h1 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: 0.6px; }
         .app-header p { margin: 3px 0 0 0; font-size: 12px; opacity: 0.9; }
         .sync-status-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; }
-        .main-container { max-width: 1480px; margin: 0 auto; padding: 14px; }
+        .main-container { max-width: 1520px; margin: 0 auto; padding: 14px; }
         .search-card {
             background: #ffffff; padding: 14px 16px; border-radius: 10px;
             border: 1.5px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
@@ -57,48 +57,43 @@
         .btn-sub { background-color: #334155; font-size: 12px; padding: 7px 12px; }
         .btn-sub.active { background-color: #0284c7; }
 
-        /* Windows Phone 雙面自動翻轉動態磚 (Live Tiles) */
-        .tiles-section-title { font-size: 13px; font-weight: 800; color: #334155; margin: 4px 0 10px 2px; display: flex; justify-content: space-between; align-items: center; }
-        .live-tiles-grid { display: grid; gap: 11px; margin-bottom: 16px; }
-        .grid-tier-1 { grid-template-columns: repeat(2, 1fr); }
-        .grid-tier-1 .live-tile:first-child { grid-column: span 2; }
-        .grid-tier-2 { grid-template-columns: repeat(3, 1fr); }
-        .grid-tier-2 .live-tile:first-child { grid-column: span 2; }
-        .grid-tier-3 { grid-template-columns: repeat(5, 1fr); }
-        .grid-tier-4 { grid-template-columns: repeat(6, 1fr); }
-        @media (max-width: 820px) {
-            .grid-tier-1, .grid-tier-2, .grid-tier-3, .grid-tier-4 { grid-template-columns: repeat(2, 1fr); }
+        .group-label-bar {
+            font-size: 13px; font-weight: 900; color: #1e293b; margin: 10px 0 8px 2px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 4px solid #0284c7; padding-left: 8px;
         }
+        .live-tiles-grid { display: grid; gap: 10px; margin-bottom: 14px; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); }
+        @media (max-width: 640px) { .live-tiles-grid { grid-template-columns: repeat(2, 1fr); } }
+
         .live-tile {
-            border-radius: 10px; padding: 13px; cursor: pointer; min-height: 98px;
+            border-radius: 10px; padding: 12px; cursor: pointer; min-height: 92px;
             position: relative; overflow: hidden; border: 1.5px solid rgba(15,23,42,0.14);
-            box-shadow: 0 3px 6px rgba(0,0,0,0.06); transition: transform 0.15s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: transform 0.15s ease;
             display: flex; flex-direction: column; justify-content: space-between;
         }
         .live-tile:active { transform: scale(0.97); }
         .live-tile.active-tile { border: 3px solid #0f172a; box-shadow: 0 0 0 3px rgba(15,23,42,0.18); }
 
-        .tile-c1  { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; }
-        .tile-c2  { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #064e3b; }
-        .tile-c3  { background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); color: #4c1d95; }
-        .tile-c4  { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #78350f; }
-        .tile-c5  { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); color: #7c2d12; }
-        .tile-c6  { background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); color: #134e4a; }
-        .tile-c7  { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); color: #831843; }
-        .tile-c8  { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #312e81; }
-        .tile-c9  { background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%); color: #1e3a8a; }
-        .tile-c10 { background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%); color: #064e3b; }
-        .tile-c11 { background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%); color: #713f12; }
-        .tile-c12 { background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%); color: #0f172a; }
+        .tc-1  { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; }
+        .tc-2  { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #064e3b; }
+        .tc-3  { background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); color: #4c1d95; }
+        .tc-4  { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #78350f; }
+        .tc-5  { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); color: #7c2d12; }
+        .tc-6  { background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); color: #134e4a; }
+        .tc-7  { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); color: #831843; }
+        .tc-8  { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #312e81; }
+        .tc-9  { background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%); color: #1e3a8a; }
+        .tc-10 { background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%); color: #064e3b; }
+        .tc-11 { background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%); color: #713f12; }
+        .tc-12 { background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%); color: #0f172a; }
 
-        .tile-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        .tile-icon { font-size: 22px; }
-        .tile-badge { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,0.9); color: #0f172a; }
-        .tile-face { transition: opacity 0.35s ease, transform 0.35s ease; }
-        .tile-bm { font-size: 13.5px; font-weight: 900; line-height: 1.25; }
-        .tile-en { font-size: 11.5px; font-weight: 700; opacity: 0.88; line-height: 1.25; }
-        .tile-zh { font-size: 13.5px; font-weight: 900; line-height: 1.25; margin-top: 1px; }
-        .tile-live-ticker { font-size: 12.5px; font-weight: 900; background: rgba(255,255,255,0.65); padding: 6px 8px; border-radius: 6px; margin-top: 4px; display: none; }
+        .tile-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .tile-icon { font-size: 20px; }
+        .tile-badge { font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,0.92); color: #0f172a; }
+        .tile-bm { font-size: 12.5px; font-weight: 900; line-height: 1.2; }
+        .tile-en { font-size: 10.5px; font-weight: 700; opacity: 0.86; line-height: 1.2; }
+        .tile-zh { font-size: 13px; font-weight: 900; line-height: 1.25; margin-top: 1px; }
+        .tile-live-ticker { font-size: 12px; font-weight: 900; background: rgba(255,255,255,0.72); padding: 6px 8px; border-radius: 6px; margin-top: 3px; display: none; }
         .live-tile.flipped .tile-trilingual { display: none; }
         .live-tile.flipped .tile-live-ticker { display: block; }
 
@@ -108,15 +103,29 @@
         .panel-title-box h3 { margin: 0; font-size: 17px; font-weight: 900; color: #0f172a; }
         .panel-title-box p { margin: 2px 0 0 0; font-size: 12px; color: #475569; font-weight: 700; }
 
+        .mini-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .mini-tile {
+            border-radius: 8px; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+            background: #f8fafc; box-shadow: 0 1px 3px rgba(0,0,0,0.04); text-align: center;
+        }
+        .mini-tile.mt-ok     { background: #f0fdf4; border-color: #10b981; color: #065f46; }
+        .mini-tile.mt-warn   { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+        .mini-tile.mt-danger { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+        .mini-tile.mt-blue   { background: #f0f9ff; border-color: #0284c7; color: #075985; }
+        .mini-tile.mt-purple { background: #faf5ff; border-color: #9333ea; color: #581c87; }
+        .mini-lbl { font-size: 11px; font-weight: 800; opacity: 0.85; margin-bottom: 3px; }
+        .mini-val { font-size: 16px; font-weight: 900; line-height: 1.25; }
+        .mini-sub { font-size: 10.5px; font-weight: 700; margin-top: 2px; opacity: 0.85; }
+
         .breed-Y { background-color: var(--breed-y-bg) !important; border: 1.8px solid var(--breed-y-border) !important; }
         .breed-L { background-color: var(--breed-l-bg) !important; border: 1.8px solid var(--breed-l-border) !important; }
         .breed-D { background-color: var(--breed-d-bg) !important; border: 1.8px solid var(--breed-d-border) !important; }
         .breed-LY { background-color: var(--breed-ly-bg) !important; border: 1.8px solid var(--breed-ly-border) !important; }
         .breed-DEFAULT { background-color: #ffffff !important; border: 1.8px solid #94a3b8 !important; }
 
-        .data-table-wrapper { width: 100%; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 6px; }
-        .excel-data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background-color: #fff; white-space: nowrap; text-align: center; color: #000000; }
-        .excel-data-table th { background: #1e293b; color: #ffffff; font-weight: 800; padding: 7px 9px; border: 1px solid #334155; font-size: 12px; }
+        .data-table-wrapper { width: 100%; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; }
+        .excel-data-table { width: 100%; border-collapse: collapse; font-size: 12px; background-color: #fff; white-space: nowrap; text-align: center; color: #000000; }
+        .excel-data-table th { background: #1e293b; color: #ffffff; font-weight: 800; padding: 7px 9px; border: 1px solid #334155; font-size: 11.5px; }
         .excel-data-table td { padding: 6px 9px; border: 1px solid #e2e8f0; color: #000000; font-weight: 600; text-align: center; }
         .excel-data-table tr:nth-child(even) { background-color: #f8fafc; }
 
@@ -128,11 +137,10 @@
         .guard-warn { background: #fffbeb; border-color: #d97706; color: #92400e; }
         .guard-danger { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
 
-        /* 圖三簡化家族清單樣式 */
         .cross-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         @media (max-width: 820px) { .cross-grid { grid-template-columns: 1fr; } }
         .family-row-card { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid #cbd5e1; }
-        .family-tag-pill { min-width: 135px; padding: 6px 10px; border-radius: 5px; font-weight: 900; font-size: 12px; text-align: center; border: 1.5px solid #0284c7; background: #e0f2fe; color: #0c4a6e; }
+        .family-tag-pill { min-width: 145px; padding: 6px 10px; border-radius: 5px; font-weight: 900; font-size: 12px; text-align: center; border: 1.5px solid #0284c7; background: #e0f2fe; color: #0c4a6e; }
         .family-ears-box { font-size: 12px; font-weight: 700; color: #000000; word-break: break-word; }
 
         .bottom-nav {
@@ -188,17 +196,27 @@
     <div class="main-container">
         <div class="search-card">
             <div class="search-input-group">
-                <input type="text" id="earInput" placeholder="輸入耳號 / No. Telinga (如: D1400, Y1266, LY10019)" onkeydown="if(event.key==='Enter') executeSearch()">
+                <input type="text" id="earInput" placeholder="輸入單頭或多頭耳號 (逗號隔開，如: DD26081, D1400, Y1266)" onkeydown="if(event.key==='Enter') executeSearch()">
                 <button class="btn" onclick="executeSearch()">🔍 查詢 / Cari</button>
             </div>
             <div style="font-size:12px; color:#475569; font-weight:700;" id="dbMetaInfo">請先登入以載入資料</div>
         </div>
 
-        <div class="tiles-section-title" id="tilesSectionHeader" style="display:none;">
-            <span>📱 作業功能磚 (Tap Tile / Klik Jubin)</span>
-            <span id="activeAnimalBadge" style="color:#0284c7; font-size:13.5px;"></span>
+        <div id="tilesMountSection" style="display:none;">
+            <div class="group-label-bar">
+                <span>🐖 個體耳號動態追蹤磚 (Individual / Multi-Ear Lookup)</span>
+                <span id="activeAnimalBadge" style="color:#0284c7; font-size:13px;"></span>
+            </div>
+            <div class="live-tiles-grid" id="indivTilesContainer"></div>
+
+            <div id="herdGroupWrapper" style="display:none;">
+                <div class="group-label-bar" style="border-color:#059669;">
+                    <span>📊 全場戰情與群體分析報表磚 (Herd Analytics & Weekly Directives)</span>
+                </div>
+                <div class="live-tiles-grid" id="herdTilesContainer"></div>
+            </div>
         </div>
-        <div class="live-tiles-grid" id="liveTilesContainer"></div>
+
         <div id="panelsMountPoint"></div>
     </div>
 
@@ -213,9 +231,9 @@
         const GAS_AUDIT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-NlTsbMAOvDmWWx334q9Mi_qiw3LV6OpqWqnVumJcNgxQTYIYJ-Pzbys6W69cVT6r7A/exec";
         const SITE_NAME = "GLA_Pedigree_Tree";
 
-        let currentTier = 0, tierLogCode = "", dbPayload = null, currentRecord = null, currentMatchedList = [], activeTileId = null;
+        let currentTier = 0, tierLogCode = "", dbPayload = null;
+        let queryEarsList = [], currentRecord = null, currentMatchedList = [], activeModId = null;
         let clientIP = "Unknown", deviceId = "", deviceModel = "", lastQueryTime = Date.now(), lastQueryEar = "-", queryCountInSession = 0;
-        let batchViewMode = "latest"; // latest | all
 
         function startClockAndWeather() {
             function tick() {
@@ -305,7 +323,7 @@
                 dbPayload = data;
                 document.getElementById('syncStatusPill').innerText = `🟢 已連線 (${data.updated_at || '-'})`;
                 document.getElementById('dbMetaInfo').innerText = `✅ 資料庫就緒：共 ${(data.pedigree || []).length} 筆生產與系譜紀錄`;
-                renderLiveTilesWall();
+                renderAllTilesWall();
                 startLiveTileFlipper();
             }).catch(() => {
                 document.getElementById('syncStatusPill').innerText = `🔴 尚未同步`;
@@ -313,72 +331,85 @@
             });
         }
 
-        const ALL_TILES = [
-            { id: "t1", minTier: 1, color: "tile-c1", icon: "🤰", bm: "Gestation & Gred Induk", en: "Gestation & Sow Grade", zh: "配懷舍：配種成績與母豬等級" },
-            { id: "t2", minTier: 1, color: "tile-c2", icon: "🐷", bm: "Rekod Beranak & Anak", en: "Farrowing Detail Log", zh: "產房：分娩明細・白黑胎・均重" },
-            { id: "t3", minTier: 1, color: "tile-c3", icon: "🧪", bm: "Boar House: 20x Mani", en: "Boar Semen (Last 20)", zh: "公豬舍：等級與近 20 次採精" },
-            { id: "t4", minTier: 1, color: "tile-c4", icon: "🛡️", bm: "Semak Kahwin & Penyakit", en: "Mating & Defect Guard", zh: "配種防呆與遺傳缺陷攔截" },
-            { id: "t5", minTier: 1, color: "tile-c5", icon: "🌳", bm: "Salasilah Asas 3-Gen", en: "3-Gen Pedigree Tree", zh: "基礎家族樹 (向右展開 3 代)" },
-            { id: "t6", minTier: 2, color: "tile-c6", icon: "🧬", bm: "Komposisi Darah 2-Gen", en: "2-Gen Bloodline Share", zh: "兩代血統百分比組成表" },
-            { id: "t7", minTier: 2, color: "tile-c7", icon: "🩺", bm: "Rekod Klinikal & Kematian", en: "Vet Health & Mortality", zh: "獸醫臨床與死淘病因追蹤" },
-            { id: "t8", minTier: 3, color: "tile-c8", icon: "📋", bm: "Cadangan Pembiakan 4-Gen", en: "4-Gen Breeding Advice", zh: "四代育種指數與文字選汰建議" },
-            { id: "t9", minTier: 3, color: "tile-c9", icon: "🕸️", bm: "Peta Hubungan (圖一)", en: "Batch Relation Map", zh: "【圖一】種豬關係網拓撲圖" },
-            { id: "t10", minTier: 3, color: "tile-c10", icon: "🔀", bm: "Keluarga & Silang (圖二/三)", en: "Family Line & Cross", zh: "【圖二/三】家族展開與雙族交錯" },
-            { id: "t11", minTier: 4, color: "tile-c11", icon: "🦋", bm: "Salasilah 5-Gen+ & F1-F3", en: "Full 5-Gen+ & Offspring", zh: "完整 5 代+蝴蝶樹與跨代留種" },
-            { id: "t12", minTier: 4, color: "tile-c12", icon: "📊", bm: "Karkas, BLUP & Audit", en: "Carcass, EBV & Security", zh: "始祖純度・屠體缺陷・監控" }
+        const MODULES_DEF = [
+            { id: "M01", group: "A", minTier: 1, color: "tc-1",  icon: "🤰", bm: "Gestation & Gred", en: "Gestation & Herd Status", zh: "01. 配懷與繁育總覽" },
+            { id: "M02", group: "A", minTier: 1, color: "tc-2",  icon: "🐷", bm: "Rekod Beranak", en: "Farrowing & Weaning", zh: "02. 產房分娩與育成明細" },
+            { id: "M03", group: "A", minTier: 1, color: "tc-3",  icon: "🧪", bm: "Boar House Mani", en: "Boar Semen & Physiology", zh: "03. 公豬採精與精液生理" },
+            { id: "M04", group: "A", minTier: 1, color: "tc-4",  icon: "🛡️", bm: "Semak Kahwin & Cacat", en: "Mating & Defect Guard", zh: "04. 配種相容與五大缺陷診斷" },
+            { id: "M05", group: "A", minTier: 2, color: "tc-5",  icon: "🥩", bm: "Jejak Karkas Babi", en: "Porker & Carcass Trace", zh: "05. 肉豬出欄與屠宰回溯" },
+            { id: "M06", group: "A", minTier: 1, color: "tc-6",  icon: "🌳", bm: "Salasilah Kanan", en: "Standard Pedigree Tree", zh: "06. 向右展開標準血統書" },
+            { id: "M07", group: "A", minTier: 3, color: "tc-7",  icon: "🦋", bm: "Salasilah Rama-Rama", en: "Bilateral Butterfly Tree", zh: "07. 雙翼蝴蝶對稱拓撲樹" },
+            { id: "M08", group: "A", minTier: 2, color: "tc-8",  icon: "🕸️", bm: "Peta Hubungan & Silang", en: "Relation & Cross Map", zh: "08. 動態關係網與雙族交錯" },
+            { id: "M09", group: "A", minTier: 4, color: "tc-9",  icon: "🧬", bm: "Ketulenan Asal", en: "Founder Purity & Share", zh: "09. 始祖血脈純度精算" },
+            { id: "M10", group: "A", minTier: 3, color: "tc-10", icon: "🌱", bm: "Jejak Keturunan F1-F3", en: "Offspring Tracker F1-F3", zh: "10. 全血統跨代留種追蹤" },
+            { id: "M13", group: "A", minTier: 4, color: "tc-11", icon: "📐", bm: "Nilai BLUP & Inbreeding", en: "BLUP EBV & Inbreeding F", zh: "13. BLUP育種值與近交定量" },
+
+            { id: "M11", group: "B", minTier: 3, color: "tc-2",  icon: "🏷️", bm: "Arahan Pemilihan", en: "Weaning Selection Action", zh: "11. 本週與下週離乳挑豬指令" },
+            { id: "M14", group: "B", minTier: 4, color: "tc-1",  icon: "📈", bm: "Dinamik 8-Minggu & 12-Bln", en: "8-Wk & 12-Mo Dynamics", zh: "14. GLA-PS 8週與12月動態看板" },
+            { id: "M15", group: "B", minTier: 3, color: "tc-7",  icon: "🩺", bm: "Analisis Pembiakan Induk", en: "Sow Repro & Dystocia", zh: "15. 母豬繁殖生理與難產分析" },
+            { id: "M16", group: "B", minTier: 3, color: "tc-9",  icon: "🏆", bm: "Kemajuan Genetik & Baka", en: "Genetic Gain & Line Rank", zh: "16. 純種遺傳進展與家族排行" },
+            { id: "M17", group: "B", minTier: 3, color: "tc-5",  icon: "📊", bm: "Keluk Tumbesaran & WSI", en: "Growth Curve & WSI", zh: "17. 生長曲線與靜默發情拆解" },
+            { id: "M18", group: "B", minTier: 3, color: "tc-3",  icon: "⏱️", bm: "Fisiologi Mani & AM/PM", en: "Semen & AM/PM Mating", zh: "18. 公豬精液生理與配種時段" },
+            { id: "M19", group: "B", minTier: 3, color: "tc-4",  icon: "🔍", bm: "Jejak Cacat & Generasi", en: "Cross-Gen & Defect Audit", zh: "19. 跨代遺傳進展與缺陷溯源" },
+            { id: "M20", group: "B", minTier: 4, color: "tc-6",  icon: "📦", bm: "Kuota Ternakan & Gantian", en: "Herd Quota & Replacement", zh: "20. 存欄定額與留種配額精算" },
+            { id: "M21", group: "B", minTier: 4, color: "tc-8",  icon: "🛡️", bm: "Pemuliharaan Baka Asal", en: "Founder Conservation", zh: "21. 純種始祖血脈防斷絕監控" },
+            { id: "M22", group: "B", minTier: 4, color: "tc-12", icon: "👁️", bm: "Log Audit Keselamatan", en: "Live Security Audit Log", zh: "22. 全域跨裝置安全監控日誌" }
         ];
 
-        function renderLiveTilesWall() {
-            const container = document.getElementById('liveTilesContainer');
-            document.getElementById('tilesSectionHeader').style.display = 'flex';
-            container.className = `live-tiles-grid grid-tier-${currentTier}`;
-            const visibleTiles = ALL_TILES.filter(t => t.minTier <= currentTier);
-            container.innerHTML = visibleTiles.map(t => `
-                <div class="live-tile ${t.color} ${activeTileId === t.id ? 'active-tile' : ''}" id="tile_${t.id}" onclick="openTilePanel('${t.id}')">
-                    <div class="tile-top-row"><span class="tile-icon">${t.icon}</span><span class="tile-badge" id="badge_${t.id}">待查詢</span></div>
+        function renderAllTilesWall() {
+            document.getElementById('tilesMountSection').style.display = 'block';
+            const indivBox = document.getElementById('indivTilesContainer');
+            const herdBox  = document.getElementById('herdTilesContainer');
+            const herdWrap = document.getElementById('herdGroupWrapper');
+
+            const makeTileHtml = (m) => `
+                <div class="live-tile ${m.color} ${activeModId === m.id ? 'active-tile' : ''}" id="tile_${m.id}" onclick="openModulePanel('${m.id}')">
+                    <div class="tile-top-row"><span class="tile-icon">${m.icon}</span><span class="tile-badge" id="badge_${m.id}">${m.group==='B'?'全場報表':'待查詢'}</span></div>
                     <div class="tile-face tile-trilingual">
-                        <div class="tile-bm">${t.bm}</div>
-                        <div class="tile-en">${t.en}</div>
-                        <div class="tile-zh">${t.zh}</div>
+                        <div class="tile-bm">${m.bm}</div>
+                        <div class="tile-en">${m.en}</div>
+                        <div class="tile-zh">${m.zh}</div>
                     </div>
-                    <div class="tile-face tile-live-ticker" id="ticker_${t.id}">點擊開啟明細...</div>
+                    <div class="tile-face tile-live-ticker" id="ticker_${m.id}">點擊展開分析模組...</div>
                 </div>
-            `).join('');
+            `;
+
+            const indivMods = MODULES_DEF.filter(m => m.group === "A" && m.minTier <= currentTier);
+            const herdMods  = MODULES_DEF.filter(m => m.group === "B" && m.minTier <= currentTier);
+
+            indivBox.innerHTML = indivMods.map(makeTileHtml).join('');
+            if (herdMods.length > 0) {
+                herdWrap.style.display = 'block';
+                herdBox.innerHTML = herdMods.map(makeTileHtml).join('');
+            } else {
+                herdWrap.style.display = 'none';
+            }
         }
 
-        // 動態磚雙面自動輪播翻動效果
         function startLiveTileFlipper() {
             setInterval(() => {
                 if (!currentRecord) return;
-                const tiles = document.querySelectorAll('.live-tile');
-                tiles.forEach((el, idx) => {
-                    setTimeout(() => {
-                        el.classList.toggle('flipped');
-                    }, idx * 180);
+                document.querySelectorAll('#indivTilesContainer .live-tile').forEach((el, idx) => {
+                    setTimeout(() => el.classList.toggle('flipped'), idx * 140);
                 });
-            }, 4200);
+            }, 4500);
         }
 
-        function openTilePanel(tileId) {
+        function openModulePanel(modId) {
             vibratePhone(25);
-            activeTileId = tileId;
-            document.querySelectorAll('.live-tile').forEach(el => {
-                el.classList.remove('active-tile');
-                el.classList.remove('flipped');
-            });
-            const activeEl = document.getElementById('tile_' + tileId);
-            if (activeEl) activeEl.classList.add('active-tile');
+            activeModId = modId;
+            document.querySelectorAll('.live-tile').forEach(el => { el.classList.remove('active-tile'); el.classList.remove('flipped'); });
+            const el = document.getElementById('tile_' + modId);
+            if (el) el.classList.add('active-tile');
             if (lastQueryEar !== "-") {
-                const dwell = (Date.now() - lastQueryTime) / 1000;
-                sendSilentAudit("OPEN_TILE", lastQueryEar, dwell, isPurebredCore_(lastQueryEar), `開啟方塊 ${tileId}`);
+                sendSilentAudit("OPEN_MODULE", lastQueryEar, (Date.now() - lastQueryTime) / 1000, isPurebredCore_(lastQueryEar), `開啟模組 ${modId}`);
                 lastQueryTime = Date.now();
             }
-            renderSelectedPanelContent(tileId);
+            renderModuleContent(modId);
         }
 
-        function normalizeEarInput(raw) {
-            let q = raw.trim().toUpperCase();
-            if (q.endsWith('.0')) q = q.slice(0, -2);
+        function normalizeSingleEar(raw) {
+            let q = raw.trim().toUpperCase().replace(/\.0+$/, "");
             if (/^\d+$/.test(q) && dbPayload && dbPayload.pedigree) {
                 for (const p of ['D', 'L', 'Y']) { if (dbPayload.pedigree.some(it => it.ear === p + q)) return p + q; }
             }
@@ -392,62 +423,64 @@
             if (lastQueryEar !== "-") {
                 sendSilentAudit("SWITCH_EAR", lastQueryEar, (Date.now() - lastQueryTime) / 1000, isPurebredCore_(lastQueryEar), `切換查詢前停留結算`);
             }
-            const query = normalizeEarInput(raw);
-            document.getElementById('earInput').value = query;
-            lastQueryEar = query; lastQueryTime = Date.now(); queryCountInSession++;
 
-            const matched = (dbPayload.pedigree || []).filter(it => it.ear === query);
+            const parts = raw.split(/[,，、\s]+/).map(normalizeSingleEar).filter(Boolean);
+            queryEarsList = [...new Set(parts)];
+            document.getElementById('earInput').value = queryEarsList.join(", ");
+
+            const primaryQuery = queryEarsList[0];
+            lastQueryEar = queryEarsList.join(",");
+            lastQueryTime = Date.now();
+            queryCountInSession++;
+
+            const matched = (dbPayload.pedigree || []).filter(it => it.ear === primaryQuery);
             currentMatchedList = matched;
             currentRecord = matched.length > 0 ? matched[0] : null;
-            sendSilentAudit("SEARCH_EAR", query, 0, isPurebredCore_(query), `${currentRecord ? '命中(' + matched.length + '筆)' : '查無資料'} | 累計第${queryCountInSession}次`);
+
+            const anyCore = queryEarsList.some(isPurebredCore_);
+            sendSilentAudit("SEARCH_EAR", lastQueryEar, 0, anyCore, `${currentRecord ? '命中' : '查無'} | 共${queryEarsList.length}頭`);
 
             if (!currentRecord) {
                 vibratePhone([60, 50, 60]);
-                document.getElementById('activeAnimalBadge').innerText = `❌ 查無 ${query}`;
-                // 即使單頭查無，第三/四級仍可直接點開圖一/圖二/圖三看批次關係網
-                if (currentTier >= 3 && (activeTileId === "t9" || activeTileId === "t10")) {
-                    renderSelectedPanelContent(activeTileId);
-                    return;
-                }
-                document.getElementById('panelsMountPoint').innerHTML = `<div class="content-panel visible" style="text-align:center; color:#dc2626; font-weight:800; font-size:15px;">查無耳號 "${query}" 之造冊紀錄 / Tiada Rekod</div>`;
+                document.getElementById('activeAnimalBadge').innerText = `❌ 查無 ${primaryQuery}`;
+                document.getElementById('panelsMountPoint').innerHTML = `<div class="content-panel visible" style="text-align:center; color:#dc2626; font-weight:800; font-size:15px;">查無耳號 "${primaryQuery}" 之造冊紀錄 / Tiada Rekod</div>`;
                 return;
             }
             vibratePhone(30);
-            const isDead = dbPayload.death_map && dbPayload.death_map[query];
-            document.getElementById('activeAnimalBadge').innerText = `🎯 ${query} (${currentRecord.breed} | ${currentRecord.sex === 'MALE' ? '♂公' : '♀母'}) ${isDead ? '⚠️已淘汰/死亡' : '🟢在場'}`;
-            updateAllTileBadgesAndTickers();
-            openTilePanel(activeTileId || "t1");
+            const isDead = dbPayload.death_map && dbPayload.death_map[primaryQuery];
+            const multiTag = queryEarsList.length > 1 ? ` (+另外 ${queryEarsList.length - 1} 頭比對中)` : "";
+            document.getElementById('activeAnimalBadge').innerText = `🎯 ${primaryQuery} (${currentRecord.breed} | ${currentRecord.sex === 'MALE' ? '♂公' : '♀母'}) ${isDead ? '⚠️已淘汰/死亡' : '🟢在場'}${multiTag}`;
+            updateIndividualBadges();
+            openModulePanel(activeModId || "M01");
         }
 
-        function updateAllTileBadgesAndTickers() {
+        function updateIndividualBadges() {
             if (!currentRecord) return;
             const r = currentRecord;
             const isDead = dbPayload.death_map && dbPayload.death_map[r.ear];
-            const setBT = (id, badgeTxt, tickerTxt) => {
-                const b = document.getElementById('badge_' + id);
-                const t = document.getElementById('ticker_' + id);
-                if (b) b.innerText = badgeTxt;
-                if (t) t.innerText = tickerTxt;
+            const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : null;
+            const matedSows = r.sex === "MALE" ? (dbPayload.pedigree || []).filter(p => p.mate === r.ear) : currentMatchedList;
+
+            const setBT = (id, bTxt, tTxt) => {
+                const b = document.getElementById('badge_' + id), t = document.getElementById('ticker_' + id);
+                if (b) b.innerText = bTxt; if (t) t.innerText = tTxt;
             };
 
-            const sowGrade = cleanV(r.grade);
-            setBT("t1", sowGrade !== "-" ? `等級 ${sowGrade}` : (isDead ? "🔴 已死淘" : "🟢 在場"), `${r.ear}｜等級:${sowGrade}｜累計${currentMatchedList.length}胎`);
-            setBT("t2", `${currentMatchedList.length} 胎明細`, `最近活仔:${cleanV(r.born_alive)}｜離乳:${cleanV(r.weaning)}｜均重:${cleanV(r.wean_wt)}kg`);
-            
-            const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : null;
-            const logs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
-            setBT("t3", r.sex === "MALE" ? (bInfo ? bInfo.boar_grade : "公豬採精") : "EMPTY", r.sex === "MALE" ? `${bInfo ? bInfo.boar_grade : '-'}｜近${logs.length}次採精｜活力${bInfo ? bInfo.avg_vitality : '-'}%` : "母豬無採精紀錄");
-
-            const hasDefectRisk = bInfo && (bInfo.hernia >= 8 || bInfo.prolapse >= 3 || bInfo.leg >= 5);
-            setBT("t4", hasDefectRisk ? "🔴 缺陷警示" : "🛡️ 防呆就緒", hasDefectRisk ? "⚠️ 偵測高風險遺傳缺陷" : "點擊輸入公母耳號試算配對");
-            setBT("t5", "3 代向右樹", `父:${cleanV(r.g3_sire_full)} × 母:${cleanV(r.g3_dam_full)}`);
-            setBT("t6", "兩代比例", `父系50% / 母系50%`);
-            setBT("t7", isDead ? "🔴 死淘病因" : "臨床健康", isDead ? "點擊檢視死淘日期與病因" : "點擊檢視白胎/黑胎/助產明細");
-            setBT("t8", "4 代選汰", `SPI:${cleanV(r.spi)}｜MLI:${cleanV(r.mli)}`);
-            setBT("t9", "關係網拓撲", `左母系｜中查詢｜右父系`);
-            setBT("t10", "家族與交錯", `家族清單與雙族交錯分佈`);
-            setBT("t11", "5 代+蝴蝶樹", `完整跨代血統與 F1-F3 追蹤`);
-            setBT("t12", "最高稽核", `近交F:${cleanV(r.inbreeding_f)}｜屠體缺陷與監控`);
+            const gradeStr = r.sex === "MALE" ? (bInfo ? bInfo.boar_grade : cleanV(r.grade)) : cleanV(r.grade);
+            setBT("M01", gradeStr !== "-" ? gradeStr : (isDead ? "🔴 已死淘" : "🟢 在場"), `${r.ear}｜等級:${gradeStr}｜關聯${matedSows.length}窩`);
+            setBT("M02", `${matedSows.length} 窩明細`, `最近活仔:${matedSows[0]?.born_alive || '-'}｜離乳:${matedSows[0]?.weaning || '-'}`);
+            const sLogs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
+            setBT("M03", r.sex === "MALE" ? `近${sLogs.length}次採精` : "EMPTY", r.sex === "MALE" ? `活力:${bInfo?.avg_vitality || '-'}%｜分數:${bInfo?.semen_score || '-'}` : "母豬無採精紀錄");
+            const hasDef = bInfo && (bInfo.hernia >= 8 || bInfo.prolapse >= 3 || bInfo.leg >= 5);
+            setBT("M04", hasDef ? "🔴 缺陷警示" : "🛡️ 缺陷診斷", hasDef ? "⚠️ 偵測高風險遺傳缺陷" : "點擊檢視五大缺陷小方塊");
+            const pCount = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear || c.ear === r.ear).length;
+            setBT("M05", `${pCount} 頭屠體`, `出欄肉豬生長與屠宰回溯`);
+            setBT("M06", currentTier >= 3 ? "全世代樹" : "2 代樹", `向右展開標準血統證書`);
+            setBT("M07", "雙翼蝴蝶樹", `左父系 ⟵ ${r.ear} ⟶ 右母系`);
+            setBT("M08", queryEarsList.length > 1 ? `${queryEarsList.length}頭關係網` : "家族關係網", `圖一/圖二/圖三動態比對`);
+            setBT("M09", "純度精算", `始祖血脈百分比長條圖`);
+            setBT("M10", "F1-F3留種", `全血統跨代留種表現`);
+            setBT("M13", `F: ${cleanV(r.inbreeding_f)}`, `EBV_NBA:${cleanV(r.ebv_nba)}｜SPI:${cleanV(r.spi)}`);
         }
 
         function cleanV(v) { return (v === undefined || v === null || v === "" || v === "NaN" || v === "undefined") ? "-" : String(v); }
@@ -459,331 +492,448 @@
             if (s.startsWith("D")) return "breed-D";
             return "breed-DEFAULT";
         }
+        function makeMiniTile(lbl, val, sub, cls) {
+            return `<div class="mini-tile ${cls || ''}"><div class="mini-lbl">${lbl}</div><div class="mini-val">${val}</div>${sub ? `<div class="mini-sub">${sub}</div>` : ''}</div>`;
+        }
+        function wrapPanelHtml(modId, innerHtml) {
+            const m = MODULES_DEF.find(x => x.id === modId) || { icon: "📋", zh: modId, en: "" };
+            return `<div class="content-panel visible" id="activeExportTarget"><div class="panel-header"><div class="panel-title-box"><h3>${m.icon} ${m.zh} (${m.en})</h3><p>GLA Official Breeding & Field Operations System</p></div><button class="btn btn-export" onclick="exportCurrentVisiblePanel()">📸 證書級全幅匯出 PNG</button></div>${innerHtml}</div>`;
+        }
 
-        function renderSelectedPanelContent(tileId) {
+        function renderModuleContent(modId) {
             const mount = document.getElementById('panelsMountPoint');
-            const tileMeta = ALL_TILES.find(t => t.id === tileId);
-            const titleText = `${tileMeta.icon} ${tileMeta.zh} (${tileMeta.en})`;
 
-            // 圖一、圖二、圖三允許未輸入單頭耳號時直接展示批次全貌
-            if (tileId === "t9") {
-                mount.innerHTML = wrapPanelHtml(titleText, "左母系(粉紅) ｜ 中查詢個體 ｜ 右父系(粉藍) 正交關係網", renderBatchControls_() + `<div class="dynamic-scroll-area" id="relationMapCanvas" style="min-height:600px;"></div>`);
-                drawRelationMapChart_("relationMapCanvas");
+            if (modId === "M11") {
+                const list = dbPayload.weaning_selection || [];
+                const html = `
+                    <div class="guard-banner guard-ok">🏷️ 本週與下週離乳挑豬指令（已自動反查並填入母豬與配種公豬之雙親家族名）</div>
+                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>週次</th><th>三週次</th><th>母豬耳號</th><th>母豬所屬家族(父×母)</th><th>品系</th><th>配種公豬</th><th>公豬所屬家族(父×母)</th><th>配種分類</th><th>活仔數</th><th>離乳數</th><th>選留指令 (Action)</th><th>遺傳備註</th></tr></thead><tbody>
+                    ${list.length === 0 ? '<tr><td colspan="12">暫無離乳挑豬指令資料</td></tr>' : list.map(x => `<tr><td><b>${x.week}</b></td><td>${x.batch}</td><td><b style="color:#0284c7;">${x.sow_ear}</b></td><td style="color:#1e3a8a;">${x.sow_family}</td><td>${x.breed}</td><td><b style="color:#dc2626;">${x.boar_ear}</b></td><td style="color:#1e3a8a;">${x.boar_family}</td><td>${x.plan}</td><td>${x.nba}</td><td>${x.weaned}</td><td><b>${x.action}</b></td><td>${x.note}</td></tr>`).join('')}
+                    </tbody></table></div>`;
+                mount.innerHTML = wrapPanelHtml(modId, html); return;
+            }
+            if (modId === "M14") {
+                const t8 = dbPayload.dynamics_8wk || [], t12 = dbPayload.dynamics_12mo || [];
+                const html = `
+                    <div style="font-size:14px; font-weight:900; margin-bottom:6px;">📅 Table 2：近 8 週生產與育種動態監控</div>
+                    ${renderMatrixTable_(t8)}
+                    <div style="font-size:14px; font-weight:900; margin:14px 0 6px 0;">📆 Table 3：近 12 個月生產與淘汰趨勢</div>
+                    ${renderMatrixTable_(t12)}`;
+                mount.innerHTML = wrapPanelHtml(modId, html); return;
+            }
+            if (["M15", "M16", "M17", "M18", "M19"].includes(modId)) {
+                const key = modId.toLowerCase();
+                const tables = (dbPayload.analytics && dbPayload.analytics[key]) ? dbPayload.analytics[key] : [];
+                const html = tables.length === 0
+                    ? `<div style="padding:24px; text-align:center; color:#64748b; font-weight:800;">此權限層級暫無開放報表或試算表尚未產生數據</div>`
+                    : tables.map(tb => `<div style="font-size:13.5px; font-weight:900; color:#1e3a8a; margin:12px 0 6px 0;">${tb.title}</div>${renderMatrixTable_(tb.rows)}`).join('');
+                mount.innerHTML = wrapPanelHtml(modId, html); return;
+            }
+            if (modId === "M20") {
+                mount.innerHTML = wrapPanelHtml(modId, `<div style="font-size:14px; font-weight:900; margin-bottom:8px;">📦 GLA-GP / GLA-PS 存欄定額與年/週留種配額精算</div>${renderMatrixTable_(dbPayload.quota_table || [])}`);
                 return;
             }
-            if (tileId === "t10") {
-                mount.innerHTML = wrapPanelHtml(titleText, "圖二：家族系譜展開圖 ＆ 圖三：簡化家族清單與雙族交錯分佈", renderBatchControls_() + `<div id="familyCrossContainer"></div>`);
-                drawFamilyAndCrossCharts_("familyCrossContainer");
+            if (modId === "M21") {
+                mount.innerHTML = wrapPanelHtml(modId, `<div style="font-size:14px; font-weight:900; margin-bottom:8px;">🛡️ 純種始祖血脈防斷絕監控清單 (在役純種 < 3 頭預警)</div>${renderMatrixTable_(dbPayload.conservation_table || [])}`);
+                return;
+            }
+            if (modId === "M22") {
+                mount.innerHTML = wrapPanelHtml(modId, `<div id="auditRemoteMount"><div style="padding:20px; text-align:center; font-weight:800;">⏳ 正在從獨立機密監控總庫讀取即時紀錄...</div></div>`);
+                fetch(`${GAS_AUDIT_WEBHOOK_URL}?action=get_logs&key=qwert`).then(r => r.json()).then(res => {
+                    const box = document.getElementById('auditRemoteMount');
+                    if (!box) return;
+                    const sumHtml = res.summary && res.summary.length ? renderMatrixTable_(res.summary) : '';
+                    const logHeader = ["記錄時間", "月份", "權限密碼", "手機裝置編碼", "設備型號", "來源 IP", "操作行為", "查詢耳號", "停留秒數", "敏感度警報", "細節"];
+                    const logHtml = renderMatrixTable_([logHeader, ...(res.logs || [])]);
+                    box.innerHTML = `<div style="font-size:13.5px; font-weight:900; margin-bottom:6px;">📊 全域存取統計總覽</div>${sumHtml}<div style="font-size:13.5px; font-weight:900; margin:12px 0 6px 0;">🕵️ 最新跨手機查詢與停留流水帳 (最新置頂)</div>${logHtml}`;
+                }).catch(() => {
+                    const box = document.getElementById('auditRemoteMount');
+                    if (box) box.innerHTML = `<div class="guard-banner guard-danger">讀取監控總庫失敗，請確認 GAS Web App 已部署新版本。</div>`;
+                });
                 return;
             }
 
             if (!currentRecord) {
-                mount.innerHTML = `<div class="content-panel visible" style="text-align:center; color:#64748b; font-weight:800; font-size:14px;">請先在上方輸入耳號並點擊查詢 / Sila masukkan No. Telinga dahulu</div>`;
+                mount.innerHTML = `<div class="content-panel visible" style="text-align:center; color:#64748b; font-weight:800; font-size:14.5px;">請先在上方輸入耳號並點擊查詢 / Sila masukkan No. Telinga dahulu</div>`;
                 return;
             }
             const r = currentRecord;
-            let bodyHtml = "";
+            const isMale = r.sex === "MALE";
+            const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : null;
+            const deadObj = dbPayload.death_map ? dbPayload.death_map[r.ear] : null;
+            const relatedLitters = isMale ? (dbPayload.pedigree || []).filter(p => p.mate === r.ear) : currentMatchedList;
 
-            // --- 磚 1：Gestation 配懷舍作業卡 ---
-            if (tileId === "t1") {
-                const deadObj = dbPayload.death_map ? dbPayload.death_map[r.ear] : null;
-                const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : null;
-                const gradeBadge = r.sex === "MALE" ? (bInfo ? bInfo.boar_grade : "-") : cleanV(r.grade);
-                const farrowRateStr = r.sex === "MALE" && bInfo ? `${cleanV(bInfo.farrow_rate)}%` : (currentMatchedList.length > 0 ? "100% (已分娩)" : "-");
+            if (modId === "M01") {
+                const statusTile = deadObj
+                    ? makeMiniTile("1-1 在場狀態", "🔴 已死亡/淘汰", typeof deadObj === 'object' ? deadObj.date : deadObj, "mt-danger")
+                    : makeMiniTile("1-1 在場狀態", "🟢 在場正常", `批次: ${cleanV(r.batch)}`, "mt-ok");
+                const gradeVal = isMale ? (bInfo ? bInfo.boar_grade : cleanV(r.grade)) : cleanV(r.grade);
+                const gradeTile = makeMiniTile("1-2 個體選育等級", gradeVal, isMale ? "公豬綜合評級" : "母豬選育分級", "mt-blue");
+                const frVal = isMale && bInfo ? `${cleanV(bInfo.farrow_rate)}%` : (relatedLitters.length > 0 ? `${relatedLitters.length} 窩分娩` : "-");
+                const frTile = makeMiniTile("1-3 受胎分娩表現", frVal, isMale ? `配種${bInfo?.sows_mated||'-'}頭` : `平均NPD: ${cleanV(r.npd)}天`, "mt-purple");
+                const sireTile = makeMiniTile("1-4 親代生父表現", cleanV(r.g3_sire_full), cleanV(r.g3_sire_line), "mt-warn");
+                const damTile  = makeMiniTile("1-5 親代生母表現", cleanV(r.g3_dam_full), cleanV(r.g3_dam_line), "mt-warn");
 
-                bodyHtml += deadObj
-                    ? `<div class="guard-banner guard-danger">⚠️ 已死亡 / 已淘汰：${typeof deadObj === 'object' ? deadObj.date : deadObj}</div>`
-                    : `<div class="guard-banner guard-ok">🟢 在場狀態：正常 (ACTIVE) ｜ 🏆 個體選育等級：<b>${gradeBadge}</b> ｜ 受胎分娩率：<b>${farrowRateStr}</b></div>`;
-                bodyHtml += `<div class="guard-banner guard-warn">🧬 親代基本表現：生父 <b>${cleanV(r.g3_sire_full)}</b> ｜ 生母 <b>${cleanV(r.g3_dam_full)}</b></div>`;
-                bodyHtml += `<div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>耳號</th><th>品種</th><th>出生日</th><th>配種日期</th><th>配種公豬</th><th>分娩日期</th><th>胎次</th><th>總產</th><th>活仔</th><th>離乳數</th><th>出生均重(kg)</th><th>離乳均重(kg)</th></tr></thead><tbody>${currentMatchedList.map(it => `<tr><td><b>${it.ear}</b></td><td>${cleanV(it.breed)}</td><td>${cleanV(it.dob)}</td><td>${cleanV(it.mating_date)}</td><td><b>${cleanV(it.mate)}</b></td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.parity)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td>${cleanV(it.weaning)}</td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('')}</tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 配懷舍配種與生產成績總表`, bodyHtml);
-                return;
+                const tblRows = relatedLitters.map(it => `<tr><td><b>${it.ear}</b></td><td>${cleanV(it.breed)}</td><td>${cleanV(it.dob)}</td><td>${cleanV(it.mating_date)}</td><td><b>${cleanV(it.mate)}</b></td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.parity)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td>${cleanV(it.weaning)}</td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('');
+                const html = `
+                    <div class="mini-tiles-grid">${statusTile}${gradeTile}${frTile}${sireTile}${damTile}</div>
+                    <div style="font-size:13px; font-weight:900; margin-bottom:6px;">📋 ${isMale ? `公豬 ${r.ear} 配種母豬與分娩實績總表 (共 ${relatedLitters.length} 窩)` : `母豬 ${r.ear} 歷胎配種與生產成績總表`}</div>
+                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>母豬耳號</th><th>品種</th><th>出生日</th><th>配種日期</th><th>配種公豬</th><th>分娩日期</th><th>胎次</th><th>總產</th><th>活仔</th><th>離乳數</th><th>出生均重</th><th>離乳均重</th></tr></thead><tbody>${tblRows || '<tr><td colspan="12">暫無配種分娩紀錄</td></tr>'}</tbody></table></div>`;
+                mount.innerHTML = wrapPanelHtml(modId, html); return;
             }
 
-            // --- 磚 2：Farrowing 產房分娩明細卡 ---
-            if (tileId === "t2") {
-                bodyHtml = `
+            if (modId === "M02") {
+                const avg = (arr) => arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1) : "-";
+                const nbas = relatedLitters.map(x=>parseFloat(x.born_alive)).filter(x=>!isNaN(x));
+                const tnbs = relatedLitters.map(x=>parseFloat(x.total_born)).filter(x=>!isNaN(x));
+                const weans= relatedLitters.map(x=>parseFloat(x.weaning)).filter(x=>!isNaN(x));
+                const bwts = relatedLitters.map(x=>parseFloat(x.birth_wt)).filter(x=>!isNaN(x));
+                const wwts = relatedLitters.map(x=>parseFloat(x.wean_wt)).filter(x=>!isNaN(x));
+                const totSb = relatedLitters.reduce((s,x)=>s+(parseInt(x.stillborn)||0), 0);
+                const totMm = relatedLitters.reduce((s,x)=>s+(parseInt(x.mummies)||0), 0);
+
+                const tiles = [
+                    makeMiniTile("2-1 均總產 / 均活仔", `${avg(tnbs)} / ${avg(nbas)}`, `統計 ${relatedLitters.length} 窩`, "mt-ok"),
+                    makeMiniTile("2-2 白胎 / 黑胎累計", `${totSb} / ${totMm} 頭`, "死產 / 木乃伊", (totSb+totMm)>0 ? "mt-danger" : "mt-ok"),
+                    makeMiniTile("2-3 胎均離乳頭數", `${avg(weans)} 頭`, "離乳育成表現", "mt-blue"),
+                    makeMiniTile("2-4 平均初生重", `${avg(bwts)} kg`, "產房初生均重", "mt-warn"),
+                    makeMiniTile("2-5 平均離乳重", `${avg(wwts)} kg`, "保育離乳均重", "mt-purple")
+                ].join('');
+
+                const tblRows = relatedLitters.map(it => `<tr><td><b>${it.ear}</b></td><td>${cleanV(it.parity)}</td><td>${cleanV(it.mating_date)}</td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td style="color:#dc2626;font-weight:800;">${cleanV(it.stillborn)}</td><td style="color:#78350f;font-weight:800;">${cleanV(it.mummies)}</td><td><b>${cleanV(it.weaning)}</b></td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('');
+                const html = `
+                    <div class="mini-tiles-grid">${tiles}</div>
                     <div class="guard-banner guard-ok">🌳 二代血統摘要：生父 <b>${cleanV(r.g3_sire_full)}</b> (祖父:${cleanV(r.ss_full)} / 祖母:${cleanV(r.sd_full)}) ｜ 生母 <b>${cleanV(r.g3_dam_full)}</b> (外祖父:${cleanV(r.ds_full)} / 外祖母:${cleanV(r.dd_full)})</div>
-                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>胎次</th><th>配種時間</th><th>分娩時間</th><th>總產頭數</th><th>活仔頭數</th><th>白胎(死產)</th><th>黑胎(木乃伊)</th><th>離乳頭數</th><th>出生均重(kg)</th><th>離乳均重(kg)</th></tr></thead><tbody>${currentMatchedList.map(it => `<tr><td><b>${cleanV(it.parity)}</b></td><td>${cleanV(it.mating_date)}</td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td style="color:#dc2626;font-weight:800;">${cleanV(it.stillborn)}</td><td style="color:#78350f;font-weight:800;">${cleanV(it.mummies)}</td><td><b>${cleanV(it.weaning)}</b></td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('')}</tbody></table></div>
-                `;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 產房完整分娩與死胎均重紀錄`, bodyHtml);
-                return;
+                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>母豬耳號</th><th>胎次</th><th>配種時間</th><th>分娩時間</th><th>總產</th><th>活仔</th><th>白胎(死產)</th><th>黑胎(木乃伊)</th><th>離乳頭數</th><th>出生均重</th><th>離乳均重</th></tr></thead><tbody>${tblRows || '<tr><td colspan="11">暫無分娩明細</td></tr>'}</tbody></table></div>`;
+                mount.innerHTML = wrapPanelHtml(modId, html); return;
             }
 
-            // --- 磚 3：Boar House 公豬舍採精與評級卡 (近 20 次) ---
-            if (tileId === "t3") {
-                if (r.sex !== "MALE") {
-                    mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 公豬採精紀錄`, `<div style="text-align:center; padding:34px; font-size:16px; font-weight:900; color:#94a3b8;">EMPTY（本個體為母豬，無公豬採精紀錄）</div>`);
+            if (modId === "M03") {
+                if (!isMale) {
+                    mount.innerHTML = wrapPanelHtml(modId, `<div style="text-align:center; padding:34px; font-size:16px; font-weight:900; color:#94a3b8;">EMPTY（本個體為母豬，無公豬採精紀錄）</div>`);
                     return;
                 }
-                const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : {};
                 const logs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
-                const grade = bInfo.boar_grade || "Grade B";
-                const gradeRule = grade === "Grade A+" ? "GP 核心群專用" : (grade === "Grade C" ? "⚠️ C級：需注意與觀察，必要時淘汰" : "PS 擴群與商品群可用");
-                bodyHtml = `
-                    <div class="guard-banner ${grade === 'Grade C' ? 'guard-danger' : 'guard-ok'}">
-                        🏆 育種與工作綜合等級：<b>${grade}</b>（${gradeRule}）｜ 均原液活力：<b>${cleanV(bInfo.avg_vitality)}%</b> ｜ 實際分娩率：<b>${cleanV(bInfo.farrow_rate)}%</b><br>
-                        <small>品種: ${r.breed} | 出生日: ${cleanV(r.dob)} | 父親: ${cleanV(r.g3_sire_full)} | 母親: ${cleanV(r.g3_dam_full)}</small>
-                    </div>
-                    <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🧪 最近 20 次採精完整紀錄 (Last 20 Semen Collections):</div>
-                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>#</th><th>採精日期</th><th>距上次天數</th><th>採精量(ml)</th><th>精子濃度</th><th>原液活力(%)</th><th>雜質</th><th>稀釋後體積(ml)</th><th>稀釋瓶數</th></tr></thead><tbody>${logs.length === 0 ? '<tr><td colspan="9">暫無採精紀錄</td></tr>' : logs.map((l, i) => `<tr><td>${i+1}</td><td><b>${l.date}</b></td><td>${l.rest_days} 天</td><td>${l.vol}</td><td>${l.conc}</td><td><b>${l.vitality}</b></td><td>${l.impurities}</td><td>${l.diluted_vol}</td><td>${l.doses}</td></tr>`).join('')}</tbody></table></div>
-                `;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 公豬等級與近 20 次採精明細`, bodyHtml);
-                return;
+                const grade = bInfo ? bInfo.boar_grade : "Grade B";
+                const tiles = [
+                    makeMiniTile("3-1 公豬綜合等級", grade, grade==="Grade A+"?"GP核心專用":(grade==="Grade C"?"⚠️觀察淘汰":"PS商品可用"), grade==="Grade C"?"mt-danger":"mt-ok"),
+                    makeMiniTile("3-2 採精加權分", cleanV(bInfo?.semen_score), `累計採精: ${cleanV(bInfo?.collections)} 次`, "mt-blue"),
+                    makeMiniTile("3-3 均採精量 / 濃度", `${cleanV(bInfo?.avg_vol)} ml`, `均濃度: ${cleanV(bInfo?.avg_conc)}`, "mt-purple"),
+                    makeMiniTile("3-4 均原液活力", `${cleanV(bInfo?.avg_vitality)}%`, `均週頻率: ${cleanV(bInfo?.weekly_freq)} 次/週`, "mt-warn"),
+                    makeMiniTile("3-5 與配均活仔 / ADG2", `${cleanV(bInfo?.avg_nba)} 頭`, `子代ADG2: ${cleanV(bInfo?.progeny_adg2)} g/d`, "mt-ok")
+                ].join('');
+
+                const tblRows = logs.map((l, idx) => `<tr><td>${idx+1}</td><td><b>${l.date}</b></td><td>${l.rest_days} 天</td><td>${l.vol}</td><td>${l.conc}</td><td><b>${l.vitality}</b></td><td>${l.impurities}</td><td>${l.diluted_vol}</td><td>${l.doses}</td></tr>`).join('');
+                const html = `
+                    <div class="mini-tiles-grid">${tiles}</div>
+                    <div style="font-size:13px; font-weight:900; margin-bottom:6px;">🧪 最近 ${logs.length} 次採精完整紀錄 (Recent Semen Logs):</div>
+                    <div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>#</th><th>採精日期</th><th>距上次天數</th><th>採精量(ml)</th><th>精子濃度</th><th>原液活力(%)</th><th>雜質</th><th>稀釋後體積</th><th>稀釋瓶數</th></tr></thead><tbody>${tblRows || '<tr><td colspan="9">暫無採精紀錄</td></tr>'}</tbody></table></div>`;
+                mount.innerHTML = wrapPanelHtml(modId, html); return;
             }
 
-            // --- 磚 4：配種防呆與遺傳缺陷攔截 ---
-            if (tileId === "t4") {
-                const defaultSow = r.sex === "FEMALE" ? r.ear : "", defaultBoar = r.sex === "MALE" ? r.ear : "";
-                bodyHtml = `<div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"><div style="flex:1; min-width:160px;"><label style="font-size:12px; font-weight:800;">♀ 母豬耳號:</label><input type="text" id="guardSowInput" value="${defaultSow}"></div><div style="flex:1; min-width:160px;"><label style="font-size:12px; font-weight:800;">♂ 擬配公豬耳號:</label><input type="text" id="guardBoarInput" value="${defaultBoar}"></div><div style="display:flex; align-items:flex-end;"><button class="btn" onclick="runMatingGuardCheck()">🛡️ 執行防呆檢查</button></div></div><div id="guardResultArea"></div>`;
-                mount.innerHTML = wrapPanelHtml(titleText, "兩代內近親防呆與疝氣/脫肛/腳蹄缺陷攔截", bodyHtml);
+            if (modId === "M04") {
+                const defaultSow = !isMale ? r.ear : "", defaultBoar = isMale ? r.ear : "";
+                const html = `
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                        <div style="flex:1; min-width:160px;"><label style="font-size:12px; font-weight:800;">♀ 母豬耳號:</label><input type="text" id="guardSowInput" value="${defaultSow}"></div>
+                        <div style="flex:1; min-width:160px;"><label style="font-size:12px; font-weight:800;">♂ 擬配公豬耳號:</label><input type="text" id="guardBoarInput" value="${defaultBoar}"></div>
+                        <div style="display:flex; align-items:flex-end;"><button class="btn" onclick="runMatingGuardCheck()">🛡️ 執行五大缺陷與近親診斷</button></div>
+                    </div>
+                    <div id="guardResultArea"></div>`;
+                mount.innerHTML = wrapPanelHtml(modId, html);
                 if (defaultSow || defaultBoar) runMatingGuardCheck();
                 return;
             }
 
-            // --- 磚 5：基礎 3 代向右展開家族樹 ---
-            if (tileId === "t5") {
-                const mates = r.sex === "MALE"
-                    ? [...new Set((dbPayload.pedigree || []).filter(p => p.mate === r.ear).map(p => p.ear))]
-                    : [...new Set(currentMatchedList.map(p => p.mate).filter(x => x && x !== "-"))];
-                bodyHtml = `
-                    <div class="guard-banner guard-ok">🔗 曾配種對象清單 (${mates.length} 頭)：<b>${mates.length > 0 ? mates.join(', ') : '暫無配種紀錄'}</b></div>
-                    <div class="dynamic-scroll-area" id="tree3GenBox" style="height:360px;"></div>
-                `;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 基礎 3 代向右展開家族樹`, bodyHtml);
-                drawRightTree_("tree3GenBox", r, 3);
+            if (modId === "M05") {
+                const matches = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear || c.ear === r.ear);
+                if (matches.length === 0) {
+                    mount.innerHTML = wrapPanelHtml(modId, `<div style="padding:24px; text-align:center; color:#64748b; font-weight:800;">個體 ${r.ear} 暫無出欄肉豬屠宰回溯紀錄</div>`);
+                    return;
+                }
+                let thead = "", tbody = "";
+                if (currentTier === 2) {
+                    thead = `<tr><th>肉豬耳號</th><th>刺青碼</th><th>離乳日</th><th>離乳重</th><th>銷售日</th><th>銷售重</th><th>ADG1</th><th>TW-ADG</th><th>得肉率(%)</th><th>遺傳缺陷</th></tr>`;
+                    tbody = matches.slice(0, 150).map(c => `<tr><td><b>${c.ear}</b></td><td>${c.tattoo}</td><td>${c.wean_date}</td><td>${c.wean_wt??'-'}</td><td>${c.sale_date}</td><td><b>${c.wt??'-'}</b></td><td>${c.adg1??'-'}</td><td>${c.tw_adg??'-'}</td><td>${c.dr??'-'}</td><td>${c.defects.join(',')||'正常'}</td></tr>`).join('');
+                } else if (currentTier === 3) {
+                    thead = `<tr><th>肉豬耳號</th><th>刺青碼</th><th>父本</th><th>母本</th><th>出生日</th><th>離乳日</th><th>離乳重</th><th>銷售日</th><th>銷售重</th><th>ADG1</th><th>ADG2</th><th>TW-ADG</th><th>得肉率(%)</th><th>遺傳缺陷</th></tr>`;
+                    tbody = matches.slice(0, 150).map(c => `<tr><td><b>${c.ear}</b></td><td>${c.tattoo}</td><td>${c.sire}</td><td>${c.dam}</td><td>${c.dob}</td><td>${c.wean_date}</td><td>${c.wean_wt??'-'}</td><td>${c.sale_date}</td><td><b>${c.wt??'-'}</b></td><td>${c.adg1??'-'}</td><td>${c.adg2??'-'}</td><td>${c.tw_adg??'-'}</td><td>${c.dr??'-'}</td><td>${c.defects.join(',')||'正常'}</td></tr>`).join('');
+                } else {
+                    thead = `<tr><th>肉豬耳號</th><th>刺青碼</th><th>父本</th><th>母本</th><th>出生日</th><th>離乳日</th><th>離乳重</th><th>銷售日</th><th>銷售重</th><th>ADG1</th><th>ADG2</th><th>TW-ADG</th><th>斜率比</th><th>生長型態</th><th>得肉率(%)</th><th>遺傳缺陷</th></tr>`;
+                    tbody = matches.slice(0, 150).map(c => `<tr><td><b>${c.ear}</b></td><td>${c.tattoo}</td><td>${c.sire}</td><td>${c.dam}</td><td>${c.dob}</td><td>${c.wean_date}</td><td>${c.wean_wt??'-'}</td><td>${c.sale_date}</td><td><b>${c.wt??'-'}</b></td><td>${c.adg1??'-'}</td><td>${c.adg2??'-'}</td><td>${c.tw_adg??'-'}</td><td>${c.slope_ratio}</td><td>${c.growth_type}</td><td>${c.dr??'-'}</td><td style="color:${c.defects.length?'#dc2626':'#059669'};font-weight:800;">${c.defects.join(',')||'✔ 正常'}</td></tr>`).join('');
+                }
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="guard-banner guard-ok">🥩 關聯出欄肉豬總數：<b>${matches.length} 頭</b></div><div class="data-table-wrapper"><table class="excel-data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>`);
                 return;
             }
 
-            // --- 磚 6：兩代血統百分比組成表 ---
-            if (tileId === "t6") {
-                const lines2Gen = [
-                    { role: "生父 Sire (50%)", name: r.g3_sire_line || r.g3_sire_full || "-", pct: 50 },
-                    { role: "生母 Dam (50%)", name: r.g3_dam_line || r.g3_dam_full || "-", pct: 50 },
-                    { role: "祖父 SS (25%)", name: r.ss_line || r.ss_full || "-", pct: 25 },
-                    { role: "祖母 SD (25%)", name: r.sd_line || r.sd_full || "-", pct: 25 },
-                    { role: "外祖父 DS (25%)", name: r.ds_line || r.ds_full || "-", pct: 25 },
-                    { role: "外祖母 DD (25%)", name: r.dd_line || r.dd_full || "-", pct: 25 }
-                ];
-                bodyHtml = `<div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>親代層級</th><th>家族品系 / 親本名稱</th><th>血統貢獻比例 (%)</th></tr></thead><tbody>${lines2Gen.map(x => `<tr><td><b>${x.role}</b></td><td>${cleanV(x.name)}</td><td><b>${x.pct}%</b></td></tr>`).join('')}</tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 兩代血統比例`, bodyHtml);
+            if (modId === "M06") {
+                const depth = currentTier >= 3 ? 4 : 3;
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="dynamic-scroll-area" id="treeRightBox" style="height:${depth>=4?620:350}px;"></div>`);
+                drawRightTree_("treeRightBox", r, depth);
                 return;
             }
 
-            // --- 磚 7：獸醫臨床與死淘病因追蹤 ---
-            if (tileId === "t7") {
-                const limitRows = r.sex === "FEMALE" ? currentMatchedList.slice(0, 3) : currentMatchedList.slice(0, 10);
-                const sireDead = dbPayload.death_map ? dbPayload.death_map[r.g3_sire_full] : null;
-                const damDead  = dbPayload.death_map ? dbPayload.death_map[r.g3_dam_full] : null;
-                bodyHtml = `<div class="guard-banner guard-warn">🩺 親代死淘病因追溯：生父 [${sireDead ? (sireDead.date + ' ' + sireDead.cause) : '正常'}] ｜ 生母 [${damDead ? (damDead.date + ' ' + damDead.cause) : '正常'}]</div><div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>胎次</th><th>分娩日</th><th>總產</th><th>活仔</th><th>白胎</th><th>黑胎</th><th>離乳數</th><th>懷孕天數</th><th>哺乳天數</th><th>助產</th></tr></thead><tbody>${limitRows.map(it => `<tr><td>${cleanV(it.parity)}</td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.total_born)}</td><td>${cleanV(it.born_alive)}</td><td>${cleanV(it.stillborn)}</td><td>${cleanV(it.mummies)}</td><td>${cleanV(it.weaning)}</td><td>${cleanV(it.gestation)}</td><td>${cleanV(it.lactation)}</td><td>${cleanV(it.midwifery)}</td></tr>`).join('')}</tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 獸醫臨床繁育明細`, bodyHtml);
+            if (modId === "M07") {
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="dynamic-scroll-area" id="butterflyBox" style="height:560px;"></div>`);
+                drawButterflyTree_("butterflyBox", r);
                 return;
             }
 
-            // --- 磚 8：四代育種指數與文字選汰建議 ---
-            if (tileId === "t8") {
-                bodyHtml = `<div class="guard-banner guard-ok">🏅 綜合選育分級：<b>${cleanV(r.grade)}</b> ｜ SPI: <b>${cleanV(r.spi)}</b> ｜ MLI: <b>${cleanV(r.mli)}</b> ｜ TSI: <b>${cleanV(r.tsi)}</b><br>📌 系統選汰建議：<b>${cleanV(r.f_advice)}</b></div><div class="dynamic-scroll-area" id="tree4GenBox" style="height:640px;"></div>`;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 四代完整血統圖與選汰建議`, bodyHtml);
-                drawRightTree_("tree4GenBox", r, 4);
+            if (modId === "M08") {
+                const subBtns = currentTier >= 3
+                    ? `<div style="display:flex; gap:8px; margin-bottom:10px;">
+                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">【圖一】種豬關係網拓撲圖</button>
+                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">【圖二】家族系譜展開圖</button>
+                         <button class="btn btn-sub" id="btnM08_3" onclick="switchM08View(3)">【圖三】簡化家族與雙族交錯</button>
+                       </div>`
+                    : `<div style="display:flex; gap:8px; margin-bottom:10px;">
+                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">【圖一】種豬關係網拓撲圖</button>
+                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">【圖二】家族系譜展開圖</button>
+                       </div>`;
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="guard-banner guard-ok">🎯 動態比對目標：<b>${queryEarsList.join(', ')}</b>（自動展開同家族關聯個體，支持上方搜尋框用逗號一次輸入多頭比對）</div>${subBtns}<div id="m08DynamicCanvas"></div>`);
+                switchM08View(1);
                 return;
             }
 
-            // --- 磚 11 (第四級最高權限)：完整 5 代+雙翼蝴蝶對稱樹與跨代留種 ---
-            if (tileId === "t11") {
+            if (modId === "M09") {
+                const tiles = [
+                    makeMiniTile("生父 Sire (50%)", cleanV(r.g3_sire_line), cleanV(r.g3_sire_full), "mt-blue"),
+                    makeMiniTile("生母 Dam (50%)", cleanV(r.g3_dam_line), cleanV(r.g3_dam_full), "mt-danger"),
+                    makeMiniTile("祖父 SS (25%)", cleanV(r.ss_line), cleanV(r.ss_full), "mt-blue"),
+                    makeMiniTile("祖母 SD (25%)", cleanV(r.sd_line), cleanV(r.sd_full), "mt-blue"),
+                    makeMiniTile("外祖父 DS (25%)", cleanV(r.ds_line), cleanV(r.ds_full), "mt-danger"),
+                    makeMiniTile("外祖母 DD (25%)", cleanV(r.dd_line), cleanV(r.dd_full), "mt-danger")
+                ].join('');
+                const ratios = (dbPayload.bloodline_map && dbPayload.bloodline_map[r.ear]) ? dbPayload.bloodline_map[r.ear] : {};
+                const sorted = Object.entries(ratios).sort((a,b) => b[1] - a[1]);
+                const barsHtml = sorted.length === 0
+                    ? `<div style="color:#64748b; padding:12px;">此個體尚無《育種_血統比例》精算紀錄</div>`
+                    : `<div class="mini-tiles-grid">${sorted.map(([k, v]) => makeMiniTile(k, `${(v<=1?v*100:v).toFixed(1)}%`, "始祖血脈佔比", "mt-ok")).join('')}</div>`;
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${tiles}</div><div style="font-size:13.5px; font-weight:900; margin:8px 0;">🧬 始祖血脈純度精算佔比：</div>${barsHtml}`);
+                return;
+            }
+
+            if (modId === "M10") {
                 const f1 = (dbPayload.pedigree || []).filter(p => p.g5_sire === r.ear || p.g5_dam === r.ear);
-                const f1Ears = [...new Set(f1.map(x => x.ear))];
-                bodyHtml = `
-                    <div class="guard-banner guard-ok">👑 第 5 代直屬親本 (G5)：生父 <b>${cleanV(r.g5_sire)}</b> × 生母 <b>${cleanV(r.g5_dam)}</b> ｜ 在場直系留種子代 (${f1Ears.length} 頭)：<b>${f1Ears.join(', ') || '無'}</b></div>
-                    <div style="font-size:13px; font-weight:900; margin-bottom:6px;">🦋 雙翼蝴蝶對稱全系譜拓撲樹 (左父系 ⟵ 本體 ⟶ 右母系):</div>
-                    <div class="dynamic-scroll-area" id="butterflyMasterBox" style="height:560px; margin-bottom:14px;"></div>
-                    <div style="font-size:13px; font-weight:900; margin-bottom:6px;">🌳 向右展開全世代標準血統證書樹 (G1–G5):</div>
-                    <div class="dynamic-scroll-area" id="tree5GenBox" style="height:680px;"></div>
-                `;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 完整 5 代+全世代雙模系譜樹`, bodyHtml);
-                drawButterflyTree_("butterflyMasterBox", r);
-                drawRightTree_("tree5GenBox", r, 5);
+                const f1Unique = [...new Map(f1.map(item => [item.ear, item])).values()];
+                const tbl = f1Unique.map(d => {
+                    const isD = dbPayload.death_map && dbPayload.death_map[d.ear];
+                    return `<tr><td><b>${d.ear}</b></td><td>${d.breed}</td><td>${d.sex==='MALE'?'♂公':'♀母'}</td><td>${cleanV(d.g5_sire)}</td><td>${cleanV(d.g5_dam)}</td><td>${cleanV(d.parity)}</td><td>${cleanV(d.born_alive)}</td><td>${cleanV(d.grade)}</td><td>${isD?'🔴 已淘汰':'🟢 在場'}</td></tr>`;
+                }).join('');
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="guard-banner guard-ok">🌱 第 5 代直屬親本：生父 <b>${cleanV(r.g5_sire)}</b> × 生母 <b>${cleanV(r.g5_dam)}</b> ｜ 在場直系留種子代：<b>${f1Unique.length} 頭</b></div><div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>子代耳號</th><th>品種</th><th>性別</th><th>生父</th><th>生母</th><th>最近胎次</th><th>最近活仔</th><th>選育等級</th><th>狀態</th></tr></thead><tbody>${tbl || '<tr><td colspan="9">暫無在場留種子代紀錄</td></tr>'}</tbody></table></div>`);
                 return;
             }
 
-            // --- 磚 12 (第四級最高權限)：精確遺傳指標與直系屠體五大缺陷 ---
-            if (tileId === "t12") {
-                const carcass = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear);
-                bodyHtml = `<div class="guard-banner guard-ok">📊 精確遺傳評估值：近交係數 F = <b>${cleanV(r.inbreeding_f)}</b> ｜ EBV_NBA = <b>${cleanV(r.ebv_nba)}</b> ｜ EBV_ADG2 = <b>${cleanV(r.ebv_adg2)}</b> ｜ SPI: <b>${cleanV(r.spi)}</b> ｜ MLI: <b>${cleanV(r.mli)}</b> ｜ TSI: <b>${cleanV(r.tsi)}</b></div><div style="font-size:13px; font-weight:900; margin-bottom:6px;">🥩 直系出欄肉豬屠體與五大遺傳缺陷檢定 (共 ${carcass.length} 頭)：</div><div class="data-table-wrapper"><table class="excel-data-table"><thead><tr><th>肉豬耳號</th><th>父本</th><th>母本</th><th>出欄重</th><th>ADG1</th><th>ADG2</th><th>TW-ADG</th><th>得肉率(%)</th><th>遺傳缺陷檢定</th></tr></thead><tbody>${carcass.length === 0 ? '<tr><td colspan="9">暫無直系出欄肉豬屠體紀錄</td></tr>' : carcass.slice(0, 120).map(c => `<tr><td><b>${c.ear}</b></td><td>${c.sire}</td><td>${c.dam}</td><td>${c.wt ?? '-'}</td><td>${c.adg1 ?? '-'}</td><td>${c.adg2 ?? '-'}</td><td>${c.tw_adg ?? '-'}</td><td>${c.dr ?? '-'}</td><td style="color:${c.defects.length ? '#dc2626' : '#059669'}; font-weight:800;">${c.defects.length ? c.defects.join(', ') : '✔ 正常'}</td></tr>`).join('')}</tbody></table></div>`;
-                mount.innerHTML = wrapPanelHtml(titleText, `${r.ear} 最高權限遺傳與屠體缺陷稽核`, bodyHtml);
+            if (modId === "M13") {
+                const tiles = [
+                    makeMiniTile("精確近交係數 F", cleanV(r.inbreeding_f), parseFloat(r.inbreeding_f)>6.25?"⛔ 高近交警戒":"近交控制指標", parseFloat(r.inbreeding_f)>6.25?"mt-danger":"mt-ok"),
+                    makeMiniTile("BLUP EBV_NBA", cleanV(r.ebv_nba), "活仔數育種值", "mt-blue"),
+                    makeMiniTile("BLUP EBV_ADG2", cleanV(r.ebv_adg2), "日增重育種值", "mt-purple"),
+                    makeMiniTile("母系指數 SPI / MLI", `${cleanV(r.spi)} / ${cleanV(r.mli)}`, "NSIF 母系評估", "mt-warn"),
+                    makeMiniTile("終端指數 TSI", cleanV(r.tsi), "NSIF 終端父系", "mt-ok")
+                ].join('');
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${tiles}</div>`);
                 return;
             }
         }
 
-        // =========================================================================
-        // 【新增圖一、圖二、圖三】第三級與第四級專屬渲染器 (直讀《新母豬查詢結果》)
-        // =========================================================================
-        function renderBatchControls_() {
-            const bp = (dbPayload && dbPayload.batch_pedigree) ? dbPayload.batch_pedigree : { latestQueryTime: "-", records: [] };
-            return `
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px solid #cbd5e1;">
-                    <div style="font-size:12px; font-weight:800;">📅 《新母豬查詢結果》最新查詢批號：<b>${bp.latestQueryTime || '無'}</b> (總筆數: ${bp.records.length})</div>
-                    <div style="display:flex; gap:6px;">
-                        <button class="btn btn-sub ${batchViewMode==='latest'?'active':''}" onclick="batchViewMode='latest'; renderSelectedPanelContent(activeTileId);">僅看最新批次</button>
-                        <button class="btn btn-sub ${batchViewMode==='all'?'active':''}" onclick="batchViewMode='all'; renderSelectedPanelContent(activeTileId);">展開全部紀錄</button>
-                    </div>
-                </div>
-            `;
-        }
+        function getDynamicRelationRecords_() {
+            const allP = dbPayload.pedigree || [];
+            const uniquePigMap = new Map();
+            allP.forEach(p => { if (!uniquePigMap.has(p.ear)) uniquePigMap.set(p.ear, p); });
 
-        function getFilteredBatchRecords_() {
-            const bp = (dbPayload && dbPayload.batch_pedigree) ? dbPayload.batch_pedigree : { records: [] };
-            let recs = bp.records || [];
-            if (batchViewMode === "latest") {
-                const latestOnly = recs.filter(r => r.isLatest);
-                if (latestOnly.length > 0) recs = latestOnly;
-            }
-            // 依家族排序讓同家族集中
-            return recs.slice().sort((a, b) => (a.g3d + a.g3s + a.query).localeCompare(b.g3d + b.g3s + b.query));
-        }
-
-        // 【圖一】Relation Map：中查詢個體 ｜ 左母系(粉紅) ｜ 右父系(粉藍) 正交連線網
-        function drawRelationMapChart_(containerId) {
-            const box = document.getElementById(containerId);
-            if (!box) return;
-            const recs = getFilteredBatchRecords_();
-            if (recs.length === 0) {
-                box.innerHTML = `<div style="padding:30px; text-align:center; color:#64748b; font-weight:800;">《新母豬查詢結果》尚無資料，請先在試算表執行候補種豬批次查詢並同步。</div>`;
-                return;
+            const targetSet = new Set(queryEarsList);
+            if (queryEarsList.length === 1 && currentRecord) {
+                const r = currentRecord;
+                uniquePigMap.forEach((p, ear) => {
+                    if (ear === r.ear) return;
+                    const sameParent = (r.g3_sire_full && r.g3_sire_full !== "-" && p.g3_sire_full === r.g3_sire_full) ||
+                                       (r.g3_dam_full && r.g3_dam_full !== "-" && p.g3_dam_full === r.g3_dam_full);
+                    if (sameParent && targetSet.size < 25) targetSet.add(ear);
+                });
             }
 
-            const rowH = 54, topPad = 48, W = 1360, H = topPad + recs.length * rowH + 40;
-            box.style.height = Math.min(H, 760) + "px";
-            box.innerHTML = `
-                <svg class="orthogonal-svg" width="${W}" height="${H}" id="relSvg"></svg>
-                <div id="relNodes" style="position:relative; width:${W}px; height:${H}px;"></div>
-            `;
-            const svg = document.getElementById("relSvg");
-            const nodesDiv = document.getElementById("relNodes");
-
-            // 欄位 X 座標：G3母家族(20) -> 生母(260) -> 查詢耳號(590) -> 生父(920) -> G3父家族(1160)
-            const colTitles = [
-                { x: 20, txt: "母系家族 (G3_Dam)" }, { x: 260, txt: "生母耳號 (Dam)" },
-                { x: 590, txt: "🎯 查詢個體 (Query)" }, { x: 920, txt: "生父耳號 (Sire)" },
-                { x: 1160, txt: "父系家族 (G3_Sire)" }
-            ];
-            colTitles.forEach(c => {
-                const lbl = document.createElement("div");
-                lbl.style.cssText = `position:absolute; left:${c.x}px; top:12px; width:170px; text-align:center; font-size:12px; font-weight:900; color:#1e293b;`;
-                lbl.innerText = c.txt;
-                nodesDiv.appendChild(lbl);
-            });
-
-            // 統計重複出現的父母與家族以集中節點Y座標
-            const damY = {}, sireY = {}, g3dY = {}, g3sY = {};
-            recs.forEach((r, idx) => {
-                const y = topPad + idx * rowH;
-                if (r.dam && !damY[r.dam]) damY[r.dam] = y;
-                if (r.sire && !sireY[r.sire]) sireY[r.sire] = y;
-                if (r.g3d && !g3dY[r.g3d]) g3dY[r.g3d] = y;
-                if (r.g3s && !g3sY[r.g3s]) g3sY[r.g3s] = y;
-            });
-
-            const palette = ["#e11d48", "#0284c7", "#059669", "#d97706", "#7c3aed", "#db2777", "#0d9488"];
-            const drawOrtho = (x1, y1, x2, y2, color) => {
-                const mid = (x1 + x2) / 2;
-                const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-                p.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);
-                p.setAttribute("fill", "none"); p.setAttribute("stroke", color); p.setAttribute("stroke-width", "1.6");
-                svg.appendChild(p);
-            };
-            const drawBox = (x, y, w, txt, bg, border, color) => {
-                const d = document.createElement("div");
-                d.style.cssText = `position:absolute; left:${x}px; top:${y}px; width:${w}px; height:34px; line-height:32px; text-align:center; border-radius:5px; font-size:12px; font-weight:900; background:${bg}; border:1.6px solid ${border}; color:${color}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px; z-index:2;`;
-                d.innerText = txt;
-                nodesDiv.appendChild(d);
-            };
-
-            const drawnDam = new Set(), drawnSire = new Set(), drawnG3D = new Set(), drawnG3S = new Set();
-            recs.forEach((r, idx) => {
-                const yQ = topPad + idx * rowH;
-                const c = palette[idx % palette.length];
-                drawBox(590, yQ, 170, r.query, "#ffffff", "#0f172a", "#0f172a");
-
-                if (r.dam) {
-                    const yD = damY[r.dam];
-                    drawOrtho(430, yD + 17, 590, yQ + 17, c);
-                    if (!drawnDam.has(r.dam)) { drawnDam.add(r.dam); drawBox(260, yD, 170, r.dam, "#fff1f2", "#e11d48", "#9f1239"); }
-                    if (r.g3d) {
-                        const yGD = g3dY[r.g3d];
-                        drawOrtho(190, yGD + 17, 260, yD + 17, "#e11d48");
-                        if (!drawnG3D.has(r.g3d)) { drawnG3D.add(r.g3d); drawBox(20, yGD, 170, r.g3d, "#fce7f3", "#db2777", "#831843"); }
-                    }
-                }
-                if (r.sire) {
-                    const yS = sireY[r.sire];
-                    drawOrtho(760, yQ + 17, 920, yS + 17, c);
-                    if (!drawnSire.has(r.sire)) { drawnSire.add(r.sire); drawBox(920, yS, 170, r.sire, "#f0f9ff", "#0284c7", "#075985"); }
-                    if (r.g3s) {
-                        const yGS = g3sY[r.g3s];
-                        drawOrtho(1090, yS + 17, 1160, yGS + 17, "#0284c7");
-                        if (!drawnG3S.has(r.g3s)) { drawnG3S.add(r.g3s); drawBox(1160, yGS, 170, r.g3s, "#e0f2fe", "#0369a1", "#0c4a6e"); }
-                    }
+            const recs = [];
+            targetSet.forEach(ear => {
+                const p = uniquePigMap.get(ear);
+                if (p) {
+                    recs.push({
+                        query: p.ear,
+                        sire: cleanV(p.g3_sire_full) === "-" ? "" : p.g3_sire_full,
+                        dam:  cleanV(p.g3_dam_full) === "-" ? "" : p.g3_dam_full,
+                        g3s:  cleanV(p.g3_sire_line) === "-" ? "" : p.g3_sire_line,
+                        g3d:  cleanV(p.g3_dam_line) === "-" ? "" : p.g3_dam_line
+                    });
                 }
             });
+            return recs.sort((a, b) => (a.g3d + a.g3s + a.query).localeCompare(b.g3d + b.g3s + b.query));
         }
 
-        // 【圖二 & 圖三】簡化家族清單（家族 -> 底下耳號）＆ 雙族交錯分佈（同時帶兩大家族血緣）
-        function drawFamilyAndCrossCharts_(containerId) {
-            const box = document.getElementById(containerId);
+        function switchM08View(viewNum) {
+            [1, 2, 3].forEach(n => {
+                const b = document.getElementById('btnM08_' + n);
+                if (b) b.classList.toggle('active', n === viewNum);
+            });
+            const box = document.getElementById('m08DynamicCanvas');
             if (!box) return;
-            const recs = getFilteredBatchRecords_();
+            const recs = getDynamicRelationRecords_();
             if (recs.length === 0) {
-                box.innerHTML = `<div style="padding:30px; text-align:center; color:#64748b; font-weight:800;">《新母豬查詢結果》尚無資料。</div>`;
+                box.innerHTML = `<div style="padding:24px; text-align:center; color:#64748b;">無可展開之關係紀錄</div>`;
                 return;
             }
 
-            const familyToEars = {};
-            const crossPairs = {};
+            if (viewNum === 1) {
+                const rowH = 52, topPad = 44, W = 1320, H = topPad + recs.length * rowH + 30;
+                box.innerHTML = `<div class="dynamic-scroll-area" style="height:${Math.min(H, 700)}px;"><svg class="orthogonal-svg" width="${W}" height="${H}" id="relSvg"></svg><div id="relNodes" style="position:relative; width:${W}px; height:${H}px;"></div></div>`;
+                const svg = document.getElementById("relSvg"), nodesDiv = document.getElementById("relNodes");
+                [{ x: 20, txt: "母系家族 (G3_Dam)" }, { x: 255, txt: "生母耳號 (Dam)" }, { x: 575, txt: "🎯 查詢個體 (Target)" }, { x: 895, txt: "生父耳號 (Sire)" }, { x: 1130, txt: "父系家族 (G3_Sire)" }].forEach(c => {
+                    const lbl = document.createElement("div");
+                    lbl.style.cssText = `position:absolute; left:${c.x}px; top:10px; width:170px; text-align:center; font-size:12px; font-weight:900; color:#1e293b;`;
+                    lbl.innerText = c.txt; nodesDiv.appendChild(lbl);
+                });
+                const damY = {}, sireY = {}, g3dY = {}, g3sY = {};
+                recs.forEach((r, idx) => {
+                    const y = topPad + idx * rowH;
+                    if (r.dam && !damY[r.dam]) damY[r.dam] = y;
+                    if (r.sire && !sireY[r.sire]) sireY[r.sire] = y;
+                    if (r.g3d && !g3dY[r.g3d]) g3dY[r.g3d] = y;
+                    if (r.g3s && !g3sY[r.g3s]) g3sY[r.g3s] = y;
+                });
+                const palette = ["#e11d48", "#0284c7", "#059669", "#d97706", "#7c3aed", "#db2777", "#0d9488"];
+                const drawOrtho = (x1, y1, x2, y2, color) => {
+                    const mid = (x1 + x2) / 2, p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    p.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);
+                    p.setAttribute("fill", "none"); p.setAttribute("stroke", color); p.setAttribute("stroke-width", "1.6");
+                    svg.appendChild(p);
+                };
+                const drawBox = (x, y, txt, bg, border, color) => {
+                    const d = document.createElement("div");
+                    d.style.cssText = `position:absolute; left:${x}px; top:${y}px; width:170px; height:34px; line-height:32px; text-align:center; border-radius:5px; font-size:12px; font-weight:900; background:${bg}; border:1.6px solid ${border}; color:${color}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px; z-index:2;`;
+                    d.innerText = txt; nodesDiv.appendChild(d);
+                };
+                const drawnDam = new Set(), drawnSire = new Set(), drawnG3D = new Set(), drawnG3S = new Set();
+                recs.forEach((r, idx) => {
+                    const yQ = topPad + idx * rowH, c = palette[idx % palette.length];
+                    const isPrimary = queryEarsList.includes(r.query);
+                    drawBox(575, yQ, r.query, isPrimary ? "#fef3c7" : "#ffffff", isPrimary ? "#d97706" : "#0f172a", "#0f172a");
+                    if (r.dam) {
+                        const yD = damY[r.dam]; drawOrtho(425, yD + 17, 575, yQ + 17, c);
+                        if (!drawnDam.has(r.dam)) { drawnDam.add(r.dam); drawBox(255, yD, r.dam, "#fff1f2", "#e11d48", "#9f1239"); }
+                        if (r.g3d) {
+                            const yGD = g3dY[r.g3d]; drawOrtho(190, yGD + 17, 255, yD + 17, "#e11d48");
+                            if (!drawnG3D.has(r.g3d)) { drawnG3D.add(r.g3d); drawBox(20, yGD, r.g3d, "#fce7f3", "#db2777", "#831843"); }
+                        }
+                    }
+                    if (r.sire) {
+                        const yS = sireY[r.sire]; drawOrtho(745, yQ + 17, 895, yS + 17, c);
+                        if (!drawnSire.has(r.sire)) { drawnSire.add(r.sire); drawBox(895, yS, r.sire, "#f0f9ff", "#0284c7", "#075985"); }
+                        if (r.g3s) {
+                            const yGS = g3sY[r.g3s]; drawOrtho(1065, yS + 17, 1130, yGS + 17, "#0284c7");
+                            if (!drawnG3S.has(r.g3s)) { drawnG3S.add(r.g3s); drawBox(1130, yGS, r.g3s, "#e0f2fe", "#0369a1", "#0c4a6e"); }
+                        }
+                    }
+                });
+                return;
+            }
+
+            const familyToEars = {}, crossPairs = {};
             recs.forEach(r => {
-                const fams = new Set([r.g3d, r.g3s].filter(x => x && x !== "-"));
-                fams.forEach(f => {
+                [r.g3d, r.g3s].filter(Boolean).forEach(f => {
                     if (!familyToEars[f]) familyToEars[f] = new Set();
                     familyToEars[f].add(r.query);
                 });
-                if (r.g3d && r.g3s && r.g3d !== "-" && r.g3s !== "-" && r.g3d !== r.g3s) {
+                if (r.g3d && r.g3s && r.g3d !== r.g3s) {
                     const pairKey = [r.g3d, r.g3s].sort().join(" × ");
                     if (!crossPairs[pairKey]) crossPairs[pairKey] = new Set();
                     crossPairs[pairKey].add(r.query);
                 }
             });
-
             const sortedFams = Object.entries(familyToEars).sort((a, b) => b[1].size - a[1].size);
             const sortedCross = Object.entries(crossPairs).sort((a, b) => b[1].size - a[1].size);
 
-            box.innerHTML = `
-                <div class="cross-grid">
-                    <div>
-                        <div style="font-size:13.5px; font-weight:900; color:#0f172a; margin-bottom:8px;">A. 簡化家族清單 (家族 ➔ 底下有哪些豬)</div>
-                        ${sortedFams.map(([fam, earSet], idx) => `
-                            <div class="family-row-card">
-                                <div class="family-tag-pill">#${idx+1} ${fam}<br><small>共 ${earSet.size} 頭</small></div>
-                                <div class="family-ears-box">${Array.from(earSet).join(", ")}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div>
-                        <div style="font-size:13.5px; font-weight:900; color:#0f172a; margin-bottom:8px;">B. 雙族交錯分佈 (同時帶有兩個家族血緣的豬隻)</div>
-                        ${sortedCross.length === 0 ? '<div style="color:#64748b; padding:12px;">本批無雙族交錯個體</div>' : sortedCross.map(([pair, earSet]) => `
-                            <div class="family-row-card" style="background:#fffbeb; border-color:#f59e0b;">
-                                <div class="family-tag-pill" style="background:#fef3c7; border-color:#d97706; color:#92400e;">${pair}</div>
-                                <div class="family-ears-box"><b>交錯耳號 (${earSet.size})：</b>${Array.from(earSet).join(", ")}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
+            if (viewNum === 2) {
+                box.innerHTML = sortedFams.map(([fam, earSet], idx) => `
+                    <div class="family-row-card">
+                        <div class="family-tag-pill">#${idx+1} ${fam}<br><small>關聯 ${earSet.size} 頭</small></div>
+                        <div class="family-ears-box">${Array.from(earSet).join(", ")}</div>
+                    </div>`).join('');
+            } else {
+                box.innerHTML = `
+                    <div class="cross-grid">
+                        <div>
+                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">A. 簡化家族清單 (家族 ➔ 底下有哪些豬)</div>
+                            ${sortedFams.map(([fam, earSet], idx) => `<div class="family-row-card"><div class="family-tag-pill">#${idx+1} ${fam} (${earSet.size}頭)</div><div class="family-ears-box">${Array.from(earSet).join(", ")}</div></div>`).join('')}
+                        </div>
+                        <div>
+                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">B. 雙族交錯分佈 (同時帶有兩個家族血緣的豬隻)</div>
+                            ${sortedCross.length === 0 ? '<div style="color:#64748b; padding:12px;">無雙族交錯個體</div>' : sortedCross.map(([pair, earSet]) => `<div class="family-row-card" style="background:#fffbeb; border-color:#f59e0b;"><div class="family-tag-pill" style="background:#fef3c7; border-color:#d97706; color:#92400e;">${pair}</div><div class="family-ears-box"><b>交錯耳號 (${earSet.size})：</b>${Array.from(earSet).join(", ")}</div></div>`).join('')}
+                        </div>
+                    </div>`;
+            }
         }
 
-        function wrapPanelHtml(title, sub, innerHtml) {
-            return `<div class="content-panel visible" id="activeExportTarget"><div class="panel-header"><div class="panel-title-box"><h3>${title}</h3><p>${sub}</p></div><button class="btn btn-export" onclick="exportCurrentVisiblePanel()">📸 證書級全幅匯出 PNG</button></div>${innerHtml}</div>`;
+        function runMatingGuardCheck() {
+            const sowEar = normalizeSingleEar(document.getElementById('guardSowInput').value);
+            const boarEar = normalizeSingleEar(document.getElementById('guardBoarInput').value);
+            const out = document.getElementById('guardResultArea');
+            if (!sowEar && !boarEar) { out.innerHTML = `<div class="guard-banner guard-warn">請輸入母豬或公豬耳號以執行診斷</div>`; return; }
+
+            const sow = sowEar ? (dbPayload.pedigree || []).find(p => p.ear === sowEar) : null;
+            const boar = boarEar ? (dbPayload.pedigree || []).find(p => p.ear === boarEar) : null;
+            const bInfo = boarEar && dbPayload.boar_info ? dbPayload.boar_info[boarEar] : null;
+
+            let inbreedStatus = "🟢 無兩代內近親", inbreedCls = "mt-ok";
+            if (sow && boar) {
+                const sAnc = [sow.ear, sow.g3_sire_full, sow.g3_dam_full, sow.ss_full, sow.sd_full, sow.ds_full, sow.dd_full].filter(x => x && x !== "-");
+                const bAnc = [boar.ear, boar.g3_sire_full, boar.g3_dam_full, boar.ss_full, boar.sd_full, boar.ds_full, boar.dd_full].filter(x => x && x !== "-");
+                const overlap = sAnc.filter(x => bAnc.includes(x));
+                if (overlap.length > 0) {
+                    vibratePhone([100, 60, 100, 60, 200]);
+                    inbreedStatus = `⛔ 禁止近親 (${overlap.join(',')})`;
+                    inbreedCls = "mt-danger";
+                } else if (sow.breed === "LY" && !boar.breed.startsWith("D")) {
+                    inbreedStatus = `⛔ 品種錯誤 (LY應配D)`;
+                    inbreedCls = "mt-danger";
+                }
+            }
+
+            const makeDefectTile = (name, count, highTh, warnTh) => {
+                const c = count || 0;
+                const cls = c >= highTh ? "mt-danger" : (c >= warnTh ? "mt-warn" : "mt-ok");
+                const light = c >= highTh ? "🔴 高風險禁配" : (c >= warnTh ? "🟡 中度注意" : "🟢 正常安全");
+                if (currentTier === 1) return makeMiniTile(name, light, "現場防呆燈號", cls);
+                if (currentTier === 2) return makeMiniTile(name, `${light} (${c}頭)`, "累計發生頭數", cls);
+                const lit = parseInt(bInfo?.litters, 10) || 0;
+                const rate = lit > 0 ? ((c / (lit * 10)) * 100).toFixed(1) + "%" : "0.0%";
+                return makeMiniTile(name, `${light} (${c}頭)`, `估算發生率: ${rate}`, cls);
+            };
+
+            const tiles = [
+                makeMiniTile("4-1 近親與品種檢查", inbreedStatus, `${sowEar || '-'} × ${boarEar || '-'}`, inbreedCls),
+                makeDefectTile("4-2 疝氣 (Hernia)", bInfo?.hernia, 8, 3),
+                makeDefectTile("4-3 脫肛 (Prolapse)", bInfo?.prolapse, 3, 1),
+                makeDefectTile("4-4 腳蹄問題 (Leg)", bInfo?.leg, 5, 2)
+            ];
+            if (currentTier >= 3) {
+                tiles.push(makeDefectTile("4-5 隱睪 (Cryptorchid)", bInfo?.crypt, 2, 1));
+                tiles.push(makeDefectTile("4-6 肌肉紅點 (Red Spot)", bInfo?.red_spot, 3, 1));
+            }
+
+            let famSplitHtml = "";
+            if (currentTier >= 3 && bInfo && bInfo.family_defects && bInfo.family_defects !== "-") {
+                famSplitHtml = `<div class="guard-banner guard-warn">🧬 所屬始祖家族缺陷拆列明細：<br><pre style="margin:4px 0 0 0; font-family:inherit; white-space:pre-wrap;">${bInfo.family_defects}</pre></div>`;
+            }
+
+            out.innerHTML = `<div class="mini-tiles-grid">${tiles.join('')}</div>${famSplitHtml}`;
+            sendSilentAudit("MATING_GUARD", `${sowEar}x${boarEar}`, 0, isPurebredCore_(sowEar) || isPurebredCore_(boarEar), `執行五大缺陷診斷`);
         }
 
-        // 向右展開標準血統樹 (支援 3 代 / 4 代 / 5 代全世代)
+        function renderMatrixTable_(rows) {
+            if (!rows || rows.length === 0) return `<div style="padding:14px; color:#64748b;">暫無報表數據</div>`;
+            const head = rows[0], body = rows.slice(1);
+            return `<div class="data-table-wrapper"><table class="excel-data-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        }
+
         function drawRightTree_(boxId, target, maxGen) {
             const box = document.getElementById(boxId);
             if (!box) return;
@@ -793,9 +943,8 @@
             const H = maxGen >= 4 ? 620 : 340;
             box.innerHTML = `<svg class="orthogonal-svg" width="${W}" height="${H}" id="svg_${boxId}"></svg><div id="nodes_${boxId}" style="position:relative; width:${W}px; height:${H}px;"></div>`;
             const svg = document.getElementById(`svg_${boxId}`), nodesDiv = document.getElementById(`nodes_${boxId}`);
-
             const pts = {
-                T:  { x: 15, y: H/2 - cardH/2, role: maxGen >= 5 ? "TARGET (G5/G6本體)" : "TARGET 本體", ear: target.ear, b: target.breed },
+                T:  { x: 15, y: H/2 - cardH/2, role: "TARGET 本體", ear: target.ear, b: target.breed },
                 S:  { x: 15 + (cardW+gapX), y: H*0.24 - cardH/2, role: "生父 (Sire)", ear: target.g3_sire_full, b: target.breed },
                 D:  { x: 15 + (cardW+gapX), y: H*0.76 - cardH/2, role: "生母 (Dam)", ear: target.g3_dam_full, b: target.breed },
                 SS: { x: 15 + (cardW+gapX)*2, y: H*0.12 - cardH/2, role: "祖父 (SS)", ear: target.ss_full, b: target.breed },
@@ -804,25 +953,16 @@
                 DD: { x: 15 + (cardW+gapX)*2, y: H*0.88 - cardH/2, role: "外祖母 (DD)", ear: target.dd_full, b: target.breed }
             };
             const links = [['T','S'],['T','D'],['S','SS'],['S','SD'],['D','DS'],['D','DD']];
-
             if (maxGen >= 4) {
                 const g3Items = [
-                    { k: 'SSS', p: 'SS', role: '曾祖父 SSS', ear: g1.sss },
-                    { k: 'SSD', p: 'SS', role: '曾祖母 SSD', ear: g1.ssd },
-                    { k: 'SDS', p: 'SD', role: '曾祖父 SDS', ear: g1.sds },
-                    { k: 'SDD', p: 'SD', role: '曾祖母 SDD', ear: g1.sdd },
-                    { k: 'DSS', p: 'DS', role: '曾外祖父 DSS', ear: g1.dss },
-                    { k: 'DSD', p: 'DS', role: '曾外祖母 DSD', ear: g1.dsd },
-                    { k: 'DDS', p: 'DD', role: '曾外祖父 DDS', ear: g1.dds },
-                    { k: 'DDD', p: 'DD', role: '曾外祖母 DDD', ear: g1.ddd }
+                    { k: 'SSS', p: 'SS', role: '曾祖父 SSS', ear: g1.sss }, { k: 'SSD', p: 'SS', role: '曾祖母 SSD', ear: g1.ssd },
+                    { k: 'SDS', p: 'SD', role: '曾祖父 SDS', ear: g1.sds }, { k: 'SDD', p: 'SD', role: '曾祖母 SDD', ear: g1.sdd },
+                    { k: 'DSS', p: 'DS', role: '曾外祖父 DSS', ear: g1.dss }, { k: 'DSD', p: 'DS', role: '曾外祖母 DSD', ear: g1.dsd },
+                    { k: 'DDS', p: 'DD', role: '曾外祖父 DDS', ear: g1.dds }, { k: 'DDD', p: 'DD', role: '曾外祖母 DDD', ear: g1.ddd }
                 ];
                 const step = H / 8;
-                g3Items.forEach((g, idx) => {
-                    pts[g.k] = { x: 15 + (cardW+gapX)*3, y: idx * step + (step - cardH)/2, role: g.role, ear: g.ear, b: target.breed };
-                    links.push([g.p, g.k]);
-                });
+                g3Items.forEach((g, idx) => { pts[g.k] = { x: 15 + (cardW+gapX)*3, y: idx * step + (step - cardH)/2, role: g.role, ear: g.ear, b: target.breed }; links.push([g.p, g.k]); });
             }
-
             links.forEach(([a, b]) => {
                 const p1 = pts[a], p2 = pts[b], x1 = p1.x + cardW, y1 = p1.y + cardH/2, x2 = p2.x, y2 = p2.y + cardH/2, mid = (x1 + x2) / 2;
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -839,7 +979,6 @@
             });
         }
 
-        // 雙翼蝴蝶對稱全系譜拓撲樹 (第四級最高權限)
         function drawButterflyTree_(boxId, target) {
             const box = document.getElementById(boxId);
             if (!box) return;
@@ -847,33 +986,25 @@
             const W = 1380, H = 540, cardW = 152, cardH = 52;
             box.innerHTML = `<svg class="orthogonal-svg" width="${W}" height="${H}" id="svg_${boxId}"></svg><div id="nodes_${boxId}" style="position:relative; width:${W}px; height:${H}px;"></div>`;
             const svg = document.getElementById(`svg_${boxId}`), nodesDiv = document.getElementById(`nodes_${boxId}`);
-
             const pts = {
-                T:   { x: 614, y: 244, role: "🎯 TARGET", ear: target.ear, b: target.breed },
-                S:   { x: 420, y: 244, role: "♂ 生父 Sire", ear: target.g3_sire_full, b: target.breed },
-                SS:  { x: 215, y: 110, role: "祖父 SS", ear: target.ss_full, b: target.breed },
-                SD:  { x: 215, y: 378, role: "祖母 SD", ear: target.sd_full, b: target.breed },
-                SSS: { x: 15,  y: 35,  role: "曾祖父 SSS", ear: g1.sss, b: target.breed },
-                SSD: { x: 15,  y: 185, role: "曾祖母 SSD", ear: g1.ssd, b: target.breed },
-                SDS: { x: 15,  y: 305, role: "曾祖父 SDS", ear: g1.sds, b: target.breed },
-                SDD: { x: 15,  y: 455, role: "曾祖母 SDD", ear: g1.sdd, b: target.breed },
-                D:   { x: 808, y: 244, role: "♀ 生母 Dam", ear: target.g3_dam_full, b: target.breed },
-                DS:  { x: 1013, y: 110, role: "外祖父 DS", ear: target.ds_full, b: target.breed },
-                DD:  { x: 1013, y: 378, role: "外祖母 DD", ear: target.dd_full, b: target.breed },
-                DSS: { x: 1213, y: 35,  role: "曾外祖父 DSS", ear: g1.dss, b: target.breed },
+                T: { x: 614, y: 244, role: "🎯 TARGET", ear: target.ear, b: target.breed },
+                S: { x: 420, y: 244, role: "♂ 生父 Sire", ear: target.g3_sire_full, b: target.breed },
+                SS: { x: 215, y: 110, role: "祖父 SS", ear: target.ss_full, b: target.breed },
+                SD: { x: 215, y: 378, role: "祖母 SD", ear: target.sd_full, b: target.breed },
+                SSS: { x: 15, y: 35, role: "曾祖父 SSS", ear: g1.sss, b: target.breed },
+                SSD: { x: 15, y: 185, role: "曾祖母 SSD", ear: g1.ssd, b: target.breed },
+                SDS: { x: 15, y: 305, role: "曾祖父 SDS", ear: g1.sds, b: target.breed },
+                SDD: { x: 15, y: 455, role: "曾祖母 SDD", ear: g1.sdd, b: target.breed },
+                D: { x: 808, y: 244, role: "♀ 生母 Dam", ear: target.g3_dam_full, b: target.breed },
+                DS: { x: 1013, y: 110, role: "外祖父 DS", ear: target.ds_full, b: target.breed },
+                DD: { x: 1013, y: 378, role: "外祖母 DD", ear: target.dd_full, b: target.breed },
+                DSS: { x: 1213, y: 35, role: "曾外祖父 DSS", ear: g1.dss, b: target.breed },
                 DSD: { x: 1213, y: 185, role: "曾外祖母 DSD", ear: g1.dsd, b: target.breed },
                 DDS: { x: 1213, y: 305, role: "曾外祖父 DDS", ear: g1.dds, b: target.breed },
                 DDD: { x: 1213, y: 455, role: "曾外祖母 DDD", ear: g1.ddd, b: target.breed }
             };
-
-            const bLinks = [
-                ['T','S','L'],['S','SS','L'],['S','SD','L'],['SS','SSS','L'],['SS','SSD','L'],['SD','SDS','L'],['SD','SDD','L'],
-                ['T','D','R'],['D','DS','R'],['D','DD','R'],['DS','DSS','R'],['DS','DSD','R'],['DD','DDS','R'],['DD','DDD','R']
-            ];
-            bLinks.forEach(([a, b, dir]) => {
-                const p1 = pts[a], p2 = pts[b];
-                const x1 = dir === 'L' ? p1.x : p1.x + cardW, x2 = dir === 'L' ? p2.x + cardW : p2.x;
-                const y1 = p1.y + cardH/2, y2 = p2.y + cardH/2, mid = (x1 + x2) / 2;
+            [['T','S','L'],['S','SS','L'],['S','SD','L'],['SS','SSS','L'],['SS','SSD','L'],['SD','SDS','L'],['SD','SDD','L'],['T','D','R'],['D','DS','R'],['D','DD','R'],['DS','DSS','R'],['DS','DSD','R'],['DD','DDS','R'],['DD','DDD','R']].forEach(([a, b, dir]) => {
+                const p1 = pts[a], p2 = pts[b], x1 = dir === 'L' ? p1.x : p1.x + cardW, x2 = dir === 'L' ? p2.x + cardW : p2.x, y1 = p1.y + cardH/2, y2 = p2.y + cardH/2, mid = (x1 + x2) / 2;
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                 path.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);
                 path.setAttribute("fill", "none"); path.setAttribute("stroke", dir === 'L' ? "#0284c7" : "#e11d48"); path.setAttribute("stroke-width", "1.6");
@@ -888,43 +1019,13 @@
             });
         }
 
-        function runMatingGuardCheck() {
-            const sowEar = normalizeEarInput(document.getElementById('guardSowInput').value);
-            const boarEar = normalizeEarInput(document.getElementById('guardBoarInput').value);
-            const out = document.getElementById('guardResultArea');
-            if (!sowEar || !boarEar) { out.innerHTML = `<div class="guard-banner guard-warn">請同時輸入母豬耳號與擬配公豬耳號以進行比對</div>`; return; }
-            const sow = (dbPayload.pedigree || []).find(p => p.ear === sowEar);
-            const boar = (dbPayload.pedigree || []).find(p => p.ear === boarEar);
-            const bInfo = (dbPayload.boar_info && dbPayload.boar_info[boarEar]) ? dbPayload.boar_info[boarEar] : null;
-            let alerts = [];
-            if (sow && boar) {
-                const sAnc = [sow.ear, sow.g3_sire_full, sow.g3_dam_full, sow.ss_full, sow.sd_full, sow.ds_full, sow.dd_full].filter(x => x && x !== "-");
-                const bAnc = [boar.ear, boar.g3_sire_full, boar.g3_dam_full, boar.ss_full, boar.sd_full, boar.ds_full, boar.dd_full].filter(x => x && x !== "-");
-                const overlap = sAnc.filter(x => bAnc.includes(x));
-                if (overlap.length > 0) { vibratePhone([100, 60, 100, 60, 200]); alerts.push(`<div class="guard-banner guard-danger">⛔ 禁止近親（兩代內近親）！重疊親本：${overlap.join(', ')}</div>`); }
-                if (sow.breed === "LY" && !boar.breed.startsWith("D")) alerts.push(`<div class="guard-banner guard-danger">⛔ 品種錯誤：LY 二元母豬應配杜洛克 (D) 公豬，目前公豬為 ${boar.breed}！</div>`);
-            }
-            if (bInfo) {
-                const highList = [], warnList = [];
-                if (bInfo.hernia >= 8) highList.push(`疝氣(${bInfo.hernia}例)`); else if (bInfo.hernia >= 3) warnList.push(`疝氣(${bInfo.hernia}例)`);
-                if (bInfo.prolapse >= 3) highList.push(`脫肛(${bInfo.prolapse}例)`); else if (bInfo.prolapse >= 1) warnList.push(`脫肛(${bInfo.prolapse}例)`);
-                if (bInfo.leg >= 5) highList.push(`腳蹄問題(${bInfo.leg}例)`); else if (bInfo.leg >= 2) warnList.push(`腳蹄問題(${bInfo.leg}例)`);
-                if (highList.length > 0) { vibratePhone([100, 60, 100, 60, 200]); alerts.push(`<div class="guard-banner guard-danger">⛔ 高風險遺傳缺陷警告：【${highList.join('、')}】，此公豬不可配種！</div>`); }
-                else if (warnList.length > 0) alerts.push(`<div class="guard-banner guard-warn">⚠️ 中度遺傳缺陷提示：【${warnList.join('、')}】，建議謹慎使用</div>`);
-            }
-            if (alerts.length === 0) { vibratePhone(30); alerts.push(`<div class="guard-banner guard-ok">✅ 配對安全通過：無兩代內近親且無高風險遺傳缺陷</div>`); }
-            out.innerHTML = alerts.join('');
-            sendSilentAudit("MATING_GUARD", `${sowEar}x${boarEar}`, 0, isPurebredCore_(sowEar) || isPurebredCore_(boarEar), `執行配種防呆檢查`);
-        }
-
-        // 精裝版證書級全幅美化匯出引擎
         function exportCurrentVisiblePanel() {
             const target = document.getElementById('activeExportTarget');
             if (!target) { showToast("⚠️ 請先開啟任一功能磚"); return; }
             showToast("📸 正在生成官方造冊精裝證書圖檔...");
             const todayStr = new Date().toISOString().slice(0, 10);
-            const earTitle = currentRecord ? `${currentRecord.ear} (${currentRecord.breed})` : "BATCH PEDIGREE";
-            const tileMeta = ALL_TILES.find(t => t.id === activeTileId) || { zh: "現場作業報告", en: "Field Report" };
+            const earTitle = queryEarsList.length > 0 ? queryEarsList.join(", ") : "HERD ANALYTICS";
+            const mMeta = MODULES_DEF.find(t => t.id === activeModId) || { zh: "現場作業報告", en: "Field Report" };
 
             const wrapper = document.createElement('div');
             wrapper.style.position = 'absolute'; wrapper.style.left = '-99999px'; wrapper.style.top = '0px';
@@ -941,11 +1042,11 @@
             headerBanner.innerHTML = `
                 <div>
                     <div style="font-size:25px; font-weight:900; letter-spacing:1.2px;">🐖 GLA現場作業平臺 — 官方造冊育種與系譜證書</div>
-                    <div style="font-size:14px; opacity:0.92; margin-top:5px; font-weight:700;">GLA Official Pedigree & Farm Operations Certificate ｜ ${tileMeta.zh} (${tileMeta.en})</div>
+                    <div style="font-size:14px; opacity:0.92; margin-top:5px; font-weight:700;">GLA Official Pedigree & Farm Operations Certificate ｜ ${mMeta.zh} (${mMeta.en})</div>
                 </div>
                 <div style="text-align:right; background:rgba(255,255,255,0.14); border:1.5px solid rgba(253,224,71,0.5); padding:10px 18px; border-radius:8px;">
-                    <div style="font-size:11.5px; color:#fde047; font-weight:800;">造冊個體 / TARGET</div>
-                    <div style="font-size:21px; font-weight:900; color:#ffffff;">${earTitle}</div>
+                    <div style="font-size:11.5px; color:#fde047; font-weight:800;">造冊目標 / TARGET</div>
+                    <div style="font-size:20px; font-weight:900; color:#ffffff;">${earTitle}</div>
                 </div>
             `;
             frame.appendChild(headerBanner);
@@ -984,10 +1085,10 @@
             html2canvas(wrapper, { scale: 2.0, backgroundColor: '#ffffff', useCORS: true, width: wrapper.scrollWidth, height: wrapper.scrollHeight }).then(canvas => {
                 document.body.removeChild(wrapper);
                 const a = document.createElement('a');
-                a.download = `GLA_${currentRecord ? currentRecord.ear : 'BatchPedigree'}_${todayStr.replace(/-/g, '')}.png`;
+                a.download = `GLA_${activeModId}_${todayStr.replace(/-/g, '')}.png`;
                 a.href = canvas.toDataURL('image/png'); a.click();
                 showToast("✅ 官方精裝證書圖檔已下載！");
-                sendSilentAudit("EXPORT_PNG", lastQueryEar, 0, isPurebredCore_(lastQueryEar), `匯出證書圖檔 (${tileMeta.zh})`);
+                sendSilentAudit("EXPORT_PNG", lastQueryEar, 0, isPurebredCore_(lastQueryEar), `匯出證書 (${mMeta.zh})`);
             }).catch(() => { if (document.body.contains(wrapper)) document.body.removeChild(wrapper); showToast("❌ 匯出失敗"); });
         }
 
