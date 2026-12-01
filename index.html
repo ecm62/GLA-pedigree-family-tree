@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#f8fafc">
+    <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>GLA Field Hub</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>GLA現場作業平臺</title>
     <link rel="manifest" href="manifest.json">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -19,147 +20,154 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
-            margin: 0; padding: 0 0 68px 0; background-color: #f4f6f9; color: #1e293b; line-height: 1.38;
+            margin: 0; padding: 0 0 72px 0; background-color: #f1f5f9; color: #0f172a; line-height: 1.4;
             font-weight: 400;
         }
 
-        /* 頂部深色系統標題列 (對齊 GLA Field Hub 風格) */
-        .top-brand-bar {
-            background: #0f172a; color: #f8fafc; padding: 10px 14px;
-            display: flex; justify-content: space-between; align-items: center;
+        /* 頂部深藍金屬漸層主橫幅（還原 GLA現場作業平臺 原版招牌視覺） */
+        .app-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+            color: #ffffff; padding: 13px 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
         }
-        .top-brand-bar .brand-name { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
-        .top-brand-bar .sync-dot { font-size: 11px; color: #94a3b8; font-weight: 500; }
+        .app-header h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0.5px; }
+        .app-header p { margin: 2px 0 0 0; font-size: 11px; opacity: 0.88; font-weight: 500; }
 
-        .app-shell { max-width: 960px; margin: 0 auto; padding: 10px 12px; }
-
-        /* 頂部膠囊控制列 (首頁 / BM EN 中 / 音效 / 重載 / 離開) */
-        .pill-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
-        .pill-btn {
-            background: #ffffff; border: 1px solid #cbd5e1; color: #334155;
-            border-radius: 18px; padding: 5px 11px; font-size: 11.5px; font-weight: 600;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s;
+        .header-right-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .lang-group { display: flex; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255,255,255,0.28); border-radius: 18px; padding: 2px; }
+        .lang-btn {
+            background: transparent; border: none; color: #cbd5e1; font-size: 11.5px; font-weight: 700;
+            padding: 4px 10px; border-radius: 14px; cursor: pointer; transition: all 0.15s;
         }
-        .pill-btn:active { transform: scale(0.95); }
-        .pill-btn.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; font-weight: 700; }
-        .pill-btn.pill-warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+        .lang-btn.active { background: #38bdf8; color: #0f172a; }
+        .top-pill-act {
+            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+            color: #ffffff; border-radius: 16px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+        }
+        .top-pill-act.exit-pill { background: rgba(239, 68, 68, 0.25); border-color: rgba(252, 165, 165, 0.5); color: #fecaca; }
 
-        /* 2x2 精緻環境動態磚 (時間 / 西連古晉 / 氣溫降雨率 / 前後6小時折線微圖) */
+        .main-container { max-width: 1180px; margin: 0 auto; padding: 10px 12px; }
+
+        /* 2x2 環境情報動態磚（時間 / 定位地點 / 氣溫降雨率 / 前6後6小時溫度折線） */
         .env-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        @media (min-width: 768px) { .env-grid-2x2 { grid-template-columns: repeat(4, 1fr); } }
         .env-card {
-            border-radius: 12px; padding: 10px 12px; border: 1px solid rgba(15,23,42,0.08);
-            display: flex; flex-direction: column; justify-content: space-between; min-height: 76px;
+            border-radius: 10px; padding: 9px 11px; border: 1px solid rgba(15,23,42,0.08);
+            display: flex; flex-direction: column; justify-content: space-between; min-height: 74px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
         }
         .ec-time { background: #e0f2fe; color: #0c4a6e; }
         .ec-loc  { background: #f3e8ff; color: #4c1d95; }
         .ec-temp { background: #fef9c3; color: #713f12; }
         .ec-fore { background: #dcfce7; color: #064e3b; }
 
-        .ec-big { font-size: 18px; font-weight: 700; letter-spacing: 0.3px; font-variant-numeric: tabular-nums; }
+        .ec-big { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
         .ec-mid { font-size: 13px; font-weight: 700; }
-        .ec-sub { font-size: 10.5px; opacity: 0.85; font-weight: 500; margin-top: 2px; }
+        .ec-sub { font-size: 10.5px; opacity: 0.86; font-weight: 500; margin-top: 2px; }
         .fore-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; }
-        .fore-toggle { background: rgba(255,255,255,0.75); border: 1px solid rgba(6,78,59,0.2); border-radius: 10px; padding: 1px 6px; font-size: 9.5px; cursor: pointer; font-weight: 700; }
-        .sparkline-box { width: 100%; height: 42px; margin-top: 2px; }
+        .fore-toggle { background: rgba(255,255,255,0.8); border: 1px solid rgba(6,78,59,0.2); border-radius: 10px; padding: 1px 6px; font-size: 9.5px; cursor: pointer; font-weight: 700; }
+        .sparkline-box { width: 100%; height: 40px; margin-top: 2px; }
 
-        /* 搜尋輸入框 */
-        .search-bar-box {
-            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
-            padding: 8px 10px; margin-bottom: 10px; display: flex; gap: 8px; align-items: center;
+        /* 搜尋輸入列 */
+        .search-card {
+            background: #ffffff; padding: 9px 12px; border-radius: 10px;
+            border: 1px solid #cbd5e1; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+            margin-bottom: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
         }
-        .search-bar-box input {
-            flex: 1; border: none; outline: none; font-size: 13.5px; font-weight: 600; color: #0f172a; background: transparent;
+        .search-input-group { display: flex; flex: 1; min-width: 230px; gap: 8px; }
+        input[type="text"], input[type="password"] {
+            padding: 8px 12px; font-size: 13.5px; border: 1.5px solid #cbd5e1;
+            border-radius: 8px; outline: none; font-weight: 600; color: #0f172a; width: 100%;
         }
-        .search-go-btn {
-            background: #0284c7; color: #fff; border: none; border-radius: 8px;
-            padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
+        input[type="text"]:focus, input[type="password"]:focus { border-color: #0284c7; }
+        .btn {
+            padding: 8px 14px; font-size: 12.5px; background-color: #0284c7; color: white;
+            border: none; border-radius: 8px; cursor: pointer; font-weight: 600; white-space: nowrap;
         }
+        .btn:active { transform: scale(0.96); }
+        .btn-export { background-color: #059669; font-size: 11.5px; padding: 6px 11px; }
+        .btn-home   { background-color: #334155; font-size: 11.5px; padding: 6px 11px; }
 
-        /* 2欄式柔和馬卡龍功能方塊磚 (對齊 1000917402.jpg 比例) */
-        .sec-caption { font-size: 11.5px; font-weight: 700; color: #475569; margin: 8px 2px 6px 2px; display: flex; justify-content: space-between; align-items: center; }
-        .tiles-2col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-        @media (min-width: 720px) { .tiles-2col-grid { grid-template-columns: repeat(4, 1fr); } }
+        /* 微軟 Windows Phone 風格 3D 翻轉動態磚 + 拖曳移動排序 */
+        .group-label-bar {
+            font-size: 12px; font-weight: 700; color: #334155; margin: 8px 0 6px 2px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 3.5px solid #0284c7; padding-left: 7px;
+        }
+        .live-tiles-grid {
+            display: grid; gap: 8px; margin-bottom: 12px;
+            grid-template-columns: repeat(2, 1fr);
+            perspective: 1000px;
+        }
+        @media (min-width: 720px) { .live-tiles-grid { grid-template-columns: repeat(4, 1fr); } }
 
-        .hub-tile {
-            border-radius: 12px; padding: 11px 12px; cursor: pointer; min-height: 82px;
-            border: 1px solid rgba(15,23,42,0.08); position: relative;
+        .live-tile-wrap {
+            height: 88px; position: relative; cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            user-select: none;
+        }
+        .live-tile-wrap.flipped { transform: rotateX(180deg); }
+        .live-tile-wrap.dragging { opacity: 0.45; transform: scale(0.95); }
+        .live-tile-wrap.active-tile .tile-face { border: 2px solid #0f172a; box-shadow: 0 0 0 2px rgba(15,23,42,0.15); }
+
+        .tile-face {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            border-radius: 10px; padding: 10px 11px;
+            border: 1px solid rgba(15,23,42,0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
             display: flex; flex-direction: column; justify-content: space-between;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        .hub-tile:active { transform: scale(0.97); }
-        .hub-tile.active-tile { border: 2px solid #0284c7; box-shadow: 0 2px 8px rgba(2,132,199,0.2); }
+        .tile-back { transform: rotateX(180deg); }
 
-        .ht-gray   { background: #e2e8f0; color: #1e293b; }
-        .ht-purple { background: #ede9fe; color: #3b0764; }
-        .ht-pink   { background: #ffe4e6; color: #881337; }
-        .ht-green  { background: #dcfce7; color: #064e3b; }
-        .ht-yellow { background: #fef9c3; color: #713f12; }
-        .ht-blue   { background: #e0f2fe; color: #0c4a6e; }
-        .ht-orange { background: #ffedd5; color: #7c2d12; }
-        .ht-teal   { background: #ccfbf1; color: #134e4a; }
+        .tc-1  { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; }
+        .tc-2  { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #064e3b; }
+        .tc-3  { background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); color: #4c1d95; }
+        .tc-4  { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #78350f; }
+        .tc-5  { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); color: #7c2d12; }
+        .tc-6  { background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); color: #134e4a; }
+        .tc-7  { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); color: #831843; }
+        .tc-8  { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #312e81; }
+        .tc-9  { background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%); color: #1e3a8a; }
+        .tc-10 { background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%); color: #064e3b; }
+        .tc-11 { background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%); color: #713f12; }
+        .tc-12 { background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%); color: #0f172a; }
 
-        .ht-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
-        .ht-sub   { font-size: 10.5px; font-weight: 500; opacity: 0.85; margin-top: 2px; line-height: 1.25; }
-        .ht-foot  { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-        .ht-ticker { font-size: 10px; font-weight: 600; opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 72%; }
-        .ht-tag { background: rgba(255,255,255,0.85); color: #334155; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+        .tile-top-row { display: flex; justify-content: space-between; align-items: center; }
+        .tile-icon { font-size: 17px; }
+        .drag-grip { font-size: 13px; opacity: 0.45; cursor: grab; padding: 0 3px; }
+        .tile-primary-title { font-size: 13px; font-weight: 700; line-height: 1.2; }
+        .tile-sub-langs { font-size: 10px; font-weight: 500; opacity: 0.85; line-height: 1.2; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tile-back-val { font-size: 14px; font-weight: 800; line-height: 1.25; }
+        .tile-back-sub { font-size: 10px; font-weight: 600; opacity: 0.85; }
 
-        /* 展開內容面板：緊湊自適應手機寬度、絕不扁平、絕不橫向溢出 */
-        .detail-panel {
-            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
-            padding: 12px; margin-bottom: 14px; display: none;
-        }
-        .detail-panel.visible { display: block; }
-        .dp-header {
-            display: flex; justify-content: space-between; align-items: center; gap: 6px;
-            border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px;
-        }
-        .dp-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
-        .dp-sub   { font-size: 10.5px; color: #64748b; margin: 1px 0 0 0; }
-        .mini-export-btn {
-            background: #059669; color: #fff; border: none; border-radius: 14px;
-            padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
-        }
+        /* 展開內容面板（手機 100% 寬度緊湊無橫向捲動） */
+        .content-panel { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 14px; display: none; }
+        .content-panel.visible { display: block; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px; }
+        .panel-title-box h3 { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; }
+        .panel-title-box p { margin: 2px 0 0 0; font-size: 11px; color: #64748b; }
 
-        /* 子指標微方塊 (2~3 欄緊湊排列) */
-        .kpi-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
-        @media (min-width: 600px) { .kpi-mini-grid { grid-template-columns: repeat(3, 1fr); } }
-        .kpi-card { border-radius: 8px; padding: 7px 8px; border: 1px solid #e2e8f0; background: #f8fafc; text-align: center; }
-        .kpi-card.kc-ok     { background: #f0fdf4; border-color: #86efac; color: #065f46; }
-        .kpi-card.kc-warn   { background: #fffbeb; border-color: #fde047; color: #854d0e; }
-        .kpi-card.kc-danger { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
-        .kpi-card.kc-blue   { background: #f0f9ff; border-color: #7dd3fc; color: #075985; }
-        .kpi-lbl { font-size: 10px; font-weight: 600; opacity: 0.85; }
-        .kpi-val { font-size: 13.5px; font-weight: 700; margin: 1px 0; }
-        .kpi-sub { font-size: 9.5px; opacity: 0.8; }
+        .mini-tiles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+        @media (min-width: 600px) { .mini-tiles-grid { grid-template-columns: repeat(3, 1fr); } }
+        .mini-tile { border-radius: 8px; padding: 7px 8px; border: 1px solid #cbd5e1; background: #f8fafc; text-align: center; }
+        .mini-tile.mt-ok     { background: #f0fdf4; border-color: #86efac; color: #065f46; }
+        .mini-tile.mt-warn   { background: #fffbeb; border-color: #fde047; color: #854d0e; }
+        .mini-tile.mt-danger { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+        .mini-tile.mt-blue   { background: #f0f9ff; border-color: #7dd3fc; color: #075985; }
+        .mini-lbl { font-size: 10px; font-weight: 600; opacity: 0.85; }
+        .mini-val { font-size: 13.5px; font-weight: 700; margin: 1px 0; }
+        .mini-sub { font-size: 9.5px; opacity: 0.8; }
 
-        /* 核心修正：手機 100% 寬度自動換行緊湊表格（絕不左右滑動、不切斷欄位） */
         .compact-table-box { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
-        .compact-table {
-            width: 100%; table-layout: fixed; border-collapse: collapse;
-            font-size: 10.5px; color: #000000; text-align: center; background: #ffffff;
-        }
-        .compact-table th {
-            background: #1e293b; color: #ffffff; font-weight: 600;
-            padding: 5px 2px; border: 1px solid #334155; font-size: 10px;
-            word-break: break-word; line-height: 1.2; vertical-align: bottom;
-        }
-        .compact-table td {
-            padding: 5px 2px; border: 1px solid #e2e8f0; color: #000000; font-weight: 500;
-            word-break: break-word; line-height: 1.25; vertical-align: middle;
-        }
+        .compact-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10.5px; color: #000000; text-align: center; background: #ffffff; }
+        .compact-table th { background: #1e293b; color: #ffffff; font-weight: 600; padding: 5px 2px; border: 1px solid #334155; font-size: 10px; word-break: break-word; line-height: 1.2; vertical-align: bottom; }
+        .compact-table td { padding: 5px 2px; border: 1px solid #e2e8f0; color: #000000; font-weight: 500; word-break: break-word; line-height: 1.25; vertical-align: middle; }
         .compact-table tr:nth-child(even) { background-color: #f8fafc; }
 
-        /* 精緻報表卡片（比例高挑清晰、絕不扁平） */
-        .chart-report-card {
-            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
-            padding: 10px; margin-bottom: 12px;
-        }
-        .chart-report-title {
-            font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;
-            padding-left: 7px; border-left: 3.5px solid #0284c7;
-        }
+        .chart-report-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+        .chart-report-title { font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; padding-left: 7px; border-left: 3.5px solid #0284c7; }
         .chart-fixed-wrap { width: 100%; height: 215px; position: relative; margin-bottom: 8px; }
 
         .breed-Y { background-color: var(--breed-y-bg) !important; border: 1.5px solid var(--breed-y-border) !important; }
@@ -171,111 +179,116 @@
         .tree-scroll-wrap { position: relative; width: 100%; overflow: auto; background: #fafbfc; border-radius: 8px; border: 1px solid #cbd5e1; }
         svg.orthogonal-svg { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
         .tree-node-box { position: absolute; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; justify-content: center; text-align: center; z-index: 2; }
-
-        .guard-msg { padding: 9px 11px; border-radius: 8px; margin-bottom: 8px; font-weight: 600; font-size: 12px; border-left: 4px solid; }
-        .gm-ok { background: #f0fdf4; border-color: #10b981; color: #065f46; }
-        .gm-warn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
-        .gm-danger { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+        .guard-banner { padding: 9px 12px; border-radius: 8px; margin-bottom: 10px; font-weight: 600; font-size: 12.5px; border-left: 5px solid; }
+        .guard-ok { background: #f0fdf4; border-color: #10b981; color: #065f46; }
+        .guard-warn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
 
         .family-item-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; background: #f8fafc; padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; }
         .family-pill { min-width: 110px; padding: 4px 7px; border-radius: 5px; font-weight: 700; font-size: 11px; text-align: center; border: 1px solid #0284c7; background: #e0f2fe; color: #0c4a6e; }
         .family-ears { font-size: 11px; color: #0f172a; word-break: break-word; }
 
-        /* 底部極簡導覽列 */
-        .bottom-bar {
-            position: fixed; bottom: 0; left: 0; width: 100%; height: 56px;
-            background: #ffffff; border-top: 1px solid #cbd5e1;
-            display: flex; justify-content: space-around; align-items: center; z-index: 9990;
+        /* 底部導覽列 */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 60px;
+            background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(8px);
+            display: flex; justify-content: space-around; align-items: center;
+            z-index: 9990; border-top: 1px solid #334155;
         }
-        .bb-item { color: #475569; text-align: center; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 12px; }
-        .bb-item span { display: block; font-size: 16px; }
+        .nav-item { color: #cbd5e1; text-align: center; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 12px; border-radius: 8px; }
+        .nav-item:hover, .nav-item:active { color: #38bdf8; background: rgba(56,189,248,0.14); }
+        .nav-item.nav-exit { color: #fca5a5; }
+        .nav-item span { display: block; font-size: 17px; margin-bottom: 1px; }
 
-        /* 門禁視窗 */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(5px);
+            background: rgba(9, 13, 22, 0.94); backdrop-filter: blur(6px);
             display: flex; justify-content: center; align-items: center; z-index: 999999;
         }
-        .modal-box { background: #ffffff; border-radius: 14px; width: 90%; max-width: 390px; padding: 22px 20px; text-align: center; }
-        #toastNotify { position: fixed; top: 52px; right: 12px; background: rgba(15, 23, 42, 0.9); color: #fff; padding: 6px 14px; border-radius: 16px; font-size: 11.5px; display: none; z-index: 99999; }
+        .modal-box { background: #ffffff; border-radius: 14px; width: 92%; max-width: 400px; padding: 24px 20px; text-align: center; }
+        #toastNotify { position: fixed; top: 54px; right: 12px; background: rgba(15, 23, 42, 0.92); color: #fff; padding: 6px 14px; border-radius: 16px; font-size: 12px; display: none; z-index: 99999; }
     </style>
 </head>
 <body>
     <div id="toastNotify">🐖 ...</div>
 
-    <!-- 密碼門禁 -->
+    <!-- 強制單一密碼門禁 -->
     <div id="authGateModal" class="modal-overlay">
         <div class="modal-box">
-            <div style="font-size:38px; margin-bottom:4px;">🐖</div>
-            <div style="font-size:18px; font-weight:700; color:#0f172a; margin-bottom:4px;">GLA Field Hub</div>
+            <div style="font-size:40px; margin-bottom:6px;">🐖</div>
+            <div style="font-size:19px; font-weight:800; color:#0f172a; margin-bottom:4px;">GLA現場作業平臺</div>
             <div style="font-size:11.5px; color:#64748b; margin-bottom:14px;">
+                Platform Operasi Ladang GLA • GLA Farm Field Operations<br>
                 Sila Masukkan Kata Laluan / Enter Password / 請輸入密碼
             </div>
-            <input type="password" id="gatePasswordInput" placeholder="Kata laluan / Password / 密碼..." style="width:100%; padding:10px; font-size:16px; text-align:center; border:1.5px solid #cbd5e1; border-radius:8px; margin-bottom:12px;" onkeydown="if(event.key==='Enter') handleGateLogin()">
-            <button onclick="handleGateLogin()" style="width:100%; padding:11px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer;">Log Masuk / Login / 確認登入</button>
+            <input type="password" id="gatePasswordInput" placeholder="Kata laluan / Password / 密碼..." style="text-align:center; font-size:16px; letter-spacing:2px; margin-bottom:12px;" onkeydown="if(event.key==='Enter') handleGateLogin()">
+            <button class="btn" onclick="handleGateLogin()" style="width:100%; padding:11px 0; font-size:14px;">Log Masuk / Login / 確認登入</button>
         </div>
     </div>
 
-    <!-- 頂部深色條 -->
-    <div class="top-brand-bar">
-        <span class="brand-name">GLA Field Hub</span>
-        <span class="sync-dot" id="syncDotText">🔒 Locked</span>
+    <!-- 頂部深藍金屬漸層主橫幅 -->
+    <div class="app-header">
+        <div>
+            <h1 id="uiAppTitle">GLA現場作業平臺</h1>
+            <p id="uiAppSub">Platform Operasi Ladang GLA • GLA Farm Field Operations</p>
+        </div>
+        <div class="header-right-tools">
+            <button class="top-pill-act" onclick="goHomeView()" id="btnTopHome">🏠 Utama</button>
+            <div class="lang-group">
+                <button class="lang-btn active" id="btnLang_ms" onclick="setLanguage('ms')">BM</button>
+                <button class="lang-btn" id="btnLang_en" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" id="btnLang_zh" onclick="setLanguage('zh')">中文</button>
+            </div>
+            <button class="top-pill-act" id="soundToggleBtn" onclick="toggleSound()">🔔</button>
+            <button class="top-pill-act exit-pill" onclick="exitAndLockSystem()" id="btnTopExit">🚪 Keluar</button>
+        </div>
     </div>
 
-    <div class="app-shell">
-        <!-- 膠囊工具列 (對齊參考圖 1000917402.jpg) -->
-        <div class="pill-toolbar">
-            <button class="pill-btn" onclick="goHomeView()" id="btnTopHome">🏠 Utama</button>
-            <button class="pill-btn active" id="btnLang_ms" onclick="setLanguage('ms')">BM</button>
-            <button class="pill-btn" id="btnLang_en" onclick="setLanguage('en')">EN</button>
-            <button class="pill-btn" id="btnLang_zh" onclick="setLanguage('zh')">中</button>
-            <button class="pill-btn" id="soundToggleBtn" onclick="toggleSound()">🔔 音效：開</button>
-            <button class="pill-btn" onclick="refreshDataOnly()" id="btnTopReload">🔄 重新載入</button>
-            <button class="pill-btn pill-warn" onclick="exitAndLockSystem()" id="btnTopExit">🚪 離開</button>
-        </div>
-
-        <!-- 2x2 精緻環境動態磚 -->
+    <div class="main-container">
+        <!-- 2x2 環境情報動態磚（時間 / 定位地點 / 氣溫降雨率 / 前6後6小時溫度折線） -->
         <div class="env-grid-2x2">
             <div class="env-card ec-time">
                 <div class="ec-big" id="liveClock">00:00:00</div>
                 <div class="ec-sub" id="liveDate">2026-12-01</div>
             </div>
             <div class="env-card ec-loc">
-                <div class="ec-mid" id="liveLocName">西連・古晉 (GP)</div>
-                <div class="ec-sub" id="liveLocCoord">Serian, Sarawak</div>
+                <div class="ec-mid" id="liveLocName">Serian • Kuching</div>
+                <div class="ec-sub" id="liveLocCoord">1.17°N, 110.57°E</div>
             </div>
             <div class="env-card ec-temp">
                 <div class="ec-big" id="liveNowTemp">28°C</div>
-                <div class="ec-sub" id="liveRainProb">今日有降雨機率 (20%)</div>
+                <div class="ec-sub" id="liveRainProb">Kebarangkalian Hujan (20%)</div>
             </div>
             <div class="env-card ec-fore">
                 <div class="fore-head">
-                    <span id="lblForeTitle">現在前後 6 小時預報</span>
-                    <button class="fore-toggle" onclick="toggleForeSpan()" id="btnForeSpan">±3H/±6H</button>
+                    <span id="lblForeTitle">Ramalan ±6 Jam</span>
+                    <button class="fore-toggle" onclick="toggleForeSpan()">±3H/±6H</button>
                 </div>
                 <div class="sparkline-box"><canvas id="weatherSparkline"></canvas></div>
             </div>
         </div>
 
-        <!-- 耳號查詢列 -->
-        <div class="search-bar-box">
-            <input type="text" id="earInput" placeholder="Masukkan No. Telinga (cth: DD26081, D1400)" onkeydown="if(event.key==='Enter') executeSearch()">
-            <button class="search-go-btn" onclick="executeSearch()" id="btnSearchExec">🔍 Cari</button>
+        <!-- 耳號搜尋列 -->
+        <div class="search-card">
+            <div class="search-input-group">
+                <input type="text" id="earInput" placeholder="No. Telinga (cth: DD26081, D1400, Y1266)" onkeydown="if(event.key==='Enter') executeSearch()">
+                <button class="btn" onclick="executeSearch()" id="btnSearchExec">🔍 Cari</button>
+            </div>
+            <div style="font-size:11.5px; color:#475569; font-weight:600;" id="dbMetaInfo">Menunggu log masuk...</div>
         </div>
 
-        <!-- 動態方塊磚牆 -->
+        <!-- 3D 翻轉 + 可拖曳排序動態磚牆 -->
         <div id="tilesMountSection" style="display:none;">
-            <div class="sec-caption">
-                <span id="lblGroupA">🐖 Modul Carian Individu</span>
+            <div class="group-label-bar">
+                <span id="lblGroupA">🐖 Modul Carian Individu (Seret ⠿ untuk susun)</span>
                 <span id="activeAnimalBadge" style="color:#0284c7;"></span>
             </div>
-            <div class="tiles-2col-grid" id="indivTilesContainer"></div>
+            <div class="live-tiles-grid" id="indivTilesContainer"></div>
 
             <div id="herdGroupWrapper" style="display:none;">
-                <div class="sec-caption">
+                <div class="group-label-bar" style="border-color:#059669;">
                     <span id="lblGroupB">📊 Laporan Analisis Ladang</span>
                 </div>
-                <div class="tiles-2col-grid" id="herdTilesContainer"></div>
+                <div class="live-tiles-grid" id="herdTilesContainer"></div>
             </div>
         </div>
 
@@ -283,12 +296,12 @@
         <div id="panelsMountPoint"></div>
     </div>
 
-    <!-- 底部極簡導覽 -->
-    <div class="bottom-bar">
-        <div class="bb-item" onclick="goHomeView()"><span>🏠</span><div id="navHome">Utama</div></div>
-        <div class="bb-item" onclick="focusSearch()"><span>🔍</span><div id="navSearch">Cari</div></div>
-        <div class="bb-item" onclick="exportCurrentVisiblePanel()"><span>📸</span><div id="navExport">Eksport</div></div>
-        <div class="bb-item" onclick="exitAndLockSystem()" style="color:#dc2626;"><span>🚪</span><div id="navExit">Keluar</div></div>
+    <!-- 底部原生導覽列 -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHomeView()"><span>🏠</span><div id="navHome">Utama</div></div>
+        <div class="nav-item" onclick="focusSearch()"><span>🔍</span><div id="navSearch">Cari</div></div>
+        <div class="nav-item" onclick="exportCurrentVisiblePanel()"><span>📸</span><div id="navExport">Eksport</div></div>
+        <div class="nav-item nav-exit" onclick="exitAndLockSystem()"><span>🚪</span><div id="navExit">Keluar</div></div>
     </div>
 
     <script>
@@ -298,13 +311,15 @@
         let curLang = "ms";
         let soundEnabled = true;
         let audioCtx = null;
-        let foreSpanHours = 6; // 6 or 3
+        let foreSpanHours = 6;
         let sparkChart = null;
+        let liveFlipTimer = null;
 
         let currentTier = 0, tierLogCode = "", currentJsonFile = "", dbPayload = null;
         let queryEarsList = [], currentRecord = null, currentMatchedList = [], activeModId = null;
         let clientIP = "Unknown", deviceId = "", deviceModel = "", lastQueryTime = Date.now(), lastQueryEar = "-", queryCountInSession = 0;
         let activeChartInstances = [];
+        let customTileOrder = JSON.parse(localStorage.getItem("gla_tile_order_v5") || "[]");
 
         // 輕脆彈玻璃珠點擊音效
         function playGlassTap(type) {
@@ -330,42 +345,57 @@
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
-            updateLangTexts();
+            document.getElementById('soundToggleBtn').innerText = soundEnabled ? '🔔' : '🔇';
             if (soundEnabled) playGlassTap('tap');
         }
 
         const I18N = {
             ms: {
-                home: "🏠 Utama", soundOn: "🔔 Bunyi: On", soundOff: "🔇 Bunyi: Off", reload: "🔄 Muat Semula", exit: "🚪 Keluar",
+                title: "GLA現場作業平臺",
+                sub: "Platform Operasi Ladang GLA • GLA Farm Field Operations",
+                home: "🏠 Utama", exit: "🚪 Keluar",
                 locName: "Serian • Kuching (GP)", foreTitle: "Ramalan ±6 Jam",
                 searchPh: "No. Telinga (cth: DD26081, D1400)", searchBtn: "🔍 Cari",
-                groupA: "🐖 Carian Individu", groupB: "📊 Laporan Ladang",
+                groupA: "🐖 Carian Individu (Seret ⠿ untuk alih)", groupB: "📊 Laporan Analisis Ladang",
                 navHome: "Utama", navSearch: "Cari", navExport: "Eksport", navExit: "Keluar",
-                btnExport: "📸 Eksport", exitConfirm: "Keluar dan kunci sistem? / Confirm Exit?"
+                btnHomePanel: "🏠 Utama", btnExportPanel: "📸 Eksport",
+                exitConfirm: "Adakah anda pasti mahu keluar dan mengunci sistem?"
             },
             en: {
-                home: "🏠 Home", soundOn: "🔔 Sound: On", soundOff: "🔇 Sound: Off", reload: "🔄 Reload", exit: "🚪 Exit",
+                title: "GLA現場作業平臺",
+                sub: "GLA Farm Field Operations • Platform Operasi Ladang GLA",
+                home: "🏠 Home", exit: "🚪 Exit",
                 locName: "Serian • Kuching (GP)", foreTitle: "±6 Hr Forecast",
                 searchPh: "Ear Tag(s) (e.g. DD26081, D1400)", searchBtn: "🔍 Search",
-                groupA: "🐖 Individual Lookup", groupB: "📊 Herd Analytics",
+                groupA: "🐖 Individual Lookup (Drag ⠿ to reorder)", groupB: "📊 Herd Analytics Reports",
                 navHome: "Home", navSearch: "Search", navExport: "Export", navExit: "Exit",
-                btnExport: "📸 Export", exitConfirm: "Exit and lock current session?"
+                btnHomePanel: "🏠 Home", btnExportPanel: "📸 Export",
+                exitConfirm: "Exit and lock current session?"
             },
             zh: {
-                home: "🏠 首頁", soundOn: "🔔 音效：開", soundOff: "🔇 音效：關", reload: "🔄 重新載入", exit: "🚪 離開",
+                title: "GLA現場作業平臺",
+                sub: "Platform Operasi Ladang GLA • GLA Farm Field Operations",
+                home: "🏠 首頁", exit: "🚪 離開",
                 locName: "西連・古晉 (GP)", foreTitle: "現在前後 6 小時預報",
                 searchPh: "輸入單頭或多頭耳號（如: DD26081, D1400）", searchBtn: "🔍 查詢",
-                groupA: "🐖 個體動態查詢", groupB: "📊 全場戰情分析報表",
-                navHome: "首頁", navSearch: "搜耳號", navExport: "匯出", navExit: "離開",
-                btnExport: "📸 匯出", exitConfirm: "確定要離開並鎖定系統嗎？"
+                groupA: "🐖 個體動態查詢（按住 ⠿ 可自由拖曳移動磚塊）", groupB: "📊 全場戰情分析報表",
+                navHome: "首頁", navSearch: "搜耳號", navExport: "證書匯出", navExit: "退出",
+                btnHomePanel: "🏠 回首頁", btnExportPanel: "📸 匯出",
+                exitConfirm: "確定要離開並鎖定目前登入狀態嗎？"
             }
         };
 
-        function updateLangTexts() {
-            const t = I18N[curLang];
+        function setLanguage(lang) {
+            curLang = lang;
+            playGlassTap('tap');
+            ['ms', 'en', 'zh'].forEach(l => {
+                const b = document.getElementById('btnLang_' + l);
+                if (b) b.classList.toggle('active', l === lang);
+            });
+            const t = I18N[lang];
+            document.getElementById('uiAppTitle').innerText = t.title;
+            document.getElementById('uiAppSub').innerText = t.sub;
             document.getElementById('btnTopHome').innerText = t.home;
-            document.getElementById('soundToggleBtn').innerText = soundEnabled ? t.soundOn : t.soundOff;
-            document.getElementById('btnTopReload').innerText = t.reload;
             document.getElementById('btnTopExit').innerText = t.exit;
             document.getElementById('liveLocName').innerText = t.locName;
             document.getElementById('lblForeTitle').innerText = t.foreTitle;
@@ -377,22 +407,12 @@
             document.getElementById('navSearch').innerText = t.navSearch;
             document.getElementById('navExport').innerText = t.navExport;
             document.getElementById('navExit').innerText = t.navExit;
-        }
 
-        function setLanguage(lang) {
-            curLang = lang;
-            playGlassTap('tap');
-            ['ms', 'en', 'zh'].forEach(l => {
-                const b = document.getElementById('btnLang_' + l);
-                if (b) b.classList.toggle('active', l === lang);
-            });
-            updateLangTexts();
             if (window._cachedWeather) applyWeatherData(window._cachedWeather);
             if (dbPayload) renderAllTilesWall();
             if (activeModId) renderModuleContent(activeModId);
         }
 
-        // 環境動態磚與前後 6 小時折線微圖（對齊參考圖 1000917402.jpg）
         function initEnvironment() {
             function tick() {
                 const now = new Date();
@@ -403,10 +423,8 @@
 
             const fetchW = (lat, lon) => {
                 fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=temperature_2m,precipitation_probability&timezone=auto&past_days=1&forecast_days=2`)
-                    .then(r => r.json()).then(d => {
-                        window._cachedWeather = d;
-                        applyWeatherData(d);
-                    }).catch(() => applyWeatherData(null));
+                    .then(r => r.json()).then(d => { window._cachedWeather = d; applyWeatherData(d); })
+                    .catch(() => applyWeatherData(null));
             };
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(p => {
@@ -470,11 +488,8 @@
                         data: temps,
                         borderColor: '#059669',
                         backgroundColor: 'rgba(16, 185, 129, 0.18)',
-                        borderWidth: 2,
-                        fill: true,
-                        tension: 0.35,
-                        pointBackgroundColor: pointColors,
-                        pointRadius: pointRadii
+                        borderWidth: 2, fill: true, tension: 0.35,
+                        pointBackgroundColor: pointColors, pointRadius: pointRadii
                     }]
                 },
                 options: {
@@ -550,30 +565,21 @@
             document.getElementById('authGateModal').style.display = 'none';
             lastQueryTime = Date.now();
             sendSilentAudit("LOGIN_SUCCESS", "-", 0, false, `登入系統`);
-            loadDatabaseJson();
-        }
-
-        function loadDatabaseJson() {
-            if (!currentJsonFile) return;
             showToast("⏳ Loading...");
             fetch(`${currentJsonFile}?v=${Date.now()}`).then(r => r.json()).then(data => {
                 dbPayload = data;
-                document.getElementById('syncDotText').innerText = `🟢 ${data.updated_at || 'Online'}`;
+                document.getElementById('dbMetaInfo').innerText = `✅ ${(data.pedigree || []).length} Rekod (${data.updated_at || '-'})`;
                 renderAllTilesWall();
+                startRandom3DLiveTiles();
             }).catch(() => {
-                document.getElementById('syncDotText').innerText = `🔴 Offline`;
+                document.getElementById('dbMetaInfo').innerText = `❌ Tiada fail ${currentJsonFile}`;
             });
-        }
-
-        function refreshDataOnly() {
-            playGlassTap('tap');
-            loadDatabaseJson();
         }
 
         function goHomeView() {
             playGlassTap('home');
             activeModId = null;
-            document.querySelectorAll('.hub-tile').forEach(el => el.classList.remove('active-tile'));
+            document.querySelectorAll('.live-tile-wrap').forEach(el => el.classList.remove('active-tile'));
             document.getElementById('panelsMountPoint').innerHTML = "";
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -593,30 +599,29 @@
             location.reload();
         }
 
-        // 21 模組定義（三語動態切換，零數字編號，對齊 GLA Field Hub 柔和色系）
         const MODULES_DEF = [
-            { id: "M01", group: "A", minTier: 1, color: "ht-pink",   tag: "GEST", ms: "Gestasi & Gred", en: "Gestation & Grade", zh: "配懷與繁育總覽" },
-            { id: "M02", group: "A", minTier: 1, color: "ht-green",  tag: "FARR", ms: "Rekod Beranak", en: "Farrowing & Wean", zh: "產房分娩與育成" },
-            { id: "M03", group: "A", minTier: 1, color: "ht-gray",   tag: "BOAR", ms: "Boar House Mani", en: "Boar Semen Logs", zh: "公豬採精與生理" },
-            { id: "M04", group: "A", minTier: 1, color: "ht-yellow", tag: "SAFE", ms: "Semak Kahwin", en: "Mating & Defects", zh: "配種防呆與缺陷" },
-            { id: "M05", group: "A", minTier: 2, color: "ht-orange", tag: "PORK", ms: "Jejak Karkas", en: "Carcass Traceback", zh: "肉豬屠宰回溯" },
-            { id: "M06", group: "A", minTier: 1, color: "ht-teal",   tag: "TREE", ms: "Salasilah Kanan", en: "Pedigree Tree", zh: "向右展開血統書" },
-            { id: "M07", group: "A", minTier: 3, color: "ht-purple", tag: "WING", ms: "Salasilah 2-Sisi", en: "Butterfly Tree", zh: "雙翼蝴蝶拓撲樹" },
-            { id: "M08", group: "A", minTier: 2, color: "ht-blue",   tag: "NET",  ms: "Peta Hubungan", en: "Relation & Cross", zh: "動態關係網交錯" },
-            { id: "M09", group: "A", minTier: 4, color: "ht-green",  tag: "PURE", ms: "Ketulenan Baka", en: "Founder Purity", zh: "始祖血脈純度" },
-            { id: "M10", group: "A", minTier: 3, color: "ht-yellow", tag: "OFFS", ms: "Jejak Keturunan", en: "Offspring F1-F3", zh: "跨代留種追蹤" },
-            { id: "M13", group: "A", minTier: 4, color: "ht-purple", tag: "BLUP", ms: "Nilai BLUP & F", en: "BLUP EBV & F", zh: "BLUP育種與近交" },
+            { id: "M01", group: "A", minTier: 1, color: "tc-1",  icon: "🤰", ms: "Gestasi & Gred", en: "Gestation & Grade", zh: "配懷與繁育總覽" },
+            { id: "M02", group: "A", minTier: 1, color: "tc-2",  icon: "🐷", ms: "Rekod Beranak", en: "Farrowing & Wean", zh: "產房分娩與育成" },
+            { id: "M03", group: "A", minTier: 1, color: "tc-3",  icon: "🧪", ms: "Boar House Mani", en: "Boar Semen Logs", zh: "公豬採精與生理" },
+            { id: "M04", group: "A", minTier: 1, color: "tc-4",  icon: "🛡️", ms: "Semak Kahwin", en: "Mating & Defects", zh: "配種防呆與缺陷" },
+            { id: "M05", group: "A", minTier: 2, color: "tc-5",  icon: "🥩", ms: "Jejak Karkas", en: "Carcass Traceback", zh: "肉豬屠宰回溯" },
+            { id: "M06", group: "A", minTier: 1, color: "tc-6",  icon: "🌳", ms: "Salasilah Kanan", en: "Pedigree Tree", zh: "向右展開血統書" },
+            { id: "M07", group: "A", minTier: 3, color: "tc-7",  icon: "🦋", ms: "Salasilah 2-Sisi", en: "Butterfly Tree", zh: "雙翼蝴蝶拓撲樹" },
+            { id: "M08", group: "A", minTier: 2, color: "tc-8",  icon: "🕸️", ms: "Peta Hubungan", en: "Relation & Cross", zh: "動態關係網交錯" },
+            { id: "M09", group: "A", minTier: 4, color: "tc-9",  icon: "🧬", ms: "Ketulenan Baka", en: "Founder Purity", zh: "始祖血脈純度" },
+            { id: "M10", group: "A", minTier: 3, color: "tc-10", icon: "🌱", ms: "Jejak Keturunan", en: "Offspring F1-F3", zh: "跨代留種追蹤" },
+            { id: "M13", group: "A", minTier: 4, color: "tc-11", icon: "📐", ms: "Nilai BLUP & F", en: "BLUP EBV & F", zh: "BLUP育種與近交" },
 
-            { id: "M11", group: "B", minTier: 3, color: "ht-green",  tag: "SEL",  ms: "Arahan Pemilihan", en: "Weaning Selection", zh: "本週離乳挑豬指令" },
-            { id: "M14", group: "B", minTier: 4, color: "ht-blue",   tag: "ROLL", ms: "Dinamik 8W/12M", en: "8W & 12M Dynamics", zh: "8週與12月動態" },
-            { id: "M15", group: "B", minTier: 3, color: "ht-pink",   tag: "REPR", ms: "Pembiakan Induk", en: "Sow Repro & Exit", zh: "母豬繁殖與難產" },
-            { id: "M16", group: "B", minTier: 3, color: "ht-purple", tag: "RANK", ms: "Kemajuan Genetik", en: "Genetic & Line Rank", zh: "純種遺傳與排行" },
-            { id: "M17", group: "B", minTier: 3, color: "ht-orange", tag: "WSI",  ms: "Keluk & WSI", en: "Growth & WSI", zh: "生長曲線與發情" },
-            { id: "M18", group: "B", minTier: 3, color: "ht-teal",   tag: "SEME", ms: "Fisiologi Mani", en: "Semen & AM/PM", zh: "精液生理與時段" },
-            { id: "M19", group: "B", minTier: 3, color: "ht-yellow", tag: "DEFC", ms: "Jejak Cacat", en: "Cross-Gen & Defects", zh: "跨代進展與缺陷" },
-            { id: "M20", group: "B", minTier: 4, color: "ht-blue",   tag: "QUOT", ms: "Kuota Ternakan", en: "Herd Quota", zh: "存欄定額與配額" },
-            { id: "M21", group: "B", minTier: 4, color: "ht-pink",   tag: "CONS", ms: "Pemuliharaan", en: "Conservation", zh: "始祖血脈防斷絕" },
-            { id: "M22", group: "B", minTier: 4, color: "ht-gray",   tag: "LOG",  ms: "Log Keselamatan", en: "Security Audit Log", zh: "全域安全監控日誌" }
+            { id: "M11", group: "B", minTier: 3, color: "tc-2",  icon: "🏷️", ms: "Arahan Pemilihan", en: "Weaning Selection", zh: "本週離乳挑豬指令" },
+            { id: "M14", group: "B", minTier: 4, color: "tc-1",  icon: "📈", ms: "Dinamik 8W/12M", en: "8W & 12M Dynamics", zh: "8週與12月動態" },
+            { id: "M15", group: "B", minTier: 3, color: "tc-7",  icon: "🩺", ms: "Pembiakan Induk", en: "Sow Repro & Exit", zh: "母豬繁殖與難產" },
+            { id: "M16", group: "B", minTier: 3, color: "tc-9",  icon: "🏆", ms: "Kemajuan Genetik", en: "Genetic & Line Rank", zh: "純種遺傳與排行" },
+            { id: "M17", group: "B", minTier: 3, color: "tc-5",  icon: "📊", ms: "Keluk & WSI", en: "Growth & WSI", zh: "生長曲線與發情" },
+            { id: "M18", group: "B", minTier: 3, color: "tc-3",  icon: "⏱️", ms: "Fisiologi Mani", en: "Semen & AM/PM", zh: "精液生理與時段" },
+            { id: "M19", group: "B", minTier: 3, color: "tc-4",  icon: "🔍", ms: "Jejak Cacat", en: "Cross-Gen & Defects", zh: "跨代進展與缺陷" },
+            { id: "M20", group: "B", minTier: 4, color: "tc-6",  icon: "📦", ms: "Kuota Ternakan", en: "Herd Quota", zh: "存欄定額與配額" },
+            { id: "M21", group: "B", minTier: 4, color: "tc-8",  icon: "🛡️", ms: "Pemuliharaan", en: "Conservation", zh: "始祖血脈防斷絕" },
+            { id: "M22", group: "B", minTier: 4, color: "tc-12", icon: "👁️", ms: "Log Keselamatan", en: "Security Audit Log", zh: "全域安全監控日誌" }
         ];
 
         function getModuleTitles(m) {
@@ -625,46 +630,155 @@
             return { main: m.zh, sub: `${m.ms} • ${m.en}` };
         }
 
+        function sortModulesByCustomOrder(list) {
+            if (!customTileOrder || customTileOrder.length === 0) return list;
+            return list.slice().sort((a, b) => {
+                const ia = customTileOrder.indexOf(a.id);
+                const ib = customTileOrder.indexOf(b.id);
+                if (ia === -1 && ib === -1) return 0;
+                if (ia === -1) return 1;
+                if (ib === -1) return -1;
+                return ia - ib;
+            });
+        }
+
         function renderAllTilesWall() {
             document.getElementById('tilesMountSection').style.display = 'block';
             const indivBox = document.getElementById('indivTilesContainer');
             const herdBox  = document.getElementById('herdTilesContainer');
             const herdWrap = document.getElementById('herdGroupWrapper');
 
-            const makeCard = (m) => {
+            const make3DTile = (m) => {
                 const t = getModuleTitles(m);
+                const backData = getTileLiveSummary(m.id);
                 return `
-                    <div class="hub-tile ${m.color} ${activeModId === m.id ? 'active-tile' : ''}" id="tile_${m.id}" onclick="openModulePanel('${m.id}')">
-                        <div>
-                            <div class="ht-title">${t.main}</div>
-                            <div class="ht-sub">${t.sub}</div>
+                    <div class="live-tile-wrap ${activeModId === m.id ? 'active-tile' : ''}" id="tile_${m.id}" draggable="true" data-mod="${m.id}" onclick="openModulePanel('${m.id}')">
+                        <div class="tile-face tile-front ${m.color}">
+                            <div class="tile-top-row"><span class="tile-icon">${m.icon}</span><span class="drag-grip" title="Seret / Drag">⠿</span></div>
+                            <div>
+                                <div class="tile-primary-title">${t.main}</div>
+                                <div class="tile-sub-langs">${t.sub}</div>
+                            </div>
                         </div>
-                        <div class="ht-foot">
-                            <span class="ht-ticker" id="ticker_${m.id}">-</span>
-                            <span class="ht-tag">${m.tag}</span>
+                        <div class="tile-face tile-back ${m.color}">
+                            <div class="tile-top-row"><span style="font-size:10.5px; font-weight:700;">${t.main}</span><span class="tile-icon">${m.icon}</span></div>
+                            <div>
+                                <div class="tile-back-val" id="bval_${m.id}">${backData.val}</div>
+                                <div class="tile-back-sub" id="bsub_${m.id}">${backData.sub}</div>
+                            </div>
                         </div>
                     </div>
                 `;
             };
 
-            const indivMods = MODULES_DEF.filter(m => m.group === "A" && m.minTier <= currentTier);
-            const herdMods  = MODULES_DEF.filter(m => m.group === "B" && m.minTier <= currentTier);
-            indivBox.innerHTML = indivMods.map(makeCard).join('');
+            const indivMods = sortModulesByCustomOrder(MODULES_DEF.filter(m => m.group === "A" && m.minTier <= currentTier));
+            const herdMods  = sortModulesByCustomOrder(MODULES_DEF.filter(m => m.group === "B" && m.minTier <= currentTier));
+
+            indivBox.innerHTML = indivMods.map(make3DTile).join('');
             if (herdMods.length > 0) {
                 herdWrap.style.display = 'block';
-                herdBox.innerHTML = herdMods.map(makeCard).join('');
+                herdBox.innerHTML = herdMods.map(make3DTile).join('');
             } else {
                 herdWrap.style.display = 'none';
             }
-            if (currentRecord) updateIndividualTickers();
+
+            bindDragSortEvents(indivBox);
+            bindDragSortEvents(herdBox);
+        }
+
+        // 支援拖曳移動排列動態磚位置
+        function bindDragSortEvents(container) {
+            if (!container) return;
+            let draggedEl = null;
+            container.querySelectorAll('.live-tile-wrap').forEach(item => {
+                item.addEventListener('dragstart', function() {
+                    draggedEl = this;
+                    this.classList.add('dragging');
+                });
+                item.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                    draggedEl = null;
+                    const newOrder = Array.from(document.querySelectorAll('.live-tile-wrap')).map(el => el.dataset.mod);
+                    customTileOrder = newOrder;
+                    localStorage.setItem("gla_tile_order_v5", JSON.stringify(newOrder));
+                    playGlassTap('tap');
+                });
+                item.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    if (!draggedEl || draggedEl === this) return;
+                    const rect = this.getBoundingClientRect();
+                    const after = (e.clientY - rect.top) > rect.height / 2 || (e.clientX - rect.left) > rect.width / 2;
+                    if (after) this.parentNode.insertBefore(draggedEl, this.nextSibling);
+                    else this.parentNode.insertBefore(draggedEl, this);
+                });
+            });
+        }
+
+        // 動態磚背面即時統計數字（未搜豬顯示全場統計，搜豬後自動翻轉顯示該豬實績）
+        function getTileLiveSummary(modId) {
+            if (!dbPayload) return { val: "...", sub: "Loading" };
+            const allP = dbPayload.pedigree || [];
+            const totalHeads = new Set(allP.map(x => x.ear)).size;
+            const boarsCount = Object.keys(dbPayload.boar_info || {}).length;
+            const selCount   = (dbPayload.weaning_selection || []).length;
+
+            if (!currentRecord) {
+                if (modId === "M01") return { val: `${totalHeads} Heads`, sub: "Herd Registry" };
+                if (modId === "M02") return { val: `${allP.length} Litters`, sub: "Farrowing Logs" };
+                if (modId === "M03") return { val: `${boarsCount} Boars`, sub: "Active Sires" };
+                if (modId === "M11") return { val: `${selCount} Sows`, sub: "Weekly Selection" };
+                return { val: "Tap to View", sub: "GLA Live Tile" };
+            }
+
+            const r = currentRecord;
+            const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : null;
+            const matedSows = r.sex === "MALE" ? allP.filter(p => p.mate === r.ear) : currentMatchedList;
+            const sLogs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
+            const pCount = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear || c.ear === r.ear).length;
+
+            if (modId === "M01") return { val: `${r.ear} (${r.breed})`, sub: `${matedSows.length} Litters • ${r.sex==='MALE'?(bInfo?.boar_grade||'-'):cleanV(r.grade)}` };
+            if (modId === "M02") return { val: `NBA: ${matedSows[0]?.born_alive||'-'}`, sub: `Wean: ${matedSows[0]?.weaning||'-'} • BW: ${matedSows[0]?.birth_wt||'-'}kg` };
+            if (modId === "M03") return r.sex === "MALE" ? { val: `${bInfo?.boar_grade||'Grade B'} (${sLogs.length}x)`, sub: `Vitality: ${bInfo?.avg_vitality||'-'}%` } : { val: "EMPTY", sub: "Female" };
+            if (modId === "M04") return { val: `${cleanV(r.g3_sire_line)}`, sub: `× ${cleanV(r.g3_dam_line)}` };
+            if (modId === "M05") return { val: `${pCount} Carcass`, sub: "Traceback Records" };
+            if (modId === "M06") return { val: `${cleanV(r.g3_sire_full)}`, sub: `× ${cleanV(r.g3_dam_full)}` };
+            if (modId === "M07") return { val: `${r.ear} Bilateral`, sub: "Sire ⟵ ⟶ Dam" };
+            if (modId === "M08") return { val: `${queryEarsList.length} Target(s)`, sub: "Relation Network" };
+            if (modId === "M09") return { val: `${cleanV(r.g3_sire_line)}`, sub: "Founder Purity %" };
+            if (modId === "M10") return { val: `G5: ${cleanV(r.g5_sire)}`, sub: `Dam: ${cleanV(r.g5_dam)}` };
+            if (modId === "M13") return { val: `F: ${cleanV(r.inbreeding_f)}`, sub: `SPI: ${cleanV(r.spi)} • MLI: ${cleanV(r.mli)}` };
+            if (modId === "M11") return { val: `${selCount} Sows`, sub: "Weaning Action" };
+            return { val: "Tap to Open", sub: "GLA Analytics" };
+        }
+
+        // 微軟 Windows Phone 風格：隨機不規則時間讓個別動態磚 3D 上下翻轉
+        function startRandom3DLiveTiles() {
+            if (liveFlipTimer) clearInterval(liveFlipTimer);
+            liveFlipTimer = setInterval(() => {
+                const wraps = document.querySelectorAll('.live-tile-wrap');
+                if (wraps.length === 0) return;
+                // 每次隨機挑 2~3 顆方塊磚進行不規則 3D 翻轉
+                const pickCount = Math.min(3, wraps.length);
+                for (let i = 0; i < pickCount; i++) {
+                    const randIdx = Math.floor(Math.random() * wraps.length);
+                    const targetTile = wraps[randIdx];
+                    if (targetTile && targetTile.dataset.mod !== activeModId) {
+                        targetTile.classList.toggle('flipped');
+                    }
+                }
+            }, 2400);
         }
 
         function openModulePanel(modId) {
             playGlassTap('tap');
             activeModId = modId;
-            document.querySelectorAll('.hub-tile').forEach(el => el.classList.remove('active-tile'));
-            const el = document.getElementById('tile_' + modId);
-            if (el) el.classList.add('active-tile');
+            document.querySelectorAll('.live-tile-wrap').forEach(el => {
+                el.classList.remove('active-tile');
+                if (el.dataset.mod === modId) {
+                    el.classList.add('active-tile');
+                    el.classList.remove('flipped');
+                }
+            });
             if (lastQueryEar !== "-") {
                 sendSilentAudit("OPEN_MODULE", lastQueryEar, (Date.now() - lastQueryTime) / 1000, isPurebredCore_(lastQueryEar), `開啟模組 ${modId}`);
                 lastQueryTime = Date.now();
@@ -706,36 +820,19 @@
             if (!currentRecord) {
                 playGlassTap('exit');
                 document.getElementById('activeAnimalBadge').innerText = `❌ ${primaryQuery}`;
-                document.getElementById('panelsMountPoint').innerHTML = `<div class="detail-panel visible" style="text-align:center; color:#dc2626; font-weight:600;">Tiada Rekod / No Record / 查無 "${primaryQuery}"</div>`;
+                document.getElementById('panelsMountPoint').innerHTML = `<div class="content-panel visible" style="text-align:center; color:#dc2626; font-weight:600;">Tiada Rekod / No Record / 查無 "${primaryQuery}"</div>`;
                 return;
             }
             const isDead = dbPayload.death_map && dbPayload.death_map[primaryQuery];
             document.getElementById('activeAnimalBadge').innerText = `${primaryQuery} (${currentRecord.breed} ${currentRecord.sex==='MALE'?'♂':'♀'}) ${isDead?'🔴DEAD':'🟢OK'}`;
-            updateIndividualTickers();
+            renderAllTilesWall();
+            // 查詢成功後立刻讓相關方塊翻轉展示最新數據
+            setTimeout(() => {
+                document.querySelectorAll('#indivTilesContainer .live-tile-wrap').forEach((el, i) => {
+                    if (i < 4) el.classList.add('flipped');
+                });
+            }, 250);
             openModulePanel(activeModId || "M01");
-        }
-
-        function updateIndividualTickers() {
-            if (!currentRecord) return;
-            const r = currentRecord;
-            const bInfo = (dbPayload.boar_info && dbPayload.boar_info[r.ear]) ? dbPayload.boar_info[r.ear] : null;
-            const matedSows = r.sex === "MALE" ? (dbPayload.pedigree || []).filter(p => p.mate === r.ear) : currentMatchedList;
-            const setT = (id, txt) => { const el = document.getElementById('ticker_' + id); if (el) el.innerText = txt; };
-
-            const gradeStr = r.sex === "MALE" ? (bInfo ? bInfo.boar_grade : cleanV(r.grade)) : cleanV(r.grade);
-            setT("M01", `${r.ear} • ${gradeStr} • ${matedSows.length}x`);
-            setT("M02", `NBA:${matedSows[0]?.born_alive||'-'} • Wean:${matedSows[0]?.weaning||'-'}`);
-            const sLogs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
-            setT("M03", r.sex === "MALE" ? `${sLogs.length}x • Vit:${bInfo?.avg_vitality||'-'}%` : "EMPTY");
-            setT("M04", `${r.g3_sire_line} × ${r.g3_dam_line}`);
-            const pCount = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear || c.ear === r.ear).length;
-            setT("M05", `${pCount} Carcass`);
-            setT("M06", `${cleanV(r.g3_sire_full)} / ${cleanV(r.g3_dam_full)}`);
-            setT("M07", `${r.ear} Bilateral`);
-            setT("M08", `${queryEarsList.length} Target(s)`);
-            setT("M09", `${cleanV(r.g3_sire_line)}`);
-            setT("M10", `G5: ${cleanV(r.g5_sire)}`);
-            setT("M13", `F:${cleanV(r.inbreeding_f)} • SPI:${cleanV(r.spi)}`);
         }
 
         function cleanV(v) { return (v === undefined || v === null || v === "" || v === "NaN" || v === "undefined") ? "-" : String(v); }
@@ -747,21 +844,24 @@
             if (s.startsWith("D")) return "breed-D";
             return "breed-DEFAULT";
         }
-        function makeKpi(lbl, val, sub, cls) {
-            return `<div class="kpi-card ${cls || ''}"><div class="kpi-lbl">${lbl}</div><div class="kpi-val">${val}</div>${sub ? `<div class="kpi-sub">${sub}</div>` : ''}</div>`;
+        function makeMiniTile(lbl, val, sub, cls) {
+            return `<div class="mini-tile ${cls || ''}"><div class="mini-lbl">${lbl}</div><div class="mini-val">${val}</div>${sub ? `<div class="mini-sub">${sub}</div>` : ''}</div>`;
         }
         function wrapPanelHtml(modId, innerHtml) {
-            const m = MODULES_DEF.find(x => x.id === modId) || { ms: modId, en: "", zh: "" };
+            const m = MODULES_DEF.find(x => x.id === modId) || { icon: "📋", ms: modId, en: "", zh: "" };
             const t = getModuleTitles(m);
-            const btnTxt = I18N[curLang].btnExport;
+            const tDict = I18N[curLang];
             return `
-                <div class="detail-panel visible" id="activeExportTarget">
-                    <div class="dp-header">
-                        <div>
-                            <h3 class="dp-title">${t.main}</h3>
-                            <p class="dp-sub">${t.sub}</p>
+                <div class="content-panel visible" id="activeExportTarget">
+                    <div class="panel-header">
+                        <div class="panel-title-box">
+                            <h3>${m.icon} ${t.main}</h3>
+                            <p>${t.sub}</p>
                         </div>
-                        <button class="mini-export-btn" onclick="exportCurrentVisiblePanel()">${btnTxt}</button>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-home" onclick="goHomeView()">${tDict.btnHomePanel}</button>
+                            <button class="btn btn-export" onclick="exportCurrentVisiblePanel()">${tDict.btnExportPanel}</button>
+                        </div>
                     </div>
                     ${innerHtml}
                 </div>
@@ -773,10 +873,8 @@
             activeChartInstances = [];
         }
 
-        // 精簡表頭文字（去掉冗長中英重複，確保手機 100% 寬度塞得下、不用橫向滑動）
         function shortenColHeader_(h) {
             const s = String(h || "").trim();
-            // 若同時包含英文與中文（如 "Stillborn Rate 白胎率"），依當前語系取簡短精準詞
             const hasZh = /[\u4e00-\u9fa5]/.test(s);
             const hasEn = /[A-Za-z]/.test(s);
             if (hasZh && hasEn) {
@@ -805,7 +903,6 @@
             `;
         }
 
-        // 高挑比例精緻圖表 + 手機自適應緊湊表格（徹底解決圖表扁平與圖例佔位問題）
         function renderChartAndTableBlocks_(blocks, containerId) {
             destroyOldCharts_();
             const box = document.getElementById(containerId);
@@ -844,9 +941,7 @@
                             data: nums,
                             backgroundColor: palette[(c - 1) % palette.length] + "D9",
                             borderColor: palette[(c - 1) % palette.length],
-                            borderWidth: 1.5,
-                            borderRadius: 4,
-                            maxBarThickness: 22
+                            borderWidth: 1.5, borderRadius: 4, maxBarThickness: 22
                         });
                     }
                 }
@@ -857,12 +952,7 @@
                         data: { labels: labels, datasets: datasets },
                         options: {
                             responsive: true, maintainAspectRatio: false,
-                            plugins: {
-                                legend: {
-                                    position: 'top',
-                                    labels: { boxWidth: 10, padding: 8, font: { size: 10, weight: '600' } }
-                                }
-                            },
+                            plugins: { legend: { position: 'top', labels: { boxWidth: 10, padding: 8, font: { size: 10, weight: '600' } } } },
                             scales: {
                                 x: { grid: { display: false }, ticks: { font: { size: 9.5 }, maxRotation: 25, minRotation: 0 } },
                                 y: { ticks: { font: { size: 9.5 } } }
@@ -920,7 +1010,7 @@
             }
 
             if (!currentRecord) {
-                mount.innerHTML = `<div class="detail-panel visible" style="text-align:center; color:#64748b; font-size:12.5px;">Sila masukkan No. Telinga dahulu / Please enter Ear Tag first</div>`;
+                mount.innerHTML = `<div class="content-panel visible" style="text-align:center; color:#64748b; font-size:12.5px;">Sila masukkan No. Telinga dahulu / Please enter Ear Tag first / 請先在上方輸入耳號</div>`;
                 return;
             }
             const r = currentRecord;
@@ -931,15 +1021,15 @@
 
             if (modId === "M01") {
                 const kpis = [
-                    deadObj ? makeKpi("Status", "🔴 DEAD", typeof deadObj==='object'?deadObj.date:deadObj, "kc-danger") : makeKpi("Status", "🟢 ACTIVE", `Batch ${cleanV(r.batch)}`, "kc-ok"),
-                    makeKpi("Grade", isMale ? (bInfo?bInfo.boar_grade:cleanV(r.grade)) : cleanV(r.grade), "Selection", "kc-blue"),
-                    makeKpi("Farrow %", isMale && bInfo ? `${cleanV(bInfo.farrow_rate)}%` : `${relatedLitters.length}x`, isMale ? `Mated ${bInfo?.sows_mated||'-'}` : `NPD ${cleanV(r.npd)}d`, "kc-ok"),
-                    makeKpi("Sire", cleanV(r.g3_sire_full), cleanV(r.g3_sire_line), "kc-warn"),
-                    makeKpi("Dam", cleanV(r.g3_dam_full), cleanV(r.g3_dam_line), "kc-warn")
+                    deadObj ? makeMiniTile("Status", "🔴 DEAD", typeof deadObj==='object'?deadObj.date:deadObj, "mt-danger") : makeMiniTile("Status", "🟢 ACTIVE", `Batch ${cleanV(r.batch)}`, "mt-ok"),
+                    makeMiniTile("Grade", isMale ? (bInfo?bInfo.boar_grade:cleanV(r.grade)) : cleanV(r.grade), "Selection", "mt-blue"),
+                    makeMiniTile("Farrow %", isMale && bInfo ? `${cleanV(bInfo.farrow_rate)}%` : `${relatedLitters.length}x`, isMale ? `Mated ${bInfo?.sows_mated||'-'}` : `NPD ${cleanV(r.npd)}d`, "mt-ok"),
+                    makeMiniTile("Sire", cleanV(r.g3_sire_full), cleanV(r.g3_sire_line), "mt-warn"),
+                    makeMiniTile("Dam", cleanV(r.g3_dam_full), cleanV(r.g3_dam_line), "mt-warn")
                 ].join('');
                 const tRows = [["Sow", "Mating", "Boar", "Farrow", "Par", "TNB/NBA", "Wean", "BW/WW"]];
                 relatedLitters.forEach(it => tRows.push([`<b>${it.ear}</b>`, cleanV(it.mating_date), cleanV(it.mate), cleanV(it.farrow_date), cleanV(it.parity), `${cleanV(it.total_born)}/${cleanV(it.born_alive)}`, cleanV(it.weaning), `${cleanV(it.birth_wt)}/${cleanV(it.wean_wt)}`]));
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
                 return;
             }
 
@@ -954,15 +1044,15 @@
                 const totMm = relatedLitters.reduce((s,x)=>s+(parseInt(x.mummies)||0), 0);
 
                 const kpis = [
-                    makeKpi("TNB / NBA", `${avg(tnbs)} / ${avg(nbas)}`, `${relatedLitters.length} Litters`, "kc-ok"),
-                    makeKpi("Still / Mum", `${totSb} / ${totMm}`, "Dead / Mummy", (totSb+totMm)>0?"kc-danger":"kc-ok"),
-                    makeKpi("Avg Wean", `${avg(weans)}`, "Heads", "kc-blue"),
-                    makeKpi("Birth Wt", `${avg(bwts)} kg`, "Avg", "kc-warn"),
-                    makeKpi("Wean Wt", `${avg(wwts)} kg`, "Avg", "kc-ok")
+                    makeMiniTile("TNB / NBA", `${avg(tnbs)} / ${avg(nbas)}`, `${relatedLitters.length} Litters`, "mt-ok"),
+                    makeMiniTile("Still / Mum", `${totSb} / ${totMm}`, "Dead / Mummy", (totSb+totMm)>0?"mt-danger":"mt-ok"),
+                    makeMiniTile("Avg Wean", `${avg(weans)}`, "Heads", "mt-blue"),
+                    makeMiniTile("Birth Wt", `${avg(bwts)} kg`, "Avg", "mt-warn"),
+                    makeMiniTile("Wean Wt", `${avg(wwts)} kg`, "Avg", "mt-ok")
                 ].join('');
                 const tRows = [["Sow", "Par", "Farrow", "TNB", "NBA", "SB", "Mum", "Wean", "BW/WW"]];
                 relatedLitters.forEach(it => tRows.push([`<b>${it.ear}</b>`, cleanV(it.parity), cleanV(it.farrow_date), cleanV(it.total_born), `<b>${cleanV(it.born_alive)}</b>`, cleanV(it.stillborn), cleanV(it.mummies), cleanV(it.weaning), `${cleanV(it.birth_wt)}/${cleanV(it.wean_wt)}`]));
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
                 return;
             }
 
@@ -971,14 +1061,14 @@
                 const logs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
                 const grade = bInfo ? bInfo.boar_grade : "Grade B";
                 const kpis = [
-                    makeKpi("Grade", grade, `Score ${cleanV(bInfo?.semen_score)}`, grade==="Grade C"?"kc-danger":"kc-ok"),
-                    makeKpi("Vol / Conc", `${cleanV(bInfo?.avg_vol)}ml`, cleanV(bInfo?.avg_conc), "kc-blue"),
-                    makeKpi("Vitality", `${cleanV(bInfo?.avg_vitality)}%`, `${cleanV(bInfo?.weekly_freq)}/wk`, "kc-warn"),
-                    makeKpi("NBA / ADG2", `${cleanV(bInfo?.avg_nba)}`, `${cleanV(bInfo?.progeny_adg2)}g/d`, "kc-ok")
+                    makeMiniTile("Grade", grade, `Score ${cleanV(bInfo?.semen_score)}`, grade==="Grade C"?"mt-danger":"mt-ok"),
+                    makeMiniTile("Vol / Conc", `${cleanV(bInfo?.avg_vol)}ml`, cleanV(bInfo?.avg_conc), "mt-blue"),
+                    makeMiniTile("Vitality", `${cleanV(bInfo?.avg_vitality)}%`, `${cleanV(bInfo?.weekly_freq)}/wk`, "mt-warn"),
+                    makeMiniTile("NBA / ADG2", `${cleanV(bInfo?.avg_nba)}`, `${cleanV(bInfo?.progeny_adg2)}g/d`, "mt-ok")
                 ].join('');
                 const tRows = [["#", "Date", "Rest", "Vol", "Conc", "Vit%", "DilVol", "Dose"]];
                 logs.forEach((l, idx) => tRows.push([idx+1, l.date, `${l.rest_days}d`, l.vol, l.conc, `<b>${l.vitality}</b>`, l.diluted_vol, l.doses]));
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${kpis}</div>${renderCompactTable_(tRows)}`);
                 return;
             }
 
@@ -988,7 +1078,7 @@
                     <div style="display:flex; gap:6px; margin-bottom:10px;">
                         <input type="text" id="guardSowInput" value="${defaultSow}" placeholder="Sow Ear..." style="flex:1; padding:7px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
                         <input type="text" id="guardBoarInput" value="${defaultBoar}" placeholder="Boar Ear..." style="flex:1; padding:7px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
-                        <button class="search-go-btn" onclick="runMatingGuardCheck()">Semak</button>
+                        <button class="btn" onclick="runMatingGuardCheck()">Semak</button>
                     </div>
                     <div id="guardResultArea"></div>`);
                 if (defaultSow || defaultBoar) runMatingGuardCheck();
@@ -1028,13 +1118,13 @@
             if (modId === "M08") {
                 const subBtns = currentTier >= 3
                     ? `<div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-                         <button class="pill-btn active" id="btnM08_1" onclick="switchM08View(1)">Relation Map</button>
-                         <button class="pill-btn" id="btnM08_2" onclick="switchM08View(2)">Family List</button>
-                         <button class="pill-btn" id="btnM08_3" onclick="switchM08View(3)">Cross-Line</button>
+                         <button class="top-pill-act" style="background:#0284c7;" id="btnM08_1" onclick="switchM08View(1)">Relation Map</button>
+                         <button class="top-pill-act" style="background:#334155;" id="btnM08_2" onclick="switchM08View(2)">Family List</button>
+                         <button class="top-pill-act" style="background:#334155;" id="btnM08_3" onclick="switchM08View(3)">Cross-Line</button>
                        </div>`
                     : `<div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-                         <button class="pill-btn active" id="btnM08_1" onclick="switchM08View(1)">Relation Map</button>
-                         <button class="pill-btn" id="btnM08_2" onclick="switchM08View(2)">Family List</button>
+                         <button class="top-pill-act" style="background:#0284c7;" id="btnM08_1" onclick="switchM08View(1)">Relation Map</button>
+                         <button class="top-pill-act" style="background:#334155;" id="btnM08_2" onclick="switchM08View(2)">Family List</button>
                        </div>`;
                 mount.innerHTML = wrapPanelHtml(modId, `${subBtns}<div id="m08DynamicCanvas"></div>`);
                 switchM08View(1);
@@ -1043,17 +1133,17 @@
 
             if (modId === "M09") {
                 const kpis = [
-                    makeKpi("Sire (50%)", cleanV(r.g3_sire_line), cleanV(r.g3_sire_full), "kc-blue"),
-                    makeKpi("Dam (50%)", cleanV(r.g3_dam_line), cleanV(r.g3_dam_full), "kc-danger"),
-                    makeKpi("SS (25%)", cleanV(r.ss_line), cleanV(r.ss_full), "kc-blue"),
-                    makeKpi("SD (25%)", cleanV(r.sd_line), cleanV(r.sd_full), "kc-blue"),
-                    makeKpi("DS (25%)", cleanV(r.ds_line), cleanV(r.ds_full), "kc-danger"),
-                    makeKpi("DD (25%)", cleanV(r.dd_line), cleanV(r.dd_full), "kc-danger")
+                    makeMiniTile("Sire (50%)", cleanV(r.g3_sire_line), cleanV(r.g3_sire_full), "mt-blue"),
+                    makeMiniTile("Dam (50%)", cleanV(r.g3_dam_line), cleanV(r.g3_dam_full), "mt-danger"),
+                    makeMiniTile("SS (25%)", cleanV(r.ss_line), cleanV(r.ss_full), "mt-blue"),
+                    makeMiniTile("SD (25%)", cleanV(r.sd_line), cleanV(r.sd_full), "mt-blue"),
+                    makeMiniTile("DS (25%)", cleanV(r.ds_line), cleanV(r.ds_full), "mt-danger"),
+                    makeMiniTile("DD (25%)", cleanV(r.dd_line), cleanV(r.dd_full), "mt-danger")
                 ].join('');
                 const ratios = (dbPayload.bloodline_map && dbPayload.bloodline_map[r.ear]) ? dbPayload.bloodline_map[r.ear] : {};
                 const sorted = Object.entries(ratios).sort((a,b) => b[1] - a[1]);
-                const barsHtml = sorted.length === 0 ? '' : `<div class="kpi-mini-grid">${sorted.map(([k, v]) => makeKpi(k, `${(v<=1?v*100:v).toFixed(1)}%`, "Founder", "kc-ok")).join('')}</div>`;
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>${barsHtml}`);
+                const barsHtml = sorted.length === 0 ? '' : `<div class="mini-tiles-grid">${sorted.map(([k, v]) => makeMiniTile(k, `${(v<=1?v*100:v).toFixed(1)}%`, "Founder", "mt-ok")).join('')}</div>`;
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${kpis}</div>${barsHtml}`);
                 return;
             }
 
@@ -1068,13 +1158,13 @@
 
             if (modId === "M13") {
                 const kpis = [
-                    makeKpi("Inbreeding F", cleanV(r.inbreeding_f), "", parseFloat(r.inbreeding_f)>6.25?"kc-danger":"kc-ok"),
-                    makeKpi("EBV_NBA", cleanV(r.ebv_nba), "BLUP", "kc-blue"),
-                    makeKpi("EBV_ADG2", cleanV(r.ebv_adg2), "BLUP", "kc-blue"),
-                    makeKpi("SPI / MLI", `${cleanV(r.spi)} / ${cleanV(r.mli)}`, "NSIF", "kc-warn"),
-                    makeKpi("TSI", cleanV(r.tsi), "NSIF", "kc-ok")
+                    makeMiniTile("Inbreeding F", cleanV(r.inbreeding_f), "", parseFloat(r.inbreeding_f)>6.25?"mt-danger":"mt-ok"),
+                    makeMiniTile("EBV_NBA", cleanV(r.ebv_nba), "BLUP", "mt-blue"),
+                    makeMiniTile("EBV_ADG2", cleanV(r.ebv_adg2), "BLUP", "mt-blue"),
+                    makeMiniTile("SPI / MLI", `${cleanV(r.spi)} / ${cleanV(r.mli)}`, "NSIF", "mt-warn"),
+                    makeMiniTile("TSI", cleanV(r.tsi), "NSIF", "mt-ok")
                 ].join('');
-                mount.innerHTML = wrapPanelHtml(modId, `<div class="kpi-mini-grid">${kpis}</div>`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="mini-tiles-grid">${kpis}</div>`);
                 return;
             }
         }
@@ -1113,7 +1203,7 @@
             playGlassTap('tap');
             [1, 2, 3].forEach(n => {
                 const b = document.getElementById('btnM08_' + n);
-                if (b) b.classList.toggle('active', n === viewNum);
+                if (b) b.style.background = n === viewNum ? '#0284c7' : '#334155';
             });
             const box = document.getElementById('m08DynamicCanvas');
             if (!box) return;
@@ -1209,28 +1299,28 @@
             const boar = boarEar ? (dbPayload.pedigree || []).find(p => p.ear === boarEar) : null;
             const bInfo = boarEar && dbPayload.boar_info ? dbPayload.boar_info[boarEar] : null;
 
-            let inbreedStatus = "🟢 SAFE", inbreedCls = "kc-ok";
+            let inbreedStatus = "🟢 SAFE", inbreedCls = "mt-ok";
             if (sow && boar) {
                 const sAnc = [sow.ear, sow.g3_sire_full, sow.g3_dam_full, sow.ss_full, sow.sd_full, sow.ds_full, sow.dd_full].filter(x => x && x !== "-");
                 const bAnc = [boar.ear, boar.g3_sire_full, boar.g3_dam_full, boar.ss_full, boar.sd_full, boar.ds_full, boar.dd_full].filter(x => x && x !== "-");
                 const overlap = sAnc.filter(x => bAnc.includes(x));
-                if (overlap.length > 0) { playGlassTap('exit'); inbreedStatus = `⛔ BAN (${overlap.join(',')})`; inbreedCls = "kc-danger"; }
-                else if (sow.breed === "LY" && !boar.breed.startsWith("D")) { inbreedStatus = `⛔ LY×D ONLY`; inbreedCls = "kc-danger"; }
+                if (overlap.length > 0) { playGlassTap('exit'); inbreedStatus = `⛔ BAN (${overlap.join(',')})`; inbreedCls = "mt-danger"; }
+                else if (sow.breed === "LY" && !boar.breed.startsWith("D")) { inbreedStatus = `⛔ LY×D ONLY`; inbreedCls = "mt-danger"; }
             }
 
             const makeDef = (name, count, highTh, warnTh) => {
                 const c = count || 0;
-                const cls = c >= highTh ? "kc-danger" : (c >= warnTh ? "kc-warn" : "kc-ok");
+                const cls = c >= highTh ? "mt-danger" : (c >= warnTh ? "mt-warn" : "mt-ok");
                 const light = c >= highTh ? "🔴 HIGH" : (c >= warnTh ? "🟡 WARN" : "🟢 OK");
-                if (currentTier === 1) return makeKpi(name, light, "", cls);
-                if (currentTier === 2) return makeKpi(name, `${light} (${c})`, "", cls);
+                if (currentTier === 1) return makeMiniTile(name, light, "", cls);
+                if (currentTier === 2) return makeMiniTile(name, `${light} (${c})`, "", cls);
                 const lit = parseInt(bInfo?.litters, 10) || 0;
                 const rate = lit > 0 ? ((c / (lit * 10)) * 100).toFixed(1) + "%" : "0.0%";
-                return makeKpi(name, `${light} (${c})`, rate, cls);
+                return makeMiniTile(name, `${light} (${c})`, rate, cls);
             };
 
             const kpis = [
-                makeKpi("Inbreeding", inbreedStatus, `${sowEar||'-'}×${boarEar||'-'}`, inbreedCls),
+                makeMiniTile("Inbreeding", inbreedStatus, `${sowEar||'-'}×${boarEar||'-'}`, inbreedCls),
                 makeDef("Hernia", bInfo?.hernia, 8, 3),
                 makeDef("Prolapse", bInfo?.prolapse, 3, 1),
                 makeDef("Leg Defect", bInfo?.leg, 5, 2)
@@ -1239,7 +1329,7 @@
                 kpis.push(makeDef("Cryptorchid", bInfo?.crypt, 2, 1));
                 kpis.push(makeDef("Red Spot", bInfo?.red_spot, 3, 1));
             }
-            out.innerHTML = `<div class="kpi-mini-grid">${kpis.join('')}</div>`;
+            out.innerHTML = `<div class="mini-tiles-grid">${kpis.join('')}</div>`;
             sendSilentAudit("MATING_GUARD", `${sowEar}x${boarEar}`, 0, isPurebredCore_(sowEar) || isPurebredCore_(boarEar), `執行五大缺陷診斷`);
         }
 
@@ -1328,7 +1418,6 @@
             });
         }
 
-        // 緊湊精緻版證書匯出（不拉寬壓扁、適合手機閱讀的比例）
         function exportCurrentVisiblePanel() {
             playGlassTap('tap');
             const target = document.getElementById('activeExportTarget');
@@ -1342,7 +1431,6 @@
             const wrapper = document.createElement('div');
             wrapper.style.position = 'absolute'; wrapper.style.left = '-99999px'; wrapper.style.top = '0px';
             wrapper.style.background = '#ffffff'; wrapper.style.padding = '16px';
-            // 若內部有寬樹狀圖則自動撐開，否則保持 620px 緊湊黃金比例，絕不拉成扁平一條
             const hasWideTree = target.querySelector('.tree-scroll-wrap');
             wrapper.style.width = hasWideTree ? 'max-content' : '620px';
 
@@ -1356,7 +1444,7 @@
             headerBanner.style.borderBottom = '3px solid #f59e0b';
             headerBanner.innerHTML = `
                 <div>
-                    <div style="font-size:17px; font-weight:700;">🐖 GLA Field Hub — Official Record</div>
+                    <div style="font-size:17px; font-weight:700;">🐖 GLA現場作業平臺 — Official Record</div>
                     <div style="font-size:11.5px; opacity:0.9; margin-top:2px;">${t.main} ｜ ${t.sub}</div>
                 </div>
                 <div style="text-align:right; background:rgba(255,255,255,0.14); padding:5px 10px; border-radius:6px;">
@@ -1371,11 +1459,10 @@
 
             const clone = target.cloneNode(true);
             clone.style.border = 'none'; clone.style.margin = '0'; clone.style.padding = '0';
-            clone.querySelectorAll('.mini-export-btn').forEach(b => b.remove());
+            clone.querySelectorAll('.btn-export, .btn-home').forEach(b => b.remove());
             clone.querySelectorAll('.tree-scroll-wrap').forEach(el => {
                 el.style.maxHeight = 'none'; el.style.height = 'auto'; el.style.overflow = 'visible'; el.style.width = 'max-content';
             });
-            // 複製 Chart.js 畫布影像至離屏節點
             const origCanvases = target.querySelectorAll('canvas');
             const cloneCanvases = clone.querySelectorAll('canvas');
             origCanvases.forEach((oc, i) => {
