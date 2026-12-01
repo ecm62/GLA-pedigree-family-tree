@@ -9,13 +9,13 @@
     <title>GLA現場作業平臺</title>
     <link rel="manifest" href="manifest.json">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <style>
         :root {
             --breed-y-bg: #fffbeb; --breed-y-border: #d97706;
             --breed-l-bg: #f0f9ff; --breed-l-border: #0284c7;
             --breed-d-bg: #fff1f2; --breed-d-border: #e11d48;
             --breed-ly-bg: #f0fdf4; --breed-ly-border: #059669;
-            --dead-border: #dc2626; --dead-bg: #fef2f2;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
@@ -123,11 +123,17 @@
         .breed-LY { background-color: var(--breed-ly-bg) !important; border: 1.8px solid var(--breed-ly-border) !important; }
         .breed-DEFAULT { background-color: #ffffff !important; border: 1.8px solid #94a3b8 !important; }
 
-        .data-table-wrapper { width: 100%; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; }
+        /* 商業表格：全置中、純黑字、底對齊換行表頭 */
+        .data-table-wrapper { width: 100%; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; }
         .excel-data-table { width: 100%; border-collapse: collapse; font-size: 12px; background-color: #fff; white-space: nowrap; text-align: center; color: #000000; }
-        .excel-data-table th { background: #1e293b; color: #ffffff; font-weight: 800; padding: 7px 9px; border: 1px solid #334155; font-size: 11.5px; }
-        .excel-data-table td { padding: 6px 9px; border: 1px solid #e2e8f0; color: #000000; font-weight: 600; text-align: center; }
+        .excel-data-table th { background: #1e293b; color: #ffffff; font-weight: 800; padding: 7px 10px; border: 1px solid #334155; font-size: 11.5px; text-align: center; vertical-align: bottom; }
+        .excel-data-table td { padding: 6px 10px; border: 1px solid #e2e8f0; color: #000000; font-weight: 600; text-align: center; vertical-align: middle; }
         .excel-data-table tr:nth-child(even) { background-color: #f8fafc; }
+
+        /* 報表圖表卡片 */
+        .report-block-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); }
+        .report-block-title { font-size: 14.5px; font-weight: 900; color: #0f172a; margin-bottom: 10px; padding-left: 8px; border-left: 4px solid #0284c7; }
+        .chart-canvas-box { width: 100%; max-height: 270px; margin-bottom: 12px; position: relative; }
 
         .dynamic-scroll-area { position: relative; width: 100%; overflow: auto; background: #ffffff; border-radius: 6px; border: 1px solid #cbd5e1; }
         svg.orthogonal-svg { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
@@ -234,6 +240,7 @@
         let currentTier = 0, tierLogCode = "", dbPayload = null;
         let queryEarsList = [], currentRecord = null, currentMatchedList = [], activeModId = null;
         let clientIP = "Unknown", deviceId = "", deviceModel = "", lastQueryTime = Date.now(), lastQueryEar = "-", queryCountInSession = 0;
+        let activeChartInstances = [];
 
         function startClockAndWeather() {
             function tick() {
@@ -331,29 +338,30 @@
             });
         }
 
+        // 全部移除數字編號前綴，只留純粹功能標題
         const MODULES_DEF = [
-            { id: "M01", group: "A", minTier: 1, color: "tc-1",  icon: "🤰", bm: "Gestation & Gred", en: "Gestation & Herd Status", zh: "01. 配懷與繁育總覽" },
-            { id: "M02", group: "A", minTier: 1, color: "tc-2",  icon: "🐷", bm: "Rekod Beranak", en: "Farrowing & Weaning", zh: "02. 產房分娩與育成明細" },
-            { id: "M03", group: "A", minTier: 1, color: "tc-3",  icon: "🧪", bm: "Boar House Mani", en: "Boar Semen & Physiology", zh: "03. 公豬採精與精液生理" },
-            { id: "M04", group: "A", minTier: 1, color: "tc-4",  icon: "🛡️", bm: "Semak Kahwin & Cacat", en: "Mating & Defect Guard", zh: "04. 配種相容與五大缺陷診斷" },
-            { id: "M05", group: "A", minTier: 2, color: "tc-5",  icon: "🥩", bm: "Jejak Karkas Babi", en: "Porker & Carcass Trace", zh: "05. 肉豬出欄與屠宰回溯" },
-            { id: "M06", group: "A", minTier: 1, color: "tc-6",  icon: "🌳", bm: "Salasilah Kanan", en: "Standard Pedigree Tree", zh: "06. 向右展開標準血統書" },
-            { id: "M07", group: "A", minTier: 3, color: "tc-7",  icon: "🦋", bm: "Salasilah Rama-Rama", en: "Bilateral Butterfly Tree", zh: "07. 雙翼蝴蝶對稱拓撲樹" },
-            { id: "M08", group: "A", minTier: 2, color: "tc-8",  icon: "🕸️", bm: "Peta Hubungan & Silang", en: "Relation & Cross Map", zh: "08. 動態關係網與雙族交錯" },
-            { id: "M09", group: "A", minTier: 4, color: "tc-9",  icon: "🧬", bm: "Ketulenan Asal", en: "Founder Purity & Share", zh: "09. 始祖血脈純度精算" },
-            { id: "M10", group: "A", minTier: 3, color: "tc-10", icon: "🌱", bm: "Jejak Keturunan F1-F3", en: "Offspring Tracker F1-F3", zh: "10. 全血統跨代留種追蹤" },
-            { id: "M13", group: "A", minTier: 4, color: "tc-11", icon: "📐", bm: "Nilai BLUP & Inbreeding", en: "BLUP EBV & Inbreeding F", zh: "13. BLUP育種值與近交定量" },
+            { id: "M01", group: "A", minTier: 1, color: "tc-1",  icon: "🤰", bm: "Gestation & Gred", en: "Gestation & Herd Status", zh: "配懷與繁育總覽" },
+            { id: "M02", group: "A", minTier: 1, color: "tc-2",  icon: "🐷", bm: "Rekod Beranak", en: "Farrowing & Weaning", zh: "產房分娩與育成明細" },
+            { id: "M03", group: "A", minTier: 1, color: "tc-3",  icon: "🧪", bm: "Boar House Mani", en: "Boar Semen & Physiology", zh: "公豬採精與精液生理" },
+            { id: "M04", group: "A", minTier: 1, color: "tc-4",  icon: "🛡️", bm: "Semak Kahwin & Cacat", en: "Mating & Defect Guard", zh: "配種相容與五大缺陷診斷" },
+            { id: "M05", group: "A", minTier: 2, color: "tc-5",  icon: "🥩", bm: "Jejak Karkas Babi", en: "Porker & Carcass Trace", zh: "肉豬出欄與屠宰回溯" },
+            { id: "M06", group: "A", minTier: 1, color: "tc-6",  icon: "🌳", bm: "Salasilah Kanan", en: "Standard Pedigree Tree", zh: "向右展開標準血統書" },
+            { id: "M07", group: "A", minTier: 3, color: "tc-7",  icon: "🦋", bm: "Salasilah Rama-Rama", en: "Bilateral Butterfly Tree", zh: "雙翼蝴蝶對稱拓撲樹" },
+            { id: "M08", group: "A", minTier: 2, color: "tc-8",  icon: "🕸️", bm: "Peta Hubungan & Silang", en: "Relation & Cross Map", zh: "動態關係網與雙族交錯" },
+            { id: "M09", group: "A", minTier: 4, color: "tc-9",  icon: "🧬", bm: "Ketulenan Asal", en: "Founder Purity & Share", zh: "始祖血脈純度精算" },
+            { id: "M10", group: "A", minTier: 3, color: "tc-10", icon: "🌱", bm: "Jejak Keturunan", en: "Offspring Tracker", zh: "全血統跨代留種追蹤" },
+            { id: "M13", group: "A", minTier: 4, color: "tc-11", icon: "📐", bm: "Nilai BLUP & Inbreeding", en: "BLUP EBV & Inbreeding F", zh: "BLUP育種值與近交定量" },
 
-            { id: "M11", group: "B", minTier: 3, color: "tc-2",  icon: "🏷️", bm: "Arahan Pemilihan", en: "Weaning Selection Action", zh: "11. 本週與下週離乳挑豬指令" },
-            { id: "M14", group: "B", minTier: 4, color: "tc-1",  icon: "📈", bm: "Dinamik 8-Minggu & 12-Bln", en: "8-Wk & 12-Mo Dynamics", zh: "14. GLA-PS 8週與12月動態看板" },
-            { id: "M15", group: "B", minTier: 3, color: "tc-7",  icon: "🩺", bm: "Analisis Pembiakan Induk", en: "Sow Repro & Dystocia", zh: "15. 母豬繁殖生理與難產分析" },
-            { id: "M16", group: "B", minTier: 3, color: "tc-9",  icon: "🏆", bm: "Kemajuan Genetik & Baka", en: "Genetic Gain & Line Rank", zh: "16. 純種遺傳進展與家族排行" },
-            { id: "M17", group: "B", minTier: 3, color: "tc-5",  icon: "📊", bm: "Keluk Tumbesaran & WSI", en: "Growth Curve & WSI", zh: "17. 生長曲線與靜默發情拆解" },
-            { id: "M18", group: "B", minTier: 3, color: "tc-3",  icon: "⏱️", bm: "Fisiologi Mani & AM/PM", en: "Semen & AM/PM Mating", zh: "18. 公豬精液生理與配種時段" },
-            { id: "M19", group: "B", minTier: 3, color: "tc-4",  icon: "🔍", bm: "Jejak Cacat & Generasi", en: "Cross-Gen & Defect Audit", zh: "19. 跨代遺傳進展與缺陷溯源" },
-            { id: "M20", group: "B", minTier: 4, color: "tc-6",  icon: "📦", bm: "Kuota Ternakan & Gantian", en: "Herd Quota & Replacement", zh: "20. 存欄定額與留種配額精算" },
-            { id: "M21", group: "B", minTier: 4, color: "tc-8",  icon: "🛡️", bm: "Pemuliharaan Baka Asal", en: "Founder Conservation", zh: "21. 純種始祖血脈防斷絕監控" },
-            { id: "M22", group: "B", minTier: 4, color: "tc-12", icon: "👁️", bm: "Log Audit Keselamatan", en: "Live Security Audit Log", zh: "22. 全域跨裝置安全監控日誌" }
+            { id: "M11", group: "B", minTier: 3, color: "tc-2",  icon: "🏷️", bm: "Arahan Pemilihan", en: "Weaning Selection Action", zh: "本週與下週離乳挑豬指令" },
+            { id: "M14", group: "B", minTier: 4, color: "tc-1",  icon: "📈", bm: "Dinamik Mingguan & Bulanan", en: "Rolling Production Dynamics", zh: "GLA-PS 8週與12月動態看板" },
+            { id: "M15", group: "B", minTier: 3, color: "tc-7",  icon: "🩺", bm: "Analisis Pembiakan Induk", en: "Sow Repro & Dystocia", zh: "母豬繁殖生理與難產分析" },
+            { id: "M16", group: "B", minTier: 3, color: "tc-9",  icon: "🏆", bm: "Kemajuan Genetik & Baka", en: "Genetic Gain & Line Rank", zh: "純種遺傳進展與家族排行" },
+            { id: "M17", group: "B", minTier: 3, color: "tc-5",  icon: "📊", bm: "Keluk Tumbesaran & WSI", en: "Growth Curve & WSI", zh: "生長曲線與靜默發情拆解" },
+            { id: "M18", group: "B", minTier: 3, color: "tc-3",  icon: "⏱️", bm: "Fisiologi Mani & AM/PM", en: "Semen & AM/PM Mating", zh: "公豬精液生理與配種時段" },
+            { id: "M19", group: "B", minTier: 3, color: "tc-4",  icon: "🔍", bm: "Jejak Cacat & Generasi", en: "Cross-Gen & Defect Audit", zh: "跨代遺傳進展與缺陷溯源" },
+            { id: "M20", group: "B", minTier: 4, color: "tc-6",  icon: "📦", bm: "Kuota Ternakan & Gantian", en: "Herd Quota & Replacement", zh: "存欄定額與留種配額精算" },
+            { id: "M21", group: "B", minTier: 4, color: "tc-8",  icon: "🛡️", bm: "Pemuliharaan Baka Asal", en: "Founder Conservation", zh: "純種始祖血脈防斷絕監控" },
+            { id: "M22", group: "B", minTier: 4, color: "tc-12", icon: "👁️", bm: "Log Audit Keselamatan", en: "Live Security Audit Log", zh: "全域跨裝置安全監控日誌" }
         ];
 
         function renderAllTilesWall() {
@@ -472,14 +480,14 @@
             const sLogs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
             setBT("M03", r.sex === "MALE" ? `近${sLogs.length}次採精` : "EMPTY", r.sex === "MALE" ? `活力:${bInfo?.avg_vitality || '-'}%｜分數:${bInfo?.semen_score || '-'}` : "母豬無採精紀錄");
             const hasDef = bInfo && (bInfo.hernia >= 8 || bInfo.prolapse >= 3 || bInfo.leg >= 5);
-            setBT("M04", hasDef ? "🔴 缺陷警示" : "🛡️ 缺陷診斷", hasDef ? "⚠️ 偵測高風險遺傳缺陷" : "點擊檢視五大缺陷小方塊");
+            setBT("M04", hasDef ? "🔴 缺陷警示" : "🛡️ 缺陷診斷", hasDef ? "⚠️ 偵測高風險遺傳缺陷" : "點擊檢視五大缺陷診斷");
             const pCount = (dbPayload.carcass_sales || []).filter(c => c.sire === r.ear || c.dam === r.ear || c.ear === r.ear).length;
             setBT("M05", `${pCount} 頭屠體`, `出欄肉豬生長與屠宰回溯`);
             setBT("M06", currentTier >= 3 ? "全世代樹" : "2 代樹", `向右展開標準血統證書`);
             setBT("M07", "雙翼蝴蝶樹", `左父系 ⟵ ${r.ear} ⟶ 右母系`);
-            setBT("M08", queryEarsList.length > 1 ? `${queryEarsList.length}頭關係網` : "家族關係網", `圖一/圖二/圖三動態比對`);
-            setBT("M09", "純度精算", `始祖血脈百分比長條圖`);
-            setBT("M10", "F1-F3留種", `全血統跨代留種表現`);
+            setBT("M08", queryEarsList.length > 1 ? `${queryEarsList.length}頭關係網` : "家族關係網", `動態關係網與雙族交錯`);
+            setBT("M09", "純度精算", `始祖血脈百分比精算`);
+            setBT("M10", "跨代留種", `全血統跨代留種追蹤`);
             setBT("M13", `F: ${cleanV(r.inbreeding_f)}`, `EBV_NBA:${cleanV(r.ebv_nba)}｜SPI:${cleanV(r.spi)}`);
         }
 
@@ -500,7 +508,77 @@
             return `<div class="content-panel visible" id="activeExportTarget"><div class="panel-header"><div class="panel-title-box"><h3>${m.icon} ${m.zh} (${m.en})</h3><p>GLA Official Breeding & Field Operations System</p></div><button class="btn btn-export" onclick="exportCurrentVisiblePanel()">📸 證書級全幅匯出 PNG</button></div>${innerHtml}</div>`;
         }
 
+        function destroyOldCharts_() {
+            activeChartInstances.forEach(c => { try { c.destroy(); } catch(e) {} });
+            activeChartInstances = [];
+        }
+
+        // 自動為統計報表渲染互動式長條/折線圖 + 全置中黑字表格
+        function renderChartAndTableBlocks_(blocks, containerId) {
+            destroyOldCharts_();
+            const box = document.getElementById(containerId);
+            if (!box) return;
+            if (!blocks || blocks.length === 0) {
+                box.innerHTML = `<div style="padding:24px; text-align:center; color:#64748b; font-weight:800;">此權限層級暫無開放報表或試算表尚未產生數據</div>`;
+                return;
+            }
+
+            box.innerHTML = blocks.map((blk, idx) => `
+                <div class="report-block-card">
+                    <div class="report-block-title">${blk.cleanTitle || blk.title || '統計分析報表'}</div>
+                    <div class="chart-canvas-box"><canvas id="chart_${containerId}_${idx}"></canvas></div>
+                    ${renderMatrixTable_(blk.rows)}
+                </div>
+            `).join('');
+
+            if (typeof Chart === "undefined") return;
+            const palette = ['#0284c7', '#10b981', '#f59e0b', '#e11d48', '#8b5cf6', '#0d9488'];
+
+            blocks.forEach((blk, idx) => {
+                const rows = blk.rows || [];
+                if (rows.length < 2) return;
+                const head = rows[0];
+                const body = rows.slice(1);
+                const labels = body.map(r => r[0]);
+                const datasets = [];
+
+                for (let c = 1; c < Math.min(head.length, 5); c++) {
+                    const nums = body.map(r => {
+                        const m = String(r[c] || "").match(/-?\d+(\.\d+)?/);
+                        return m ? parseFloat(m[0]) : null;
+                    });
+                    if (nums.some(v => v !== null)) {
+                        datasets.push({
+                            label: head[c],
+                            data: nums,
+                            backgroundColor: palette[(c - 1) % palette.length] + "CC",
+                            borderColor: palette[(c - 1) % palette.length],
+                            borderWidth: 2,
+                            borderRadius: 4
+                        });
+                    }
+                }
+                const canvas = document.getElementById(`chart_${containerId}_${idx}`);
+                if (canvas && datasets.length > 0) {
+                    const ch = new Chart(canvas.getContext('2d'), {
+                        type: 'bar',
+                        data: { labels: labels, datasets: datasets },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'top', labels: { font: { weight: 'bold', size: 11 } } } },
+                            scales: { x: { ticks: { font: { weight: 'bold', size: 10.5 } } }, y: { beginAtZero: true } }
+                        }
+                    });
+                    activeChartInstances.push(ch);
+                } else if (canvas) {
+                    canvas.parentElement.style.display = 'none';
+                }
+            });
+        }
+
         function renderModuleContent(modId) {
+            destroyOldCharts_();
             const mount = document.getElementById('panelsMountPoint');
 
             if (modId === "M11") {
@@ -513,28 +591,23 @@
                 mount.innerHTML = wrapPanelHtml(modId, html); return;
             }
             if (modId === "M14") {
-                const t8 = dbPayload.dynamics_8wk || [], t12 = dbPayload.dynamics_12mo || [];
-                const html = `
-                    <div style="font-size:14px; font-weight:900; margin-bottom:6px;">📅 Table 2：近 8 週生產與育種動態監控</div>
-                    ${renderMatrixTable_(t8)}
-                    <div style="font-size:14px; font-weight:900; margin:14px 0 6px 0;">📆 Table 3：近 12 個月生產與淘汰趨勢</div>
-                    ${renderMatrixTable_(t12)}`;
-                mount.innerHTML = wrapPanelHtml(modId, html); return;
+                mount.innerHTML = wrapPanelHtml(modId, `<div id="m14ChartMount"></div>`);
+                renderChartAndTableBlocks_(dbPayload.dynamics_tables || [], "m14ChartMount");
+                return;
             }
             if (["M15", "M16", "M17", "M18", "M19"].includes(modId)) {
-                const key = modId.toLowerCase();
-                const tables = (dbPayload.analytics && dbPayload.analytics[key]) ? dbPayload.analytics[key] : [];
-                const html = tables.length === 0
-                    ? `<div style="padding:24px; text-align:center; color:#64748b; font-weight:800;">此權限層級暫無開放報表或試算表尚未產生數據</div>`
-                    : tables.map(tb => `<div style="font-size:13.5px; font-weight:900; color:#1e3a8a; margin:12px 0 6px 0;">${tb.title}</div>${renderMatrixTable_(tb.rows)}`).join('');
-                mount.innerHTML = wrapPanelHtml(modId, html); return;
+                const keyMap = { M15: "repro", M16: "breed", M17: "growth", M18: "semen", M19: "cross" };
+                const tables = (dbPayload.analytics && dbPayload.analytics[keyMap[modId]]) ? dbPayload.analytics[keyMap[modId]] : [];
+                mount.innerHTML = wrapPanelHtml(modId, `<div id="anaChartMount"></div>`);
+                renderChartAndTableBlocks_(tables, "anaChartMount");
+                return;
             }
             if (modId === "M20") {
-                mount.innerHTML = wrapPanelHtml(modId, `<div style="font-size:14px; font-weight:900; margin-bottom:8px;">📦 GLA-GP / GLA-PS 存欄定額與年/週留種配額精算</div>${renderMatrixTable_(dbPayload.quota_table || [])}`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="report-block-card"><div class="report-block-title">GLA-GP / GLA-PS 存欄定額與留種配額精算</div>${renderMatrixTable_(dbPayload.quota_table || [])}</div>`);
                 return;
             }
             if (modId === "M21") {
-                mount.innerHTML = wrapPanelHtml(modId, `<div style="font-size:14px; font-weight:900; margin-bottom:8px;">🛡️ 純種始祖血脈防斷絕監控清單 (在役純種 < 3 頭預警)</div>${renderMatrixTable_(dbPayload.conservation_table || [])}`);
+                mount.innerHTML = wrapPanelHtml(modId, `<div class="report-block-card"><div class="report-block-title">純種始祖血脈防斷絕監控清單（不含LY・僅計已採精公豬）</div>${renderMatrixTable_(dbPayload.conservation_table || [])}</div>`);
                 return;
             }
             if (modId === "M22") {
@@ -563,16 +636,17 @@
             const deadObj = dbPayload.death_map ? dbPayload.death_map[r.ear] : null;
             const relatedLitters = isMale ? (dbPayload.pedigree || []).filter(p => p.mate === r.ear) : currentMatchedList;
 
+            // 所有小方塊標題均拿掉 1-1 / 2-1 編號前綴
             if (modId === "M01") {
                 const statusTile = deadObj
-                    ? makeMiniTile("1-1 在場狀態", "🔴 已死亡/淘汰", typeof deadObj === 'object' ? deadObj.date : deadObj, "mt-danger")
-                    : makeMiniTile("1-1 在場狀態", "🟢 在場正常", `批次: ${cleanV(r.batch)}`, "mt-ok");
+                    ? makeMiniTile("在場狀態", "🔴 已死亡/淘汰", typeof deadObj === 'object' ? deadObj.date : deadObj, "mt-danger")
+                    : makeMiniTile("在場狀態", "🟢 在場正常", `批次: ${cleanV(r.batch)}`, "mt-ok");
                 const gradeVal = isMale ? (bInfo ? bInfo.boar_grade : cleanV(r.grade)) : cleanV(r.grade);
-                const gradeTile = makeMiniTile("1-2 個體選育等級", gradeVal, isMale ? "公豬綜合評級" : "母豬選育分級", "mt-blue");
+                const gradeTile = makeMiniTile("個體選育等級", gradeVal, isMale ? "公豬綜合評級" : "母豬選育分級", "mt-blue");
                 const frVal = isMale && bInfo ? `${cleanV(bInfo.farrow_rate)}%` : (relatedLitters.length > 0 ? `${relatedLitters.length} 窩分娩` : "-");
-                const frTile = makeMiniTile("1-3 受胎分娩表現", frVal, isMale ? `配種${bInfo?.sows_mated||'-'}頭` : `平均NPD: ${cleanV(r.npd)}天`, "mt-purple");
-                const sireTile = makeMiniTile("1-4 親代生父表現", cleanV(r.g3_sire_full), cleanV(r.g3_sire_line), "mt-warn");
-                const damTile  = makeMiniTile("1-5 親代生母表現", cleanV(r.g3_dam_full), cleanV(r.g3_dam_line), "mt-warn");
+                const frTile = makeMiniTile("受胎分娩表現", frVal, isMale ? `配種${bInfo?.sows_mated||'-'}頭` : `平均NPD: ${cleanV(r.npd)}天`, "mt-purple");
+                const sireTile = makeMiniTile("親代生父表現", cleanV(r.g3_sire_full), cleanV(r.g3_sire_line), "mt-warn");
+                const damTile  = makeMiniTile("親代生母表現", cleanV(r.g3_dam_full), cleanV(r.g3_dam_line), "mt-warn");
 
                 const tblRows = relatedLitters.map(it => `<tr><td><b>${it.ear}</b></td><td>${cleanV(it.breed)}</td><td>${cleanV(it.dob)}</td><td>${cleanV(it.mating_date)}</td><td><b>${cleanV(it.mate)}</b></td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.parity)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td>${cleanV(it.weaning)}</td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('');
                 const html = `
@@ -593,11 +667,11 @@
                 const totMm = relatedLitters.reduce((s,x)=>s+(parseInt(x.mummies)||0), 0);
 
                 const tiles = [
-                    makeMiniTile("2-1 均總產 / 均活仔", `${avg(tnbs)} / ${avg(nbas)}`, `統計 ${relatedLitters.length} 窩`, "mt-ok"),
-                    makeMiniTile("2-2 白胎 / 黑胎累計", `${totSb} / ${totMm} 頭`, "死產 / 木乃伊", (totSb+totMm)>0 ? "mt-danger" : "mt-ok"),
-                    makeMiniTile("2-3 胎均離乳頭數", `${avg(weans)} 頭`, "離乳育成表現", "mt-blue"),
-                    makeMiniTile("2-4 平均初生重", `${avg(bwts)} kg`, "產房初生均重", "mt-warn"),
-                    makeMiniTile("2-5 平均離乳重", `${avg(wwts)} kg`, "保育離乳均重", "mt-purple")
+                    makeMiniTile("均總產 / 均活仔", `${avg(tnbs)} / ${avg(nbas)}`, `統計 ${relatedLitters.length} 窩`, "mt-ok"),
+                    makeMiniTile("白胎 / 黑胎累計", `${totSb} / ${totMm} 頭`, "死產 / 木乃伊", (totSb+totMm)>0 ? "mt-danger" : "mt-ok"),
+                    makeMiniTile("胎均離乳頭數", `${avg(weans)} 頭`, "離乳育成表現", "mt-blue"),
+                    makeMiniTile("平均初生重", `${avg(bwts)} kg`, "產房初生均重", "mt-warn"),
+                    makeMiniTile("平均離乳重", `${avg(wwts)} kg`, "保育離乳均重", "mt-purple")
                 ].join('');
 
                 const tblRows = relatedLitters.map(it => `<tr><td><b>${it.ear}</b></td><td>${cleanV(it.parity)}</td><td>${cleanV(it.mating_date)}</td><td>${cleanV(it.farrow_date)}</td><td>${cleanV(it.total_born)}</td><td><b>${cleanV(it.born_alive)}</b></td><td style="color:#dc2626;font-weight:800;">${cleanV(it.stillborn)}</td><td style="color:#78350f;font-weight:800;">${cleanV(it.mummies)}</td><td><b>${cleanV(it.weaning)}</b></td><td>${cleanV(it.birth_wt)}</td><td>${cleanV(it.wean_wt)}</td></tr>`).join('');
@@ -616,11 +690,11 @@
                 const logs = (dbPayload.semen_logs && dbPayload.semen_logs[r.ear]) ? dbPayload.semen_logs[r.ear] : [];
                 const grade = bInfo ? bInfo.boar_grade : "Grade B";
                 const tiles = [
-                    makeMiniTile("3-1 公豬綜合等級", grade, grade==="Grade A+"?"GP核心專用":(grade==="Grade C"?"⚠️觀察淘汰":"PS商品可用"), grade==="Grade C"?"mt-danger":"mt-ok"),
-                    makeMiniTile("3-2 採精加權分", cleanV(bInfo?.semen_score), `累計採精: ${cleanV(bInfo?.collections)} 次`, "mt-blue"),
-                    makeMiniTile("3-3 均採精量 / 濃度", `${cleanV(bInfo?.avg_vol)} ml`, `均濃度: ${cleanV(bInfo?.avg_conc)}`, "mt-purple"),
-                    makeMiniTile("3-4 均原液活力", `${cleanV(bInfo?.avg_vitality)}%`, `均週頻率: ${cleanV(bInfo?.weekly_freq)} 次/週`, "mt-warn"),
-                    makeMiniTile("3-5 與配均活仔 / ADG2", `${cleanV(bInfo?.avg_nba)} 頭`, `子代ADG2: ${cleanV(bInfo?.progeny_adg2)} g/d`, "mt-ok")
+                    makeMiniTile("公豬綜合等級", grade, grade==="Grade A+"?"GP核心專用":(grade==="Grade C"?"⚠️觀察淘汰":"PS商品可用"), grade==="Grade C"?"mt-danger":"mt-ok"),
+                    makeMiniTile("採精加權分", cleanV(bInfo?.semen_score), `累計採精: ${cleanV(bInfo?.collections)} 次`, "mt-blue"),
+                    makeMiniTile("均採精量 / 濃度", `${cleanV(bInfo?.avg_vol)} ml`, `均濃度: ${cleanV(bInfo?.avg_conc)}`, "mt-purple"),
+                    makeMiniTile("均原液活力", `${cleanV(bInfo?.avg_vitality)}%`, `均週頻率: ${cleanV(bInfo?.weekly_freq)} 次/週`, "mt-warn"),
+                    makeMiniTile("與配均活仔 / ADG2", `${cleanV(bInfo?.avg_nba)} 頭`, `子代ADG2: ${cleanV(bInfo?.progeny_adg2)} g/d`, "mt-ok")
                 ].join('');
 
                 const tblRows = logs.map((l, idx) => `<tr><td>${idx+1}</td><td><b>${l.date}</b></td><td>${l.rest_days} 天</td><td>${l.vol}</td><td>${l.conc}</td><td><b>${l.vitality}</b></td><td>${l.impurities}</td><td>${l.diluted_vol}</td><td>${l.doses}</td></tr>`).join('');
@@ -682,13 +756,13 @@
             if (modId === "M08") {
                 const subBtns = currentTier >= 3
                     ? `<div style="display:flex; gap:8px; margin-bottom:10px;">
-                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">【圖一】種豬關係網拓撲圖</button>
-                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">【圖二】家族系譜展開圖</button>
-                         <button class="btn btn-sub" id="btnM08_3" onclick="switchM08View(3)">【圖三】簡化家族與雙族交錯</button>
+                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">種豬關係網拓撲圖</button>
+                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">家族系譜展開圖</button>
+                         <button class="btn btn-sub" id="btnM08_3" onclick="switchM08View(3)">簡化家族與雙族交錯</button>
                        </div>`
                     : `<div style="display:flex; gap:8px; margin-bottom:10px;">
-                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">【圖一】種豬關係網拓撲圖</button>
-                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">【圖二】家族系譜展開圖</button>
+                         <button class="btn btn-sub active" id="btnM08_1" onclick="switchM08View(1)">種豬關係網拓撲圖</button>
+                         <button class="btn btn-sub" id="btnM08_2" onclick="switchM08View(2)">家族系譜展開圖</button>
                        </div>`;
                 mount.innerHTML = wrapPanelHtml(modId, `<div class="guard-banner guard-ok">🎯 動態比對目標：<b>${queryEarsList.join(', ')}</b>（自動展開同家族關聯個體，支持上方搜尋框用逗號一次輸入多頭比對）</div>${subBtns}<div id="m08DynamicCanvas"></div>`);
                 switchM08View(1);
@@ -854,18 +928,18 @@
             if (viewNum === 2) {
                 box.innerHTML = sortedFams.map(([fam, earSet], idx) => `
                     <div class="family-row-card">
-                        <div class="family-tag-pill">#${idx+1} ${fam}<br><small>關聯 ${earSet.size} 頭</small></div>
+                        <div class="family-tag-pill">${fam}<br><small>關聯 ${earSet.size} 頭</small></div>
                         <div class="family-ears-box">${Array.from(earSet).join(", ")}</div>
                     </div>`).join('');
             } else {
                 box.innerHTML = `
                     <div class="cross-grid">
                         <div>
-                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">A. 簡化家族清單 (家族 ➔ 底下有哪些豬)</div>
-                            ${sortedFams.map(([fam, earSet], idx) => `<div class="family-row-card"><div class="family-tag-pill">#${idx+1} ${fam} (${earSet.size}頭)</div><div class="family-ears-box">${Array.from(earSet).join(", ")}</div></div>`).join('')}
+                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">簡化家族清單 (家族 ➔ 底下有哪些豬)</div>
+                            ${sortedFams.map(([fam, earSet]) => `<div class="family-row-card"><div class="family-tag-pill">${fam} (${earSet.size}頭)</div><div class="family-ears-box">${Array.from(earSet).join(", ")}</div></div>`).join('')}
                         </div>
                         <div>
-                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">B. 雙族交錯分佈 (同時帶有兩個家族血緣的豬隻)</div>
+                            <div style="font-size:13px; font-weight:900; margin-bottom:8px;">雙族交錯分佈 (同時帶有兩個家族血緣的豬隻)</div>
                             ${sortedCross.length === 0 ? '<div style="color:#64748b; padding:12px;">無雙族交錯個體</div>' : sortedCross.map(([pair, earSet]) => `<div class="family-row-card" style="background:#fffbeb; border-color:#f59e0b;"><div class="family-tag-pill" style="background:#fef3c7; border-color:#d97706; color:#92400e;">${pair}</div><div class="family-ears-box"><b>交錯耳號 (${earSet.size})：</b>${Array.from(earSet).join(", ")}</div></div>`).join('')}
                         </div>
                     </div>`;
@@ -909,14 +983,14 @@
             };
 
             const tiles = [
-                makeMiniTile("4-1 近親與品種檢查", inbreedStatus, `${sowEar || '-'} × ${boarEar || '-'}`, inbreedCls),
-                makeDefectTile("4-2 疝氣 (Hernia)", bInfo?.hernia, 8, 3),
-                makeDefectTile("4-3 脫肛 (Prolapse)", bInfo?.prolapse, 3, 1),
-                makeDefectTile("4-4 腳蹄問題 (Leg)", bInfo?.leg, 5, 2)
+                makeMiniTile("近親與品種檢查", inbreedStatus, `${sowEar || '-'} × ${boarEar || '-'}`, inbreedCls),
+                makeDefectTile("疝氣 (Hernia)", bInfo?.hernia, 8, 3),
+                makeDefectTile("脫肛 (Prolapse)", bInfo?.prolapse, 3, 1),
+                makeDefectTile("腳蹄問題 (Leg)", bInfo?.leg, 5, 2)
             ];
             if (currentTier >= 3) {
-                tiles.push(makeDefectTile("4-5 隱睪 (Cryptorchid)", bInfo?.crypt, 2, 1));
-                tiles.push(makeDefectTile("4-6 肌肉紅點 (Red Spot)", bInfo?.red_spot, 3, 1));
+                tiles.push(makeDefectTile("隱睪 (Cryptorchid)", bInfo?.crypt, 2, 1));
+                tiles.push(makeDefectTile("肌肉紅點 (Red Spot)", bInfo?.red_spot, 3, 1));
             }
 
             let famSplitHtml = "";
@@ -1085,7 +1159,7 @@
             html2canvas(wrapper, { scale: 2.0, backgroundColor: '#ffffff', useCORS: true, width: wrapper.scrollWidth, height: wrapper.scrollHeight }).then(canvas => {
                 document.body.removeChild(wrapper);
                 const a = document.createElement('a');
-                a.download = `GLA_${activeModId}_${todayStr.replace(/-/g, '')}.png`;
+                a.download = `GLA_${mMeta.zh}_${todayStr.replace(/-/g, '')}.png`;
                 a.href = canvas.toDataURL('image/png'); a.click();
                 showToast("✅ 官方精裝證書圖檔已下載！");
                 sendSilentAudit("EXPORT_PNG", lastQueryEar, 0, isPurebredCore_(lastQueryEar), `匯出證書 (${mMeta.zh})`);
