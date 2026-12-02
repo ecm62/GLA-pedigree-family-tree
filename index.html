@@ -78,8 +78,8 @@
     .box-curve { background: #dcfce7; border: 1px solid #bbf7d0; border-radius: 13px; padding: 7px 10px; }
 
     .clock-val { font-size: 20px; font-weight: 700; color: #111827; line-height: 1.15; }
-    .date-sub { font-size: 12px; font-weight: 500; color: #4b5563; margin-top: 2px; }
-    .loc-val { font-size: 14px; font-weight: 600; color: #1f2937; line-height: 1.25; }
+    .date-sub { font-size: 12px; font-weight: 600; color: #374151; margin-top: 2px; }
+    .loc-val { font-size: 14px; font-weight: 700; color: #1f2937; line-height: 1.25; }
     .temp-val { font-size: 18px; font-weight: 700; color: #111827; }
     .rain-txt { font-size: 12px; font-weight: 600; color: #374151; margin-top: 2px; }
     .curve-header {
@@ -89,6 +89,62 @@
     .span-btn {
       border: 1px solid #cbd5e1; background: rgba(255, 255, 255, 0.85); color: #1f2937;
       border-radius: 7px; padding: 1px 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+
+    /* 查詢與同步動態讀取條（Spinner + 流動光條） */
+    .live-loader-bar {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto 10px auto;
+      background: #eff6ff;
+      border: 1.5px solid #60a5fa;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
+    }
+    .loader-top-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .spin-ring {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #93c5fd;
+      border-top-color: #1d4ed8;
+      border-radius: 50%;
+      animation: glaSpin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #dbeafe;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-runner {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      background: linear-gradient(90deg, #60a5fa, #1d4ed8, #60a5fa);
+      border-radius: 999px;
+      animation: glaSlide 1.1s ease-in-out infinite;
+    }
+    @keyframes glaSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes glaSlide {
+      0% { left: -42%; }
+      100% { left: 100%; }
     }
 
     .auth-card, .exit-card {
@@ -106,6 +162,7 @@
       width: 100%; margin-top: 10px; padding: 10px; font-size: 14px; font-weight: 600;
       border: 1px solid #60a5fa; border-radius: 12px; background: #dbeafe; color: #1e3a8a; cursor: pointer;
     }
+    .primary-btn:disabled { opacity: 0.65; cursor: wait; }
     .secondary-btn {
       width: 100%; margin-top: 9px; padding: 10px; font-size: 14px; font-weight: 600;
       border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; color: #1f2937; cursor: pointer;
@@ -206,14 +263,6 @@
     .cart-item:last-child { border-bottom: none; }
     .del-mini-btn { border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c; border-radius: 7px; padding: 2px 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
-    .diary-report-card { margin-top: 12px; background: #ffffff; color: #1f2937; border: 1.5px solid #4b5563; border-radius: 13px; padding: 11px; }
-    .diary-top-dt { font-size: 18px; font-weight: 700; text-align: center; color: #111827; border-bottom: 1.5px solid #4b5563; padding-bottom: 5px; margin-bottom: 7px; }
-    .diary-sym-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .diary-cell { border-radius: 9px; padding: 6px 8px; border: 1px solid #d1d5db; background: #f3f4f6; color: #6b7280; font-size: 11px; line-height: 1.3; }
-    .diary-cell.active-zone { border: 1.5px solid #1f2937; color: #111827; font-weight: 600; }
-    .diary-cell-title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
-    .diary-footer-sign { margin-top: 7px; padding-top: 5px; border-top: 1.5px solid #4b5563; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #111827; }
-
     .stage-tracker { margin-top: 10px; padding: 9px 12px; border-radius: 11px; background: #f9fafb; border: 1px solid #cbd5e1; font-size: 13px; font-weight: 600; }
     .stage-tracker.st-prep { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
     .stage-tracker.st-sending { background: #fefce8; border-color: #fde047; color: #854d0e; }
@@ -262,7 +311,7 @@
       </div>
       <div class="box-loc">
         <div class="loc-val" id="locSub">--</div>
-        <div class="date-sub" id="syncBadgeSub">資料庫連線中...</div>
+        <div class="date-sub" id="syncBadgeSub">育種資料庫同步中...</div>
       </div>
     </div>
     <div class="mini-row-2">
@@ -279,6 +328,17 @@
       </div>
     </div>
   </section>
+
+  <!-- 全域查詢／同步動態讀取條（每次查詢或同步自動顯示） -->
+  <div id="liveLoaderBar" class="live-loader-bar hidden">
+    <div class="loader-top-row">
+      <div class="spin-ring"></div>
+      <span id="liveLoaderMsg">正在查詢資料庫，請稍候...</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-runner"></div>
+    </div>
+  </div>
 
   <section id="loginCard" class="auth-card">
     <div class="field-block">
@@ -327,13 +387,13 @@
 
   <script>
     const CONFIG = {
-      // 現場登記寫入後端 GAS
       GAS_URL: 'https://script.google.com/macros/s/AKfycbyEod8PcLLZYsglmyef9s3AHkzD4gpitKXQDew1YS6fqhlofZp43_iA9uw1SwQzzXiqRg/exec',
       API_TOKEN: 'GLA_FIELD_INTAKE_TOKEN_2026',
-      // 育種與查詢資料庫（直接讀取你剛剛同步成功的 GitHub JSON）
       BREEDING_JSON_URLS: [
         'https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_master.json',
-        'https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_c.json'
+        'https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_c.json',
+        'https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_m.json',
+        'https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_w.json'
       ],
       PASSWORDS: {
         ps_basic: 'gla8888',
@@ -344,12 +404,12 @@
         admin: 'qwerty'
       },
       KEYS: {
-        LANG: 'gla_sys_lang_v16',
-        PASS: 'gla_sys_pass_v16',
-        WORKER: 'gla_worker_name_v16',
-        QUEUE: 'gla_sys_queue_v16',
-        ROOM_BATCHES: 'gla_room_batches_v16',
-        SOUND: 'gla_sound_on_v16'
+        LANG: 'gla_sys_lang_v17',
+        PASS: 'gla_sys_pass_v17',
+        WORKER: 'gla_worker_name_v17',
+        QUEUE: 'gla_sys_queue_v17',
+        ROOM_BATCHES: 'gla_room_batches_v17',
+        SOUND: 'gla_sound_on_v17'
       },
       LAT: 1.167,
       LON: 110.566,
@@ -368,7 +428,7 @@
         curveAroundNow3: 'Ramalan ±3 Jam', curveAroundNow6: 'Ramalan ±6 Jam', nowLabel: 'Kini',
         rainLikely: 'Dijangka Hujan', rainLow: 'Peluang Hujan Rendah',
         extraHeading: 'Carian & Analisis · 查詢與分析',
-        queryEarPlaceholder: 'Cari No. Telinga (cth: y1314, D1400, L1123)', searchBtn: 'Cari · 查詢',
+        queryEarPlaceholder: 'Cari No. Telinga (cth: L1123, Y1314, D1400)', searchBtn: 'Cari · 查詢',
         batchGateTitle: 'Sahkan Bilik & Kumpulan 3 Minggu',
         batchRemind: 'Perhatian: Bilik berbeza mempunyai sumber data berasingan.',
         gduAutoWeekNote: 'Menggunakan minggu semasa secara automatik',
@@ -427,8 +487,7 @@
         lblPigCat: 'Kategori Babi', optCatBoar: 'Pejantan', optCatSow: 'Induk', optCatPiglet: 'Anak Babi', optCatPorker: 'Babi Daging',
         lblTotalWt: 'Jumlah Berat (kg)', lblFarrowDate: 'Tarikh Beranak', lblMalSigns: 'Jenis Kecacatan',
         lblNote: 'Catatan', lblPhoto: 'Foto',
-        step1Prep: '1. Menyedia...', step2Send: '2. Menghantar...', step3Done: '3. Dihantar! ID: ', step3Queued: '3. Disimpan Offline',
-        diaryHeader: 'Ringkasan Laporan Harian', diaryRemind: 'Muat turun PNG ke WhatsApp.', downloadPngBtn: 'Muat Turun PNG'
+        step1Prep: '1. Menyedia...', step2Send: '2. Menghantar...', step3Done: '3. Dihantar! ID: ', step3Queued: '3. Disimpan Offline'
       },
       'en': {
         workerLabel: 'Your Name', workerPlaceholder: 'Enter your name', passLabel: 'Access Code',
@@ -440,7 +499,7 @@
         curveAroundNow3: 'Forecast ±3H', curveAroundNow6: 'Forecast ±6H', nowLabel: 'Now',
         rainLikely: 'Rain Expected', rainLow: 'Low Rain Chance',
         extraHeading: 'Query & Analytics · 查詢與分析',
-        queryEarPlaceholder: 'Search Ear Tag (e.g. y1314, D1400, L1123)', searchBtn: 'Search · 查詢',
+        queryEarPlaceholder: 'Search Ear Tag (e.g. L1123, Y1314, D1400)', searchBtn: 'Search · 查詢',
         batchGateTitle: 'Confirm Room & 3-Week Batch', batchRemind: 'Note: Switching rooms switches data source.',
         gduAutoWeekNote: 'Logged under current week automatically',
         w1Label: 'Mating Wk', w2Label: 'Farrow Wk', w3Label: 'Wean Wk',
@@ -498,8 +557,7 @@
         lblPigCat: 'Pig Category', optCatBoar: 'Boar', optCatSow: 'Sow', optCatPiglet: 'Piglet', optCatPorker: 'Porker',
         lblTotalWt: 'Total Weight (kg)', lblFarrowDate: 'Farrowing Date', lblMalSigns: 'Malformation / Signs',
         lblNote: 'Brief Note', lblPhoto: 'Photo',
-        step1Prep: '1. Preparing...', step2Send: '2. Uploading...', step3Done: '3. Submitted! ID: ', step3Queued: '3. Saved Offline',
-        diaryHeader: 'Daily Diary Summary', diaryRemind: 'Download PNG to WhatsApp.', downloadPngBtn: 'Download PNG'
+        step1Prep: '1. Preparing...', step2Send: '2. Uploading...', step3Done: '3. Submitted! ID: ', step3Queued: '3. Saved Offline'
       },
       'zh-TW': {
         workerLabel: '您的姓名', workerPlaceholder: '請輸入您的姓名', passLabel: '請輸入密碼',
@@ -511,7 +569,7 @@
         curveAroundNow3: '現在前後 3 小時預報', curveAroundNow6: '現在前後 6 小時預報', nowLabel: '現在',
         rainLikely: '今日有降雨機率', rainLow: '今日降雨機率偏低',
         extraHeading: '查詢與分析 · Query & Analytics',
-        queryEarPlaceholder: '輸入耳號模糊查詢（例如 y1314、D1400、L1123）', searchBtn: '查詢 · Search',
+        queryEarPlaceholder: '輸入耳號模糊查詢（例如 L1123、Y1314、D1400）', searchBtn: '查詢 · Search',
         batchGateTitle: '請先確認房號與三週次批次', batchRemind: '提醒：切換不同間房屬於不同資料來源，請核對目前房號與批次',
         gduAutoWeekNote: '以當週週次為基準自動記錄',
         w1Label: '配種週次', w2Label: '分娩週次', w3Label: '離乳週次',
@@ -570,8 +628,7 @@
         lblPigCat: '豬隻類別', optCatBoar: '公豬', optCatSow: '母豬', optCatPiglet: '小豬', optCatPorker: '肉豬',
         lblTotalWt: '總重量 (kg)', lblFarrowDate: '分娩日期', lblMalSigns: '畸形與外觀徵狀點選',
         lblNote: '備註說明', lblPhoto: '現場照片（自動縮小壓縮）',
-        step1Prep: '1. 準備與壓縮中...', step2Send: '2. 正在送出...', step3Done: '3. 已送出並寫入！單號：', step3Queued: '3. 已暫存本機待補傳',
-        diaryHeader: '每日工作日誌總結', diaryRemind: '請下載此日報圖片並上傳至今日 WhatsApp 群組。', downloadPngBtn: '下載日報圖片 (PNG)'
+        step1Prep: '1. 準備與壓縮中...', step2Send: '2. 正在送出...', step3Done: '3. 已送出並寫入！單號：', step3Queued: '3. 已暫存本機待補傳'
       }
     };
 
@@ -604,8 +661,6 @@
       breedingDataset: null,
       enteredAt: new Date().toISOString(),
       enteredMs: Date.now(),
-      stageStartMs: Date.now(),
-      trajectory: [],
       history: [],
       redoStack: [],
       halfSpan: 6,
@@ -615,9 +670,20 @@
       currentBatch: { w1: '', w2: '', w3: '' },
       chips: {},
       queuedRecords: [],
-      lastDiarySummary: null,
       flipTimers: []
     };
+
+    function showLiveLoader(msg) {
+      const bar = document.getElementById('liveLoaderBar');
+      const txt = document.getElementById('liveLoaderMsg');
+      if (txt) txt.textContent = msg || '正在查詢資料庫，請稍候...';
+      if (bar) bar.classList.remove('hidden');
+    }
+
+    function hideLiveLoader() {
+      const bar = document.getElementById('liveLoaderBar');
+      if (bar) bar.classList.add('hidden');
+    }
 
     function parsePass(raw) {
       const p = String(raw || '').trim().toLowerCase();
@@ -630,18 +696,23 @@
       return null;
     }
 
-    async function loadBreedingMasterData() {
+    async function loadBreedingMasterData(silent = false) {
       const badgeEl = document.getElementById('syncBadgeSub');
       if (badgeEl) badgeEl.textContent = '育種資料庫同步中...';
+      if (!silent) showLiveLoader('正在同步最新育種與生產資料庫...');
       for (const baseUrl of CONFIG.BREEDING_JSON_URLS) {
         try {
-          const res = await fetch(`${baseUrl}?t=${Date.now()}`);
+          const res = await fetch(`${baseUrl}?t=${Date.now()}`, { cache: 'no-store' });
           if (!res.ok) continue;
           const json = await res.json();
           if (json && (json.pedigree || json.boar_info || json.carcass_sales)) {
             state.breedingDataset = json;
             const cnt = (json.pedigree || []).length;
             if (badgeEl) badgeEl.textContent = `已同步 ${cnt} 筆 (${json.updated_at || '最新'})`;
+            if (!silent) {
+              hideLiveLoader();
+              playTone('done');
+            }
             if (state.profile && !document.getElementById('workspaceMain').classList.contains('hidden')) {
               renderView();
             }
@@ -650,6 +721,7 @@
         } catch (e) {}
       }
       if (badgeEl) badgeEl.textContent = '資料庫離線／請檢查網路';
+      if (!silent) hideLiveLoader();
     }
 
     function unlockAudioContext() {
@@ -672,7 +744,24 @@
         const gain = ctx.createGain();
         osc.connect(gain);
         gain.connect(ctx.destination);
-        if (type === 'tap') {
+        if (type === 'search') {
+          // 開始查詢雙音提示（讓使用者明確知道正在查）
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (type === 'done' || type === 'send') {
+          // 查詢完成／送出成功和弦音
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.08);
+          osc.frequency.setValueAtTime(1046.5, now + 0.16);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now); osc.stop(now + 0.37);
+        } else if (type === 'tap') {
           const notes = [523.25, 554.37, 587.33, 622.25, 659.25];
           const f = notes[state.tapStep % notes.length];
           state.tapStep++;
@@ -681,19 +770,12 @@
           gain.gain.setValueAtTime(0.14, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
           osc.start(now); osc.stop(now + 0.15);
-        } else if (type === 'send') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(587.33, now);
-          osc.frequency.setValueAtTime(880.0, now + 0.11);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-          osc.start(now); osc.stop(now + 0.35);
         } else {
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(440.0, now);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-          osc.start(now); osc.stop(now + 0.15);
+          osc.frequency.setValueAtTime(320.0, now);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
         }
       } catch (e) {}
     }
@@ -706,8 +788,9 @@
     }
 
     function reloadApp() {
+      playTone('search');
       syncOfflineQueue();
-      loadBreedingMasterData();
+      loadBreedingMasterData(false);
     }
 
     function openExitScreen() {
@@ -803,17 +886,9 @@
       const t = DICT[state.lang];
       const wName = document.getElementById('loginWorkerInput').value.trim();
       const err = document.getElementById('errLogin');
-      if (!wName) {
-        err.textContent = t.errNoName;
-        err.classList.remove('hidden');
-        return;
-      }
+      if (!wName) { err.textContent = t.errNoName; err.classList.remove('hidden'); return; }
       const prof = parsePass(document.getElementById('inpPass').value);
-      if (!prof) {
-        err.textContent = t.badPass;
-        err.classList.remove('hidden');
-        return;
-      }
+      if (!prof) { err.textContent = t.badPass; err.classList.remove('hidden'); return; }
       err.classList.add('hidden');
       state.workerName = wName;
       localStorage.setItem(CONFIG.KEYS.WORKER, wName);
@@ -850,18 +925,13 @@
 
     function switchFarmScope(fCode) {
       state.activeFarmScope = fCode;
-      if (fCode === 'GP' || fCode === 'PS') {
-        state.profile.group = fCode;
-      }
+      if (fCode === 'GP' || fCode === 'PS') state.profile.group = fCode;
       renderView();
     }
 
     function renderGpQuickStrip() {
       const strip = document.getElementById('gpQuickStrip');
-      if (!state.profile || state.profile.group !== 'GP') {
-        strip.classList.add('hidden');
-        return;
-      }
+      if (!state.profile || state.profile.group !== 'GP') { strip.classList.add('hidden'); return; }
       strip.classList.remove('hidden');
       const quickDepts = [
         { id: 'Boar House', lbl: 'Boar' }, { id: 'GDU', lbl: 'GDU' },
@@ -875,10 +945,7 @@
     }
 
     function jumpGpDept(deptId) {
-      pushHist();
-      state.queuedRecords = [];
-      state.view.dept = deptId;
-      state.view.wing = '';
+      pushHist(); state.queuedRecords = []; state.view.dept = deptId; state.view.wing = '';
       if (deptId === 'CullMort') { state.view.room = 'CullMort'; state.view.formType = 'mortality'; state.view.stage = 'form'; }
       else if (deptId === 'ExitSale') { state.view.room = 'ExitSale'; state.view.formType = 'exit_sales'; state.view.stage = 'form'; }
       else if (deptId === 'GDU') { state.view.room = 'GDU'; state.view.stage = 'room_tiles'; }
@@ -902,17 +969,13 @@
 
     function jumpPsRoom(roomCode) {
       if (state.view.room === roomCode) return;
-      pushHist();
-      state.queuedRecords = [];
-      state.view.room = roomCode;
+      pushHist(); state.queuedRecords = []; state.view.room = roomCode;
       if (state.view.dept === 'GDU') {
         const curW = isoWeek(new Date());
         state.currentBatch = { w1: String(curW), w2: String(wrap52(curW + 16)), w3: String(wrap52(curW + 19)) };
         state.view.stage = 'room_tiles';
         renderView();
-      } else {
-        enterBatchGate();
-      }
+      } else { enterBatchGate(); }
     }
 
     function getRoomsForDept(dept, wing) {
@@ -920,8 +983,7 @@
       if (dept === 'Farrowing') return ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
       if (dept === 'Nursery') return ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7'];
       if (dept === 'Porker') {
-        const w = wing || 'A';
-        const arr = [];
+        const w = wing || 'A', arr = [];
         for (let i = 1; i <= 8; i++) arr.push(`P${w}${i}A`, `P${w}${i}B`);
         return arr;
       }
@@ -944,15 +1006,13 @@
       document.getElementById('rainNowTxt').textContent =
         (state.rainProbMax >= 50 ? t.rainLikely : t.rainLow) + ` (${state.rainProbMax}%)`;
 
-      const k = state.halfSpan;
-      const points = [];
+      const k = state.halfSpan, points = [];
       for (let offset = -k; offset <= k; offset++) {
         const hIdx = Math.max(0, Math.min(23, curH + offset));
         points.push({ offset, hour: hIdx, temp: state.hourly24[hIdx] ?? curTemp });
       }
       const temps = points.map(p => p.temp);
-      const minT = Math.min(...temps) - 1;
-      const maxT = Math.max(...temps) + 1;
+      const minT = Math.min(...temps) - 1, maxT = Math.max(...temps) + 1;
       const coords = points.map((pt, idx) => {
         const x = 14 + (idx / Math.max(1, points.length - 1)) * 212;
         const y = 38 - ((pt.temp - minT) / Math.max(1, maxT - minT)) * 24;
@@ -1054,7 +1114,6 @@
         batchChip.classList.add('hidden');
       }
 
-      // 下方「查詢與分析」動態磚：直接連上你剛同步完成的育種資料庫並依 4 級權限過濾
       const tier = state.profile ? state.profile.tier : 1;
       const ds = state.breedingDataset || {};
       const pedCnt = (ds.pedigree || []).length;
@@ -1065,7 +1124,7 @@
         {
           minTier: 1,
           title: '耳號與系譜查詢 · Search',
-          subs: [`已載入 ${pedCnt} 筆種豬系譜`, '支援 y1314 / D1400 / L1123'],
+          subs: [`已載入 ${pedCnt} 筆種豬系譜`, '點此開啟耳號與全庫搜尋'],
           badge: '查詢',
           cls: 'm-query',
           fn: () => { playTone('tap'); openBreedingSearchBox(); }
@@ -1076,7 +1135,7 @@
           subs: [`共 ${boarCnt} 頭公豬評分`, '受胎率 · 活力 · 缺陷拆解'],
           badge: '公豬',
           cls: 'm-boar',
-          fn: () => { playTone('tap'); renderBreedingDataTable('boar'); }
+          fn: () => { renderBreedingDataTable('boar'); }
         },
         {
           minTier: 2,
@@ -1084,7 +1143,7 @@
           subs: [`共 ${carCnt} 筆出欄回溯`, '體重 · ADG2 · 缺陷親本'],
           badge: '屠宰',
           cls: 'm-exit',
-          fn: () => { playTone('tap'); renderBreedingDataTable('carcass'); }
+          fn: () => { renderBreedingDataTable('carcass'); }
         },
         {
           minTier: 3,
@@ -1092,7 +1151,7 @@
           subs: ['本週與下週選留建議', '純種保種 · 商業轉肉豬'],
           badge: '挑豬',
           cls: 'm-farr',
-          fn: () => { playTone('tap'); renderBreedingDataTable('weaning'); }
+          fn: () => { renderBreedingDataTable('weaning'); }
         },
         {
           minTier: 3,
@@ -1100,7 +1159,7 @@
           subs: ['GP / PS 存欄與稀缺家族', '防止純種血脈斷絕'],
           badge: '存欄',
           cls: 'm-nurs',
-          fn: () => { playTone('tap'); renderBreedingDataTable('quota'); }
+          fn: () => { renderBreedingDataTable('quota'); }
         },
         {
           minTier: 4,
@@ -1108,7 +1167,7 @@
           subs: ['最高權限完整分析群組', '繁殖 · 育種 · 生長 · 採精'],
           badge: '分析',
           cls: 'm-gdu',
-          fn: () => { playTone('tap'); renderBreedingDataTable('analytics'); }
+          fn: () => { renderBreedingDataTable('analytics'); }
         }
       ];
 
@@ -1129,12 +1188,7 @@
         ];
         depts.forEach(d => {
           topGrid.appendChild(makeMetroFlipTile(d.title, d.sub, d.badge, d.cls, () => {
-            playTone('tap');
-            pushHist();
-            state.queuedRecords = [];
-            state.view.dept = d.id;
-            state.view.wing = '';
-            state.view.room = '';
+            playTone('tap'); pushHist(); state.queuedRecords = []; state.view.dept = d.id; state.view.wing = ''; state.view.room = '';
             if (d.id === 'CullMort') { state.view.room = 'CullMort'; state.view.formType = 'mortality'; state.view.stage = 'form'; renderView(); return; }
             if (d.id === 'ExitSale') { state.view.room = 'ExitSale'; state.view.formType = 'exit_sales'; state.view.stage = 'form'; renderView(); return; }
             if (d.id === 'GDU') {
@@ -1142,16 +1196,12 @@
               state.currentBatch = { w1: String(curW), w2: String(wrap52(curW + 16)), w3: String(wrap52(curW + 19)) };
               if (state.profile.group === 'GP') { state.view.room = 'GDU'; state.view.stage = 'room_tiles'; }
               else { state.view.stage = 'room'; }
-              renderView();
-              return;
+              renderView(); return;
             }
             if (state.profile.group === 'PS' && ['Gestation', 'Farrowing', 'Nursery', 'Porker'].includes(d.id)) {
-              state.view.stage = 'wing';
-              renderView();
-              return;
+              state.view.stage = 'wing'; renderView(); return;
             }
-            state.view.room = d.id;
-            enterBatchGate();
+            state.view.room = d.id; enterBatchGate();
           }));
         });
         startIrregularFlipEngine();
@@ -1162,9 +1212,7 @@
         const cls = deptCls(state.view.dept);
         [{ code: 'A', label: t.sideA }, { code: 'B', label: t.sideB }].forEach(w => {
           topGrid.appendChild(makeMetroFlipTile(w.label, [state.view.dept, 'Wing ' + w.code], w.code, cls, () => {
-            playTone('tap');
-            pushHist();
-            state.view.wing = w.code;
+            playTone('tap'); pushHist(); state.view.wing = w.code;
             if (['Farrowing', 'Nursery', 'Porker'].includes(state.view.dept)) { state.view.stage = 'room'; }
             else { state.view.room = 'Gestation ' + w.code; enterBatchGate(); return; }
             renderView();
@@ -1178,15 +1226,11 @@
         const cls = deptCls(state.view.dept);
         getRoomsForDept(state.view.dept, state.view.wing).forEach(r => {
           topGrid.appendChild(makeMetroFlipTile(r, [state.view.dept, 'Room ' + r], r, cls, () => {
-            playTone('tap');
-            pushHist();
-            state.queuedRecords = [];
-            state.view.room = r;
+            playTone('tap'); pushHist(); state.queuedRecords = []; state.view.room = r;
             if (state.view.dept === 'GDU') {
               const curW = isoWeek(new Date());
               state.currentBatch = { w1: String(curW), w2: String(wrap52(curW + 16)), w3: String(wrap52(curW + 19)) };
-              state.view.stage = 'room_tiles';
-              renderView();
+              state.view.stage = 'room_tiles'; renderView();
             } else { enterBatchGate(); }
           }));
         });
@@ -1213,7 +1257,6 @@
       const def1 = state.currentBatch.w1 || curW;
       const def2 = state.currentBatch.w2 || wrap52(Number(def1) + 16);
       const def3 = state.currentBatch.w3 || wrap52(Number(def1) + 19);
-
       panel.innerHTML = `
         <div class="sec-title">${t.batchGateTitle}</div>
         <div class="field-hint">${[state.profile.group, state.view.dept, state.view.wing, state.view.room].filter(Boolean).join(' › ')} · ${t.batchRemind}</div>
@@ -1271,11 +1314,9 @@
       const t = DICT[state.lang];
       const dept = state.view.dept;
       const cls = deptCls(dept);
-
       grid.appendChild(makeMetroFlipTile(t.tileFW, [t.tileFWSub], 'H2O', cls, () => {
         playTone('tap'); pushHist(); state.queuedRecords = []; state.view.formType = 'daily_fw'; state.view.stage = 'form'; renderView();
       }));
-
       if (dept === 'Farrowing') {
         grid.appendChild(makeMetroFlipTile(t.tileSowIn, [t.tileSowInSub], 'IN', cls, () => {
           playTone('tap'); pushHist(); state.queuedRecords = []; state.view.formType = 'farr_sow_in'; state.view.stage = 'form'; renderView();
@@ -1305,7 +1346,6 @@
           playTone('tap'); pushHist(); state.queuedRecords = []; state.view.formType = 'conformation'; state.view.stage = 'form'; renderView();
         }));
       }
-
       grid.appendChild(makeMetroFlipTile(t.tileTreat, [t.tileTreatSub], 'RX', cls, () => {
         playTone('tap'); pushHist(); state.queuedRecords = []; state.view.formType = 'treatment'; state.view.stage = 'form'; renderView();
       }));
@@ -1365,9 +1405,6 @@
       });
     }
 
-    // =========================================================================
-    // 育種資料庫直連查詢與動態磚報表渲染（標題向下置中＋自動斷行，內容全部置中）
-    // =========================================================================
     function buildCenterHtmlTable(caption, headers, rows) {
       if (!rows || !rows.length) return '';
       const ths = headers.map(h => `<th>${h}</th>`).join('');
@@ -1392,8 +1429,8 @@
       p.innerHTML = `
         <div class="sec-title">${t.extraHeading}</div>
         <div class="field-hint">${t.queryEarPlaceholder}</div>
-        <input type="text" id="qEarInp" class="input-box" placeholder="y1314 / D1400 / L1123" onkeydown="if(event.key==='Enter') execBreedingSearch();" />
-        <button type="button" class="primary-btn" onclick="playTone('tap'); execBreedingSearch()">${t.searchBtn}</button>
+        <input type="text" id="qEarInp" class="input-box" placeholder="L1123 / Y1314 / D1400" onkeydown="if(event.key==='Enter') execBreedingSearch();" />
+        <button type="button" class="primary-btn" id="btnExecSearch" onclick="execBreedingSearch()">${t.searchBtn}</button>
         <div id="qSplitTables"></div>
       `;
       p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1401,33 +1438,46 @@
 
     async function execBreedingSearch() {
       const container = document.getElementById('qSplitTables');
+      const btn = document.getElementById('btnExecSearch');
       const rawKw = document.getElementById('qEarInp').value.trim();
       const kw = rawKw.toUpperCase();
-      container.innerHTML = '<div class="notice-box">搜尋中...</div>';
+
+      playTone('search');
+      if (btn) btn.disabled = true;
+      showLiveLoader(`正在查詢「${rawKw || '全部耳號'}」，請稍候...`);
+      container.innerHTML = '';
 
       if (!state.breedingDataset) {
-        await loadBreedingMasterData();
+        await loadBreedingMasterData(true);
       }
+
       const ds = state.breedingDataset;
       if (!ds) {
-        container.innerHTML = '<div class="notice-box">尚未載入育種資料庫，請確認網路連線或稍後再試。</div>';
+        hideLiveLoader();
+        if (btn) btn.disabled = false;
+        playTone('err');
+        container.innerHTML = '<div class="notice-box">尚未載入育種資料庫，請點上方「重新載入」再試。</div>';
         return;
       }
 
       const pedList = Array.isArray(ds.pedigree) ? ds.pedigree : [];
-      const boarMap = ds.boar_info || {};
-      const boarList = Object.values(boarMap);
+      const boarList = Object.values(ds.boar_info || {});
       const carList = Array.isArray(ds.carcass_sales) ? ds.carcass_sales : [];
 
       const hitPed = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
       const hitBoar = boarList.filter(b => !kw || JSON.stringify(b).toUpperCase().includes(kw));
       const hitCar = carList.filter(c => !kw || JSON.stringify(c).toUpperCase().includes(kw));
 
+      hideLiveLoader();
+      if (btn) btn.disabled = false;
+
       if (hitPed.length === 0 && hitBoar.length === 0 && hitCar.length === 0) {
+        playTone('err');
         container.innerHTML = `<div class="notice-box">查無「${rawKw}」相關資料（目前資料庫共有 ${pedList.length} 筆系譜紀錄）。</div>`;
         return;
       }
 
+      playTone('done');
       let html = '';
       if (hitPed.length > 0) {
         html += buildCenterHtmlTable(
@@ -1471,9 +1521,14 @@
     async function renderBreedingDataTable(kind) {
       const p = document.getElementById('extraPanel');
       p.classList.remove('hidden');
-      p.innerHTML = '<div class="notice-box">讀取中...</div>';
-      if (!state.breedingDataset) await loadBreedingMasterData();
+      playTone('search');
+      showLiveLoader('正在讀取分析報表資料...');
+      p.innerHTML = '';
+
+      if (!state.breedingDataset) await loadBreedingMasterData(true);
       const ds = state.breedingDataset || {};
+      hideLiveLoader();
+      playTone('done');
 
       if (kind === 'boar') {
         const list = Object.values(ds.boar_info || {});
@@ -1518,9 +1573,6 @@
       p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // =========================================================================
-    // 以下保留完整現場登記表單與離線送出引擎
-    // =========================================================================
     function chips(key, opts, multi) {
       state.chips[key] = multi ? [] : '';
       let h = '<div class="chip-row">';
@@ -1720,7 +1772,6 @@
       }
       if (state.view.formType.startsWith('farr_')) data.sub_action = state.view.formType;
       if (state.view.formType === 'treatment' || state.view.formType === 'mortality') data.event_type = state.view.formType;
-
       let photo = null;
       const photoInput = document.getElementById('f_photo_file');
       if (photoInput && photoInput.files && photoInput.files[0]) photo = await compressPhoto(photoInput.files[0]);
@@ -1795,6 +1846,7 @@
       const btn = document.getElementById('btnSendForm');
       const stEl = document.getElementById('stageTracker');
       btn.disabled = true;
+      showLiveLoader('正在上傳現場登記資料...');
       setStageUI(stEl, 'st-prep', t.step1Prep);
 
       const ft = state.view.formType;
@@ -1847,6 +1899,7 @@
         refreshQueuePill();
         setStageUI(stEl, 'st-queued', t.step3Queued);
       }
+      hideLiveLoader();
       btn.disabled = false;
     }
 
@@ -1885,7 +1938,7 @@
       updateClockAndForecastCurve();
       setInterval(updateClockAndForecastCurve, 1000);
       loadForecastWeather();
-      loadBreedingMasterData();
+      loadBreedingMasterData(true);
       refreshQueuePill();
 
       const savedPass = localStorage.getItem(CONFIG.KEYS.PASS);
